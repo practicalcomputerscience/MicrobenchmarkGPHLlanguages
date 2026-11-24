@@ -161,7 +161,7 @@ Above results, here also combined with the result of TypeScript on node.js from 
 
 #### scriptc compiler
 
-On 2026-11-20, I had a quick look into "TypeScript-to-Native Compiler" [scriptc](https://scriptc.dev/) (https://github.com/vercel-labs/scriptc).
+On 2026-11-24, I had a look into "TypeScript-to-Native Compiler" [scriptc](https://scriptc.dev/) (https://github.com/vercel-labs/scriptc).
 
 Beware that:
 
@@ -171,11 +171,11 @@ from [Limitations](https://scriptc.dev/docs/limitations).
 
 <br/>
 
-Out of the box, script [random_streams_for_perf_stats.ts](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/05%20-%20web%20programming/05a%20-%20web%20languages%20on%20node.js%2C%20WebAssembly%20and%20Wasmtime/random_streams_for_perf_stats.ts) cannot be compiled and built into a standalone executable, because of two issues:
+However, script [random_streams_for_perf_stats.ts](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/05%20-%20web%20programming/05a%20-%20web%20languages%20on%20node.js%2C%20WebAssembly%20and%20Wasmtime/random_streams_for_perf_stats.ts) can't be compiled into a standalone executable, because of two issues:
 
-- a simple type issue, where original line _console.error(`could not write to file: ${file_bits_x} ! -- ${ex.message}`);_ can be fixed into _console.error(`could not write to file: ${file_bits_x} ! -- ${(ex as Error).message}`);_ (which works on node.js, Bun and Deno),
+- a simple type issue, where original line _console.error(`could not write to file: ${file_bits_x} ! -- ${ex.message}`);_ could be fixed into _console.error(`could not write to file: ${file_bits_x} ! -- ${(ex as Error).message}`);_ (which works on node.js, Bun and Deno), and
 
-- ..and a bigger issue because this line "cannot compile statically":
+- a bigger issue because this line "cannot compile statically":
 
 ```
             const bits_x_str = x[i].toString(2).padStart(16, '0');
@@ -183,7 +183,9 @@ Out of the box, script [random_streams_for_perf_stats.ts](https://github.com/pra
 
 ..with given _hint: use a supported API or rewrite this operation for native compilation_
 
-tbd: The last issue is a reason for me not to change the (working) TypeScript version of the microbenchmark program to please the _scriptc_ compiler.
+However, I don't see a strong enough reason to do this, that is to replace the number into string conversions at _const bits_x_str_ and _const bits_hex_str_ with user defined functions, just to please the _scriptc_ compiler (in its current version).
+
+While this is the end of this excursion, I discovered another possibility, that is using the [QuickJS Javascript Engine]. However, QuickJS takes JavaScript source code only, not TypeScript.
 
 <br/>
 
