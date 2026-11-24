@@ -733,7 +733,7 @@ Here's the updated execution speeds diagram with additional results from ReScrip
 
 #### Transpiling from TypeScript into JavaScript with TypeScript compiler tsc
 
-Using the tsc command to compile TypeScript program [random_streams_for_perf_stats.ts](./random_streams_for_perf_stats.ts) into a JavaScript program throws some error:
+Using the tsc command to compile TypeScript program [random_streams_for_perf_stats.ts](./random_streams_for_perf_stats.ts) into a JavaScript program throws an error:
 
 ```
 $ tsc -v  # just an installation and version check
@@ -839,11 +839,21 @@ sys	0m0.006s
 $ 
 ```
 
-So, with an execution time of about 43 milliseconds, transpiled program [random_streams_for_perf_stats.cjs](./random_streams_for_perf_stats.cjs) (with only a new and manual comment block at the top) runs about the same time as the (official) AI transpiled JavaScript program [random_streams_for_perf_stats.js](./random_streams_for_perf_stats.js). I haven't used any extra _tsconfig.json_ configuration file here.
+So, with an execution time of about 43 milliseconds, transpiled program [random_streams_for_perf_stats.cjs](./random_streams_for_perf_stats.cjs) (with only a new and manual comment block at the top) runs about the same time as my "officially" supported AI transpiled JavaScript program [random_streams_for_perf_stats.js](./random_streams_for_perf_stats.js).
+
+I haven't used any extra _tsconfig.json_ configuration file as suggested at the error message above.
 
 <br/>
 
-By the way: transpiling with the original command from above, that is: _$ npx tsc ./random_streams_for_perf_stats.ts_, has still generated a working _random_streams_for_perf_stats.js_ file without the need to rename it into _random_streams_for_perf_stats.cjs_ first!
+By the way: transpiling with the original command from above, that is command _$ npx tsc ./random_streams_for_perf_stats.ts_, has still generated a working _random_streams_for_perf_stats.js_ script without the need to rename it into _random_streams_for_perf_stats.cjs_ first!
+
+<br/>
+
+#### Compiling JavaScript into a standalone executable with the QuickJS Javascript Engine
+
+Since the [scriptc compiler] to compile from TypeScript into a standalone executable isn't really ready yet for showtime, I gave the _qjs_ compiler from the [QuickJS Javascript Engine](https://bellard.org/quickjs/) a try.
+
+tbd
 
 <br/>
 
