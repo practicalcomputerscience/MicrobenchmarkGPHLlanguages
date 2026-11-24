@@ -851,7 +851,7 @@ By the way: transpiling with the original command from above, that is command _$
 
 #### Compiling JavaScript into a standalone executable with the QuickJS Javascript Engine
 
-Since the [scriptc compiler] to compile from TypeScript into a standalone executable isn't really ready yet for showtime, I gave the _qjs_ compiler from the [QuickJS Javascript Engine](https://bellard.org/quickjs/) a try.
+Since the [scriptc compiler](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20web%20programming/05d%20-%20TypeScript%20on%20Bun%20and%20Deno%20runtimes#scriptc-compiler) to compile from TypeScript into a standalone executable isn't really ready yet for showtime as of November 2026, I gave the _qjs_ compiler from the [QuickJS Javascript Engine](https://bellard.org/quickjs/) a try.
 
 tbd
 
