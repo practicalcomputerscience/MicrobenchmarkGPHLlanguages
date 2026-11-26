@@ -16,7 +16,7 @@ Playground: https://try.purescript.org/
 
 > PureScript is a small, strongly, statically typed programming language with expressive types, written in and inspired by Haskell, and compiling to Javascript."
 
-..from "the PureScript book": [PureScript By Example](https://book.purescript.org/#purescript-by-example)
+..from "the PureScript book": [PureScript By Example](https://book.purescript.org/#purescript-by-example), which could have more examples of effectful functions according to my taste.
 
 Another quote from there in chapter [Functions and Records](https://book.purescript.org/chapter3.html#functions-and-records):
 
