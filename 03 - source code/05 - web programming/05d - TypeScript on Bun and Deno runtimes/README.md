@@ -185,7 +185,7 @@ However, script [random_streams_for_perf_stats.ts](https://github.com/practicalc
 
 However, I don't see a strong enough reason to do this, that is to replace the number into string conversions at _const bits_x_str_ and _const bits_hex_str_ with user defined functions, just to please the _scriptc_ compiler (in its current version).
 
-While this is the end of this excursion, I discovered another possibility, that is using the [QuickJS Javascript Engine](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20web%20programming/05a%20-%20web%20languages%20on%20node.js%2C%20WebAssembly%20and%20Wasmtime#compiling-javascript-into-a-standalone-executable-with-the-quickjs-javascript-engine). However, QuickJS takes JavaScript source code only, not TypeScript.
+While this is the end of this excursion, I discovered another potential possibility, that is using the [QuickJS Javascript Engine](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20web%20programming/05a%20-%20web%20languages%20on%20node.js%2C%20WebAssembly%20and%20Wasmtime#compiling-javascript-into-a-standalone-executable-with-the-quickjs-javascript-engine). However, QuickJS takes JavaScript source code only, not TypeScript.
 
 <br/>
 
