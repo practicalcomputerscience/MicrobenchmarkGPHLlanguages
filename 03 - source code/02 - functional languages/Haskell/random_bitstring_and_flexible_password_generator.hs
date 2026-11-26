@@ -266,7 +266,7 @@ main = do
 
 
   -- Freeze the mutable vector into an immutable Vector, then convert to a pure list.
-  -- This makes live much easier at the following pw_generator function, which is now a pure function!
+  -- This makes life much easier at the following pw_generator function, which is now a pure function!
   frozen_x   <- UV.freeze x
   let x_list =  UV.toList frozen_x  -- x_list is now a pure [Int]
 
