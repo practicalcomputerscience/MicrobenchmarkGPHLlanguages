@@ -8,7 +8,11 @@ https://www.purescript.org/
 
 Sources in GitHub: https://github.com/purescript/purescript
 
+Playground: https://try.purescript.org/
+
 <br/>
+
+## Idea of PureScript
 
 > PureScript is a small, strongly, statically typed programming language with expressive types, written in and inspired by Haskell, and compiling to Javascript."
 
@@ -23,10 +27,6 @@ Another quote from there in chapter [Functions and Records](https://book.purescr
 > Unlike Haskell, PureScript is strictly evaluated.
 
 ..from: [Evaluation strategy](https://github.com/purescript/documentation/blob/master/language/Differences-from-Haskell.md#evaluation-strategy)
-
-<br/>
-
-Playground: https://try.purescript.org/
 
 <br/>
 
