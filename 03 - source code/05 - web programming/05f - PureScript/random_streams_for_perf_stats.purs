@@ -1,42 +1,44 @@
--- random_streams_for_perf_stats.purs
---
--- 2026-11-18
---
--- build on Ubuntu 24 LTS: do this only once:
---                         $ mkdir random_streams_for_perf_stats
---                         $ cd random_streams_for_perf_stats
---                         $ spago init
---                         $ spago test
---                         # this is for bundling the PureScript app into one JavaScript file at ./random_streams_for_perf_stats/index.js:
---                         $ npm install --save-dev esbuild
---                         $ npm approve-scripts esbuild
---                         $ spago install random      -- install if not done yet
---                         $ spago install lists       -- install if not done yet
---                         $ spago install strings     -- install if not done yet
---                         $ spago install exceptions  -- install if not done yet
---                         $ spago install node-fs     -- install if not done yet
---                         add: "type": "module",  to top of config file ./random_streams_for_perf_stats/package.json to
---                              pars this file as a ES module and thus avoid any performance overhead by
---                              not testing it for CommonJS.
---
---                         do this with every source code change:
---                         edit Main.purs (this file) in subdir ./random_streams_for_perf_stats/src/Main.purs
---                         $ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node  # expand PATH to the esbuild executable
---
--- run on Ubuntu 24 LTS:   $ time node ./index.js => real	0m0.147s
---
---
--- $ purs --version
--- 0.15.16
--- $ spago --version
--- 1.0.5
--- $ node --version
--- v24.13.0
--- $
---
---
--- Using Array and Array.snoc for appending with end = 62500 needs 11 sec only for an array of random int numbers!!
--- Using List and List.Cons dramatically reduces it to only 24 milliseconds! (without printing ~62500 numbers)
+{-
+random_streams_for_perf_stats.purs
+
+2026-11-18
+
+build on Ubuntu 24 LTS: do this only once:
+                        $ mkdir random_streams_for_perf_stats
+                        $ cd random_streams_for_perf_stats
+                        $ spago init
+                        $ spago test
+                        # this is for bundling the PureScript app into one JavaScript file at ./random_streams_for_perf_stats/index.js:
+                        $ npm install --save-dev esbuild
+                        $ npm approve-scripts esbuild
+                        $ spago install random      -- install if not done yet
+                        $ spago install lists       -- install if not done yet
+                        $ spago install strings     -- install if not done yet
+                        $ spago install exceptions  -- install if not done yet
+                        $ spago install node-fs     -- install if not done yet
+                        add: "type": "module",  to top of config file ./random_streams_for_perf_stats/package.json to
+                             pars this file as a ES module and thus avoid any performance overhead by
+                             not testing it for CommonJS.
+
+                        do this with every source code change:
+                        edit Main.purs (this file) in subdir ./random_streams_for_perf_stats/src/Main.purs
+                        $ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node  # expand PATH to the esbuild executable
+
+run on Ubuntu 24 LTS:   $ time node ./index.js => real	0m0.147s
+
+
+$ purs --version
+0.15.16
+$ spago --version
+1.0.5
+$ node --version
+v24.13.0
+$
+
+
+Using Array and Array.snoc for appending with end = 62500 needs 11 sec only for an array of random int numbers!!
+Using List and List.Cons dramatically reduces it to only 24 milliseconds! (without printing ~62500 numbers)
+-}
 
 
 module Main where
@@ -142,12 +144,12 @@ main = do  -- do to allow multiple effectful statements inside the function body
 
   let bits_x   = String.joinWith "" result_rec.bits_x_
   -- exe speed test: fold result_rec.bits_x_ isn't faster than String.joinWith "" result_rec.bits_x_
-  
+
   let bits_hex = String.joinWith "" result_rec.bits_hex_
   -- log ("bits_x = " <> show bits_x)  -- for testing
   -- log ("bits_hex = " <> show bits_hex)   -- for testing
 
-   -- write bit stream to disk
+  -- write bit stream to disk
   catchException
     (\err -> log $ "could not write to file: " <> file_bits_x <> " ! -- " <> show err)
       -- \<parameter list> starts an inlined lambda (anonymous function)
@@ -158,7 +160,7 @@ main = do  -- do to allow multiple effectful statements inside the function body
       writeTextFile UTF8 file_bits_x bits_x
       log $ "Bit stream has been written to disk under name:  " <> file_bits_x)
 
-   -- write byte stream to disk
+  -- write byte stream to disk
   catchException
     (\err -> log $ "could not write to file: " <> file_bits_x <> " ! -- " <> show err)
     (do
