@@ -1,7 +1,5 @@
 2026-11-11: work in progress
 
-tbd: A great inspiration for the manual, that is "non-AI", development of [random_streams_for_perf_stats.purs](./random_streams_for_perf_stats.purs) was the Clojure implementation [random_streams_for_perf_stats_core.clj](tbd) for its mandatory usage of immutable data, and of course, its functional style.
-
 <br/>
 
 # PureScript
@@ -17,6 +15,14 @@ Sources in GitHub: https://github.com/purescript/purescript
 Another quote from there in chapter [Functions and Records](https://book.purescript.org/chapter3.html#functions-and-records):
 
 > ..we prefer pure functions and immutable data where possible.
+
+<br/>
+
+> Unlike Haskell, PureScript is strictly evaluated.
+
+..from: [Evaluation strategy](https://github.com/purescript/documentation/blob/master/language/Differences-from-Haskell.md#evaluation-strategy)
+
+<br/>
 
 Playground: https://try.purescript.org/
 
