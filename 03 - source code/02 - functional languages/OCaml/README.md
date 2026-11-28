@@ -64,7 +64,7 @@ $
 
 <br/>
 
-On 2026-09-16, I upgraded my OCaml version for a little source code improvement like this:
+On 2026-09-16, I upgraded my OCaml version for a little source code improvement:
 
 ```
 $ opam update
