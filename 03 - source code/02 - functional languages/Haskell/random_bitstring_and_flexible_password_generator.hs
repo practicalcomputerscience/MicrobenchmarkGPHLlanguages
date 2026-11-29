@@ -3,6 +3,7 @@ random_bitstring_and_flexible_password_generator.hs
 
 2026-07-27
 2026-07-30: redundant code deleted
+2026-11-29: simplified function input_a_valid_number
 
 
 build on Ubuntu 24 LTS: do this only once:
@@ -124,33 +125,25 @@ vectorToListUnboxed :: (UMV.Unbox a) => UMV.IOVector a -> IO [a]
 vectorToListUnboxed vec = mapM (UMV.read vec) [0 .. UMV.length vec - 1]
 
 
+-- 2026-11-29: a Google AI simplification
+--             I noticed the relative complexity of the original solution while working on the PureScript version
 input_a_valid_number :: Int -> IO Int
 input_a_valid_number n_char = do
-  -- Print the prompt (using putStr without newline, then flushing stdout so it shows up immediately)
+  -- Print the prompt (using putStr without newline, then flushing stdout, so it shows up immediately)
   putStr ("\nPassword of " ++ show n_char ++ " printable chars OK? 'y' or another integer number >= 8: ")
   -- show is polymorphic in Haskell
-  hFlush stdout  -- really needed here!
+  hFlush stdout
 
   -- SML's TextIO.inputLine leaves '\n' at the end.
   -- Haskell's getLine automatically strips the trailing newline, so we don't need String.substring math.
   answer_str <- getLine
 
-  if answer_str == "y"
-    then return n_char
-    else if not (null answer_str) && all isDigit answer_str
-      then case readMaybe answer_str :: Maybe Int of
-        Just n_char_ ->
-          if n_char_ >= 8
-            then return n_char_
-            else do
-              putStrLn "enter an integer number >= 8 or 'y'"
-              input_a_valid_number n_char
-        Nothing -> do
+  case answer_str of
+    "y" -> return n_char
+    _ | Just n <- readMaybe answer_str, n >= 8 -> return n
+      | otherwise -> do
           putStrLn "enter an integer number >= 8 or 'y'"
           input_a_valid_number n_char
-      else do
-        putStrLn "enter an integer number >= 8 or 'y'"
-        input_a_valid_number n_char
 
 
 answer_yes_or_no :: IO Bool  -- no '->' symbols here because there will be no input arguments!
