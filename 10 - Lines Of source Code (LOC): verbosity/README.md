@@ -130,8 +130,8 @@ Mercury           | 208 | compiled, mature language: lots of user-defined functi
 Standard ML (MLton) | 200 | compiled, very mature language: numerous user-defined functions needed | 2026-10-24
 Roc               | 190 | compiled, very young, pure functional programming language: numerous user-defined functions needed | 2026-10-28
 V                 | 171 | compiled, very young programming language: some user-defined functions needed | 2026-11-05
-Haskell           | 168 | compiled, very mature language: numerous user-defined functions needed | 2026-07-30
 Fortran (GNU)     | 160 | compiled, very mature language: some user-defined functions may be needed when not using the inofficial standard library | 2026-10-02
+Haskell           | 158 | compiled, very mature language: numerous user-defined functions needed | 2026-11-29
 C                 | 152 | compiled, very mature language | 2026-10-08
 Curry (KiCS2)     | 152 | compiled, very mature language | 2026-10-21
 C3                | 144 | compiled, very young language: DStrings (dynamic strings) are (still) missing some functions that are available for Strings (fixed length) => some shuffling between DStrings and Strings | 2026-01-26
