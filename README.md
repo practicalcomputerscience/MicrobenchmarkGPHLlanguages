@@ -673,6 +673,10 @@ Bottom line for me: for convincingly translating whole programs from one arbitra
 
 <br/>
 
+Fast forward to November 2026: see little chapter [Could a language like SPARK be a really good idea in the age of AI coding?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Ada#could-a-language-like-spark-be-a-really-good-idea-in-the-age-of-ai-coding)
+
+<br/>
+
 ### The 1 second execution time limit
 
 After implementing the microbenchmark program in some languages I noticed that **almost** all of them - often after some iterations of improvements - can run the "speed part" in about under 1 second:
