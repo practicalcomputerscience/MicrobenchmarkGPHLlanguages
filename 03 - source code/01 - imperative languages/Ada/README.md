@@ -26,6 +26,7 @@ Table of contents:
 - [GNAT, the GNU NYU Ada Translator](#gnat-the-gnu-nyu-ada-translator)
 - [SPARK for deductive formal program verification](#spark-for-deductive-formal-program-verification)
 - [SPARK: No Dynamic Checks or Defensive Code](#spark-no-dynamic-checks-or-defensive-code)
+- [Could a language like SPARK be a really good idea in the age of AI coding?](#)
 
 <br/>
 
@@ -259,6 +260,24 @@ from: https://www.adacore.com/languages/spark
 <br/>
 
 Since SPARK has additional aspects and does not support all Ada features, it's probably best practice to start a new project in SPARK, and not Ada, if using SPARK is anyway the final goal.
+
+<br/>
+
+#### Could a language like SPARK be a really good idea in the age of AI coding?
+
+November 2026: with so much "AI coding" going on right now, I wonder if using a programming language like SPARK could be a really good idea (again).
+
+The idea that also an AI coded computer program, which is in the end "only" a probabilistic artefact (so far), _has to be formally verified_ before further compilation and building makes a good double-check to assure that the final program will (most) probably work correctly, a program that doesn't stay a "block box" no human being has ever checked until the end of its lifetime.
+
+This double-check, first by AI coding agents and then by formal program verification, may help human coders, who still - as of November 2026 - have to personally sign for _AI coded_ programs frequently, and **who may no longer be experts in computer programming**, building big, demanding and still correctly working computer programs.
+
+<br/>
+
+Here an already "older" view from December 2025 on the matter of humanly generated source code:
+
+“Coding is dead”? Teaching computer programming in the age of AI](https://www.unesco.org/en/articles/coding-dead-teaching-computer-programming-age-ai) by Craig McNeile, University of Plymouth:
+
+> ...I don’t believe AI will replace programmers, but it could be tool that if used wisely can improve productivity, help students learn to program, to develop more sophisticated computer applications.
 
 <br/>
 
