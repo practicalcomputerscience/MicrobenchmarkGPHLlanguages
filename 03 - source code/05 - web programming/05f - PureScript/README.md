@@ -147,7 +147,7 @@ tbd: some words on: [Main.js](./Main.js) and compiling and building of [random_b
 
 <br/>
 
-[random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) features an impressive list of imports (here in alphabetical order):
+Program [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) features an impressive list of imports (here in alphabetical order):
 
 ```
 foreign import askLine :: String -> Effect String
@@ -176,7 +176,8 @@ tbd
 
 <br/>
 
-Fun fact: JavaScript _./random_bitstring_and_flexible_password_generator/index.js_, generated from PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs), has 2,443 lines of source code! (Check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_). The underlying PureScript only 129 (as of 2026-11-30), plus 3 more lines for [Main.js](./Main.js).
+Fun fact: JavaScript _./random_bitstring_and_flexible_password_generator/index.js_, generated from PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs), has 2,443 lines of source code, (check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_);
+the underlying PureScript only 129 (as of 2026-11-30), plus 3 more lines of JavaScript in [Main.js](./Main.js).
 
 <br/>
 
