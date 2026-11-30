@@ -138,12 +138,41 @@ Install these packages for each project, if not done yet:
 
 ```
 $ spago install random lists strings exceptions node-fs
-$ spago install xxxxxxxxxxxxxx tbd
+$ spago install xxxxxxxxxxxxxx tbd <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 ```
 
 <br/>
 
 tbd: some words on: [Main.js](./Main.js) and compiling and building of [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs)
+
+<br/>
+
+[random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) features an impressive list of imports (here in alphabetical order):
+
+```
+foreign import askLine :: String -> Effect String
+import Data.Array as Array  -- Helper functions for working with immutable Javascript arrays.
+import Data.Char (fromCharCode)
+import Data.Either (Either(..))
+import Data.Int (toStringAs, binary, hexadecimal, fromString, fromStringAs)
+import Data.List as List  -- https://github.com/purescript/purescript-lists
+import Data.Maybe (fromMaybe, isJust)  -- Maybe data type is for optional values
+import Data.String as String
+import Data.String.CodeUnits as CodeUnits
+import Data.String.Regex (regex, test)
+import Data.String.Regex.Flags (noFlags)
+import Effect (Effect)
+import Effect.Console (log)  -- log is an effectful function
+import Effect.Exception (catchException)
+import Effect.Random (randomInt)
+import Node.Encoding (Encoding(..))
+import Node.FS.Sync (writeTextFile)  -- Google AI
+import Prelude
+```
+
+..which may be shortened when using only _import Data_, _import Effect_, _import Node_ for example, maybe at the expensive of the readability of this script.
+
+tbd
 
 <br/>
 
