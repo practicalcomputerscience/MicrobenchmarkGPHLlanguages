@@ -16,9 +16,9 @@ Playground: https://try.purescript.org/
 
 > PureScript is a small, strongly, statically typed programming language with expressive types, written in and inspired by Haskell, and compiling to Javascript."
 
-..from "the PureScript book": [PureScript By Example](https://book.purescript.org/#purescript-by-example), which could have more examples of effectful functions according to my taste.
+..from "the PureScript book": [PureScript By Example](https://book.purescript.org/#purescript-by-example), which could have more examples of **effectful** functions according to my taste.
 
-Another quote from there in chapter [Functions and Records](https://book.purescript.org/chapter3.html#functions-and-records):
+Another quote from this book in chapter [Functions and Records](https://book.purescript.org/chapter3.html#functions-and-records):
 
 > ..we prefer pure functions and immutable data where possible.
 
@@ -88,7 +88,7 @@ $
 
 However, one part (at least) of this installation guide is no longer working, because running _$ spago bundle-app_ no longer works and the apparently new command _$ spago bundle_ also fails without any prerequisites!
 
-As PureScript claims that it "compiles to JavaScript", my goal is to transpile a PureScript script into, at best, one JavaScript script and run that on **node.js**.
+As PureScript claims that it "compiles to JavaScript", my goal is to transpile a PureScript script into, at best, one JavaScript and run that on **node.js**.
 
 I should note that a simple spago run works out of the box (and also produces some extra output in quiet mode):
 
@@ -109,7 +109,7 @@ This can be done at least locally for every project. I didn't try to find a more
 $ npm install --save-dev esbuild
 $ npm approve-scripts esbuild
 $ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node  # expand PATH to the esbuild executable
-$ node ./index.js  # run the JavaScript script on node.js
+$ node ./index.js  # run the JavaScript on node.js
 🍝
 $ 
 ```
@@ -143,5 +143,12 @@ $ spago install xxxxxxxxxxxxxx tbd
 
 <br/>
 
+tbd: some words on: [Main.js](./Main.js) and compiling and building of [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs)
+
+<br/>
+
+Fun fact: JavaScript _./random_bitstring_and_flexible_password_generator/index.js_ generated from PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) has 2,443 lines of source code! (Check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_)
+
+<br/>
 
 ##_end
