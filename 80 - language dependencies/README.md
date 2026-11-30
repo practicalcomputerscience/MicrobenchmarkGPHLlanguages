@@ -76,7 +76,7 @@ Picat | C and C++ for gcc and g++, respectively | see _README_ from sources at p
 Pike | C | https://github.com/pikelang/Pike/tree/master/src
 PowerShell | C# is mainly used for the command-line interface _pwsh_ ("PowerShell Core" to run PowerShell scripts in Linux); see from here: https://openhub.net/p/powershell/analyses/latest/languages_summary | see also for example [Program.cs](https://github.com/PowerShell/PowerShell/blob/master/src/powershell/Program.cs)
 Prolog, SWI | C for gcc or clang | https://github.com/SWI-Prolog/swipl-devel
-PureScript | the PureScript transipler, to transpile PureScript into JavaScript, is written in Haskell | https://github.com/purescript/purescript
+PureScript | the PureScript transpiler, to transpile PureScript into JavaScript, is written in Haskell | https://github.com/purescript/purescript
 Python | C for gcc or clang for CPython, which is the reference implementation of Python | see for example from [README.rst](https://github.com/python/cpython/blob/main/README.rst)
 Raku | Rakudo compiler: C for a C compiler, and a Perl 5 installation; bootstrapping also includes the help of NQP ("Not Quite Perl") files; multiplatform | [Build requirements (Installing from source)](https://github.com/rakudo/rakudo/blob/main/INSTALL.md#build-requirements-installing-from-source)
 Roc | Rust and later additionally Zig | [Building the new Roc compiler from source](https://github.com/roc-lang/roc/blob/main/BUILDING_FROM_SOURCE.md#building-the-new-roc-compiler-from-source)
