@@ -26,7 +26,7 @@ Table of contents:
 - [GNAT, the GNU NYU Ada Translator](#gnat-the-gnu-nyu-ada-translator)
 - [SPARK for deductive formal program verification](#spark-for-deductive-formal-program-verification)
 - [SPARK: No Dynamic Checks or Defensive Code](#spark-no-dynamic-checks-or-defensive-code)
-- [Could a language like SPARK be a really good idea in the age of AI coding?](#)
+- [Could a language like SPARK be a really good idea in the age of AI coding?](#could-a-language-like-spark-be-a-really-good-idea-in-the-age-of-ai-coding)
 
 <br/>
 
@@ -275,7 +275,7 @@ This double-check, first by AI coding agents and then by formal program verifica
 
 Here an already "older" view from December 2025 on the matter of humanly generated source code:
 
-“Coding is dead”? Teaching computer programming in the age of AI](https://www.unesco.org/en/articles/coding-dead-teaching-computer-programming-age-ai) by Craig McNeile, University of Plymouth:
+[“Coding is dead”? Teaching computer programming in the age of AI](https://www.unesco.org/en/articles/coding-dead-teaching-computer-programming-age-ai) by Craig McNeile, University of Plymouth:
 
 > ...I don’t believe AI will replace programmers, but it could be tool that if used wisely can improve productivity, help students learn to program, to develop more sophisticated computer applications.
 
