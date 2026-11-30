@@ -5,6 +5,7 @@ random_bitstring_and_flexible_password_generator.hs
 2026-07-30: redundant code deleted
 2026-11-29: simplified function input_a_valid_number
 2026-11-30: new definition location for n_char_default; constants before user defined functions
+2026-11-30: renamed x_arr in function pw_generator into x_list_ to avoid type confusion
 
 
 build on Ubuntu 24 LTS: do this only once:
@@ -269,12 +270,12 @@ main = do
 
   -- Define the pure function inside main (just like Standard ML)
   let pw_generator :: [Int] -> Int -> String
-      pw_generator x_arr n = loop 0 ""
+      pw_generator x_list_ n = loop 0 ""
         where
           loop :: Int -> String -> String
-          loop j pw_str =  -- j: counter for x_arr
-            -- SML 'Array.sub (x, j)' becomes list indexing 'x_arr !! j'
-            let bin0 = integer_to_bin_string (x_arr !! j)
+          loop j pw_str =  -- j: counter for x_list_
+            -- SML 'Array.sub (x, j)' becomes list indexing 'x_list_ !! j'
+            let bin0 = integer_to_bin_string (x_list_ !! j)
 
                 -- Slice the string (String.substring (bin0, start, length))
                 -- In Haskell, 'take' and 'drop' are used for slicing lists/strings
