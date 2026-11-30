@@ -283,7 +283,7 @@ $
 
 Not to mention KiCS Curry, which needs about 25 seconds for one program run (in an already improved program version)!
 
-This Haskell program shares the same last solution with the Picat solution, but not the first solution. It doesn't share the first and last solutions of the KiCS Curry implementation, though.
+This Haskell program shares the same last solution with the Picat solution, but not the first solution. It doesn't share the first and last solutions of the KiCS Curry implementation.
 
 <br/>
 
