@@ -3,6 +3,7 @@ random_streams_for_perf_stats.hs
 
 2026-07-26
 2026-07-30: redundant code deleted
+2026-11-30: constants before user defined functions
 
 
 build on Ubuntu 24 LTS: do this only once:
@@ -45,6 +46,22 @@ import Control.Exception (IOException, catch)
 --       consecutive binary digits in memory—exactly like a C or SML array:
 import qualified Data.Vector.Mutable as BMV         -- Boxed Mutable Vector (for Strings)
 import qualified Data.Vector.Unboxed.Mutable as UMV -- Unboxed Mutable Vector (for Integers)
+
+
+-- Constants
+upper_limit, m, a, c :: Int
+-- END is not working here because any identifier that begins with a capital letter
+-- is strictly reserved for Data Constructors or Type Names.
+
+upper_limit = 62499  -- 62499 for exactly 1M binary digits
+-- upper_limit = 10  -- for testing
+m      = 65521  -- = 2^16 - 15
+a      = 17364
+c      = 0
+
+file_bits_x, file_bits_hex :: FilePath
+file_bits_x   = "random_bitstring.bin"
+file_bits_hex = "random_bitstring.byte"
 
 
 -- *********************************************************
@@ -120,21 +137,6 @@ vectorToListUnboxed vec = mapM (UMV.read vec) [0 .. UMV.length vec - 1]
 -- end of user defined functions
 -- *********************************************************
 
-
--- Constants
-upper_limit, m, a, c :: Int
--- END is not working here because any identifier that begins with a capital letter
--- is strictly reserved for Data Constructors or Type Names.
-
-upper_limit = 62499  -- 62499 for exactly 1M binary digits
--- upper_limit = 10  -- for testing
-m      = 65521  -- = 2^16 - 15
-a      = 17364
-c      = 0
-
-file_bits_x, file_bits_hex :: FilePath
-file_bits_x   = "random_bitstring.bin"
-file_bits_hex = "random_bitstring.byte"
 
 
 main :: IO ()

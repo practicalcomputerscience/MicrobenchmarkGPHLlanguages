@@ -4,6 +4,7 @@ random_bitstring_and_flexible_password_generator.hs
 2026-07-27
 2026-07-30: redundant code deleted
 2026-11-29: simplified function input_a_valid_number
+2026-11-30: new definition location for n_char_default; constants before user defined functions
 
 
 build on Ubuntu 24 LTS: do this only once:
@@ -53,6 +54,27 @@ import qualified Data.Vector.Unboxed as UV
 import Data.Char (isDigit, chr)
 import Text.Read (readMaybe)
 import Text.Regex.TDFA ((=~))  -- do implicit RegEx compilation
+
+
+-- Constants
+upper_limit, m, a, c :: Int
+-- END is not working here because any identifier that begins with a capital letter
+-- is strictly reserved for Data Constructors or Type Names.
+
+upper_limit = 62499  -- 62499 for exactly 1M binary digits
+-- upper_limit = 25  -- for testing
+m      = 65521  -- = 2^16 - 15
+a      = 17364
+c      = 0
+
+file_bits_x, file_bits_hex :: FilePath
+file_bits_x   = "random_bitstring.bin"
+file_bits_hex = "random_bitstring.byte"
+
+print_re = "^[!-~]$"
+alnum_re = "^[A-Za-z0-9]$"
+
+n_char_default = 12  -- 2026-11-30: new definition location
 
 
 -- *********************************************************
@@ -169,24 +191,6 @@ bin_string_to_integer binStr = parseBinary binStr 0  -- 0 is the ini value of th
 -- *********************************************************
 
 
--- Constants
-upper_limit, m, a, c :: Int
--- END is not working here because any identifier that begins with a capital letter
--- is strictly reserved for Data Constructors or Type Names.
-
-upper_limit = 62499  -- 62499 for exactly 1M binary digits
--- upper_limit = 25  -- for testing
-m      = 65521  -- = 2^16 - 15
-a      = 17364
-c      = 0
-
-file_bits_x, file_bits_hex :: FilePath
-file_bits_x   = "random_bitstring.bin"
-file_bits_hex = "random_bitstring.byte"
-
-print_re = "^[!-~]$"
-alnum_re = "^[A-Za-z0-9]$"
-
 
 main :: IO ()
 main = do
@@ -248,7 +252,7 @@ main = do
 
 
   -- make a password of n_char printable chars: user input requested here
-  let n_char_default = 12
+  -- let n_char_default = 12  -- 2026-11-30: old definition location
   n_char :: Int <- input_a_valid_number n_char_default  --  <- strips away 'IO' and binds the plain Int
   -- putStrLn (show n_char)  -- for testing
 
