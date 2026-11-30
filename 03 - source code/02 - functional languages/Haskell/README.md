@@ -263,7 +263,7 @@ The Haskell executable is beating the other pure functional implementation for c
 
 #### Haskell: Map of Germany
 
-To compare Haskell with Curry in its [Kiel Curry System (KiCS)](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Curry#kics2-curry-maps-of-australia-and-germany) implementation, which is based on Haskell (and Curry being nearly a superset of Haskell which does't support all Haskell extensions), in terms of execution speed, I also implemented the map coloring problem of Germany in Haskell at [graph_4coloring_Germany.hs](./graph_4coloring_Germany.hs) with the friendly help of Google AI and Duck.ai:
+To compare Haskell with Curry in its [Kiel Curry System (KiCS)](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Curry#kics2-curry-maps-of-australia-and-germany) implementation, which is based on Haskell (and Curry being nearly a superset of Haskell, though it doesn't support all Haskell extensions), in terms of execution speed, I also implemented the map coloring problem of Germany in Haskell at [graph_4coloring_Germany.hs](./graph_4coloring_Germany.hs) with the friendly help of Google AI and Duck.ai:
 
 ```
 $ time ./graph_4coloring_Germany
