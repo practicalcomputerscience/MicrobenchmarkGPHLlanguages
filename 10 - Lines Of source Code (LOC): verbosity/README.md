@@ -34,6 +34,14 @@ from: [AI experiments](https://github.com/practicalcomputerscience/Microbenchmar
 
 <br/>
 
+> [!NOTE]
+> All counting below only refers to the "main source code file" of a microbenchmark program. Implementations in some languages need extra helper or configuration files, which are not considered here!
+
+One good example is [Main.js](./https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/05%20-%20web%20programming/05f%20-%20PureScript/Main.js) with 3 lines of JavaScript, because such an extra helper file is not typical for a PureScript program, but this application needs it
+(but not the "speed part" [random_streams_for_perf_stats.purs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/05%20-%20web%20programming/05f%20-%20PureScript/random_streams_for_perf_stats.purs)).
+
+<br/>
+
 #### The cloc tool
 
 After my Perl script [lines_of_source_code_count.pl](./lines_of_source_code_count.pl) miscalculated the SLOC number of the Smalltalk program initially, I gave the [CLOC tool](https://github.com/AlDanial/cloc) a try:
@@ -140,6 +148,7 @@ Gleam             | 143 | interpreted, very young language, together with Erlang
 Picat (old B-Prolog) | 142 | interpreted, mature language: lots of user-defined functions needed | 2026-06-17
 AssemblyScript    | 140 | interpreted, young language, together with WebAssembly ecosystem: lots of user-defined functions needed | 2026-05-24
 C++               | 131 | compiled, very mature language; memory-safe source code can be very well more concise and be compiled to a bit faster program than with C | 2026-10-09
+PureScript        | 129 | compiled to JavaScript, and then interpreted, JIT (Just-In-Time) compiled, or AOT (Ahead-Of-Time) compiled; young language | 2026-11-30
 Zig               | 129 | compiled, young language still going through major changes | 2026-06-17
 Odin              | 127 | compiled, young language | 2026-06-18
 Bigloo Scheme     | 126 | compiled, mature language | 2026-10-27
@@ -164,7 +173,7 @@ Kotlin            | 108 | interpreted, young language, together with Java ecosys
 Racket Scheme     | 107 | interpreted, mature language | 2026-06-18
 PHP               | 105 | usually interpreted, very mature web programming language | 2026-06-18
 Swift             | 105 | compiled, mature language | 2026-06-10
-TypeScript        | 105 | interpreted, JIT (Just-In-Time) compiled, or AOT (Ahead-Of-Time) compiled, very mature language | 2026-06-18
+TypeScript        | 105 | interpreted, JIT (Just-In-Time) compiled, or AOT (Ahead-Of-Time) compiled; very mature language | 2026-06-18
 C#                | 104 | interpreted, mature language, together with .NET ecosystem | 2026-06-18
 Crystal           | 103 | compiled, young language | 2026-06-18
 Pike              | 103 | interpreted, mature language | 2026-06-18
@@ -179,7 +188,7 @@ Dart              |  90 | just-in-time or ahead-of-time compiled, mature web pro
 Nim               |  90 | compiled, young language, which is very effective in its efforts to modernize C in terms of verbosity | 2026-05-28
 Mojo              |  89 | compiled, very young language | 2026-07-23
 PowerShell        |  87 | interpreted, mature language, together with .NET ecosystem: profiting from concise (and fast) _System.Text.StringBuilder_ source code | 2026-09-30
-CoffeeScript      |  84 | compiled to JavaScript, and then interpreted, JIT (Just-In-Time) compiled, or AOT (Ahead-Of-Time) compiled, very mature language | 2026-06-17
+CoffeeScript      |  84 | compiled to JavaScript, and then interpreted, JIT (Just-In-Time) compiled, or AOT (Ahead-Of-Time) compiled; very mature language | 2026-06-17
 Hy                |  83 | interpreted, mature language, together with Python ecosystem | 2026-07-01
 Python            |  82 | interpreted, very mature language | 2026-07-23
 
@@ -242,6 +251,7 @@ Picat (former B-Prolog) | 8
 Pike               | 1
 Prolog, SWI        | 11
 PowerShell         | 0
+PureScript         | 2
 Python             | 1
 Roc                | 9
 Ruby               | 1
