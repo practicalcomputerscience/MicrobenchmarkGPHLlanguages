@@ -164,12 +164,47 @@ changed 10 packages in 489ms
   run `npm fund` for details
 $ npm --version
 11.21.3
-$
+$ npm approve-scripts esbuild  # now try again
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Approved esbuild:
+  added esbuild@0.28.2
+$ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node
+Reading Spago workspace configuration...
+
+✓ Selecting package to build: my-project
+
+Downloading dependencies...
+Building...
+           Src   Lib   All
+Warnings     0     0     0
+Errors       0     0     0
+
+✓ Build succeeded.
+
+Bundling...
+
+  index.js  510b 
+
+⚡ Done in 1ms
+
+✓ Bundle succeeded.
+
+$ node ./index.js 
+🍝
+(node:17323) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///~/scripts/PureScript/my-project/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to ~/scripts/PureScript/my-project/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+$ 
 ```
 
 <br/>
 
-So, when you change the PureScript source code in _./\<project directory\>/src/Main.purs_, just run _$ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node_ again.
+So, when you change the PureScript source code in _./\<project directory\>/src/Main.purs_, just run again:
+
+```
+$ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node
+```
 
 Switch _--platform node_ is needed for my PureScript programs, because their execution environment is node.js, not a web browser for example.
 
