@@ -17,7 +17,7 @@ tbd: adding/to-do:
 
 - JS = JavaScript
 - TS = TypeScript
-- npm = package manager for [Node.js](https://nodejs.org/en)
+- npm = package manager for [Node.js](https://nodejs.org/en): https://www.npmjs.com/package/npm
 
 <br/>
 
