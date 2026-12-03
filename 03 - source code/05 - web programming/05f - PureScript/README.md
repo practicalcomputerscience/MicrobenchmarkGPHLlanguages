@@ -10,10 +10,10 @@ Playground: https://try.purescript.org/
 
 Table of contents:
 
-- [Idea of PureScript]()
-- [Installation tips]()
-- []()
-- []()
+- [Idea of PureScript](#installation-tips)
+- [Installation tips](#idea-of-purescript)
+- [xxx](tbd)
+- [xxx](tbd)
    
 <br/>
 
