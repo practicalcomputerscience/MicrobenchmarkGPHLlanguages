@@ -280,7 +280,7 @@ Main.purs
 $
 ```
 
-Now, everything should be ready in place to compile, build and run the _random_bitstring_and_flexible_password_generator_ application:
+Now, everything should be ready in place to compile, build and run the _random_bitstring_and_flexible_password_generator_ application (in the project's root directory):
 
 ```
 $ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node
@@ -349,7 +349,39 @@ import Prelude
 
 Fun fact: generated JavaScript file _./random_bitstring_and_flexible_password_generator/index.js_ has 2,443 lines of source code, plus 3 more lines of JavaScript in [Main.js](./Main.js)!
 
-The original PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) has only 129 lines of source code (as of 2026-11-30); check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_ for example.
+The original PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) only has 129 lines of source code (as of 2026-11-30); check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_ for example.
+
+---
+
+<br/>
+
+#### Cloc tool and npm's "python" warning
+
+You may install the **cloc** tool also with npm:
+
+```
+$ npm install -g cloc
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 1 package in 273ms
+$ cloc --version
+2.12
+$ cloc ./index.js
+...
+Language                     files          blank        comment           code
+-------------------------------------------------------------------------------
+JavaScript                       1             61            123           2443
+-------------------------------------------------------------------------------
+$
+```
+
+I got rid off this "python" warning by removing unsupported line _python=/usr/bin/python3_ in configuration file _/etc/npmrc_:
+
+```
+$ sudo cp /etc/npmrc /etc/npmrc.bak  # make a backup first
+$ sudo sed -i '/^[[:space:]]*python[[:space:]]*=/d' /etc/npmrc  # remove the unsupported line
+$
+```
 
 <br/>
 
