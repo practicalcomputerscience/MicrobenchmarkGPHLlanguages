@@ -41,7 +41,7 @@ Another quote from this book in chapter [Functions and Records](https://book.pur
 I started as officially advised at [Getting Started with PureScript](https://github.com/purescript/documentation/blob/master/guides/Getting-Started.md#getting-started-with-purescript):
 
 ```
-$ npm install -g purescript  # install PureScript with the package manager for Node.js
+$ npm install -g purescript  # globally install PureScript with the package manager for Node.js, npm
 
 added 108 packages in 7s
 
@@ -88,6 +88,35 @@ Reading Spago workspace configuration...
 ✓ Test succeeded for package "my-project".
 
 $
+```
+
+<br/>
+
+**Globally** installing PureScript as a local user may not be the best idea. Then just install it for the current user like this:
+
+```
+$ mkdir -p ~/.local
+$ npm config set prefix ~/.local
+$ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # expand your environment
+$ source ~/.bashrc  # activate the changed environment
+$ npm install -g purescript  # now, globally install PureScript with the package manager for Node.js, npm
+...
+$ command -v purs  # verify this installation
+~/.local/bin/purs
+$ purs --version  # verify this installation
+0.15.16
+$
+```
+
+Now continue with installing the Spago package manager and build tool, like shown above:
+
+```
+$ npm install -g spago
+...
+$ spago --version
+1.0.5
+$
+# continue like shown above...
 ```
 
 <br/>
