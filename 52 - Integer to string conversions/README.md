@@ -75,6 +75,7 @@ Picat | inbuilt function | inbuilt function | **user defined function** in both 
 Pike | inbuilt function | inbuilt function | inbuilt function in both cases |
 PowerShell | inbuilt function | inbuilt function | inbuilt function in both cases |
 Prolog, SWI | inbuilt function | inbuilt function | inbuilt function in both cases |
+PureScript | inbuilt function | inbuilt function | **user defined function** in both cases |
 Python | inbuilt function | inbuilt function | inbuilt function in both cases |
 Roc | **user defined function** | **user defined function** | implicitly done at integer to binary string conversion; using inbuilt function at integer to hexa-decimal string conversion | 
 Ruby | inbuilt function | inbuilt function | inbuilt function in both cases |
