@@ -149,6 +149,26 @@ $ node ./index.js  # run the JavaScript on node.js
 $ 
 ```
 
+<br/>
+
+I noticed that npm command _approve-scripts_ may make problem because of a too old npm version, or due to a suitable npm version which is shadowed by an older version.
+Then fix the npm version to be 11 at least:
+
+```
+$ hash -r  # clear Bash’s cached paths for commands
+$ npm install -g npm@11
+
+changed 10 packages in 489ms
+
+15 packages are looking for funding
+  run `npm fund` for details
+$ npm --version
+11.21.3
+$
+```
+
+<br/>
+
 So, when you change the PureScript source code in _./\<project directory\>/src/Main.purs_, just run _$ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node_ again.
 
 Switch _--platform node_ is needed for my PureScript programs, because their execution environment is node.js, not a web browser for example.
