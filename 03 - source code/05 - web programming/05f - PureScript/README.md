@@ -182,6 +182,8 @@ export const askLine = prompt => () =>
   readlineSync.question(prompt);
 ```
 
+<br/>
+
 The last step is to make sure that source code file [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) is
 saved as file _./random_bitstring_and_flexible_password_generator/src/Main.purs_
 
@@ -263,9 +265,7 @@ import Prelude
 
 Fun fact: generated JavaScript file _./random_bitstring_and_flexible_password_generator/index.js_ has 2,443 lines of source code, plus 3 more lines of JavaScript in [Main.js](./Main.js)!
 
-The original PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) has only 129 lines of source code (as of 2026-11-30).
-
-Check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_ for example.
+The original PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) has only 129 lines of source code (as of 2026-11-30); check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_ for example.
 
 <br/>
 
