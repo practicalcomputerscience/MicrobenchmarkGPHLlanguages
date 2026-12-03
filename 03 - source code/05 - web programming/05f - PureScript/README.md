@@ -188,9 +188,10 @@ saved as file _./random_bitstring_and_flexible_password_generator/src/Main.purs_
 So, directory _./random_bitstring_and_flexible_password_generator/src_ should now contain two sources (project _random_streams_for_perf_stats_ only _Main.purs_):
 
 ```
-$ ls -1 ./src
+$ ls -1 ./random_bitstring_and_flexible_password_generator/src
 Main.js
 Main.purs
+$
 ```
 
 Now, everything should be ready in place to compile, build and run the _random_bitstring_and_flexible_password_generator_ application:
@@ -260,7 +261,9 @@ import Prelude
 
 <br/>
 
-Fun fact: JavaScript _./random_bitstring_and_flexible_password_generator/index.js_, generated from PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) with 129 lines of source code (as of 2026-11-30), has 2,443 lines of source code, plus 3 more lines of JavaScript in [Main.js](./Main.js)!
+Fun fact: generated JavaScript file _./random_bitstring_and_flexible_password_generator/index.js_ has 2,443 lines of source code, plus 3 more lines of JavaScript in [Main.js](./Main.js)!
+
+The original PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) has only 129 lines of source code (as of 2026-11-30).
 
 Check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_ for example.
 
