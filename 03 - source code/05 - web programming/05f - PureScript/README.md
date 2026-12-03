@@ -1,7 +1,3 @@
-2026-11-11: work in progress
-
-<br/>
-
 # PureScript
 
 https://www.purescript.org/
@@ -10,7 +6,18 @@ Sources in GitHub: https://github.com/purescript/purescript
 
 Playground: https://try.purescript.org/
 
+---
+
+Table of contents:
+
+- [Idea of PureScript]()
+- [Installation tips]()
+- []()
+- []()
+   
 <br/>
+
+---
 
 ## Idea of PureScript
 
@@ -35,7 +42,7 @@ Another quote from this book in chapter [Functions and Records](https://book.pur
 I started as officially advised at [Getting Started with PureScript](https://github.com/purescript/documentation/blob/master/guides/Getting-Started.md#getting-started-with-purescript):
 
 ```
-$ npm install -g purescript
+$ npm install -g purescript  # install PureScript with the package manager for Node.js
 
 added 108 packages in 7s
 
@@ -116,7 +123,23 @@ $
 
 So, when you change the PureScript source code in _./\<project directory\>/src/Main.purs_, just run _$ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node_ again.
 
-Switch _--platform node_ is needed for my programs, because their execution environment is node.js, and not a web browser for example.
+Switch _--platform node_ is needed for my PureScript programs, because their execution environment is node.js, not a web browser for example.
+
+<br/>
+
+So, start the [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) project like this (for example):
+
+```
+$ mkdir random_bitstring_and_flexible_password_generator
+$ cd random_bitstring_and_flexible_password_generator
+$ spago init
+$ spago test
+$ npm install --save-dev esbuild  # for bundling the PureScript app into one JavaScript file index.js
+$ npm approve-scripts esbuild
+$
+```
+
+<br/>
 
 Another modification is to expand a project's configuration file _./package.json_ with line _"type": "module",_ like this:
 
@@ -134,16 +157,77 @@ Another modification is to expand a project's configuration file _./package.json
 
 ..to make node.js to pars the source code file as an ES module and thus to avoid any performance overhead of testing it first as a CommonJS module.
 
-Install these packages for each project, if not done yet:
+<br/>
+
+Install PureScript packages needed for both PureScript projects, _random_streams_for_perf_stats_ and _random_bitstring_and_flexible_password_generator_:
 
 ```
 $ spago install random lists strings exceptions node-fs
-$ spago install xxxxxxxxxxxxxx tbd <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 ```
 
-<br/>
+An extra [npm](https://www.npmjs.com/package/npm) package is needed for script [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs):
 
-tbd: some words on: [Main.js](./Main.js) and compiling and building of [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs)
+```
+$ npm install readline-sync
+```
+
+JavaScript file [Main.js](./Main.js) is needed for the same project in its _./[random_bitstring_and_flexible_password_generator/src_ directory:
+
+```
+import readlineSync from "readline-sync";
+export const askLine = prompt => () =>
+  readlineSync.question(prompt);
+```
+
+The last step is to make sure that source code file [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) is
+saved as file _./random_bitstring_and_flexible_password_generator/src/Main.purs_
+
+So, directory _./random_bitstring_and_flexible_password_generator/src_ contains two sources (project _random_streams_for_perf_stats_ only _Main.purs_):
+
+```
+$ ls -1 ./src
+Main.js
+Main.purs
+```
+
+Now, everything should be ready to compile, build and run the _random_bitstring_and_flexible_password_generator_ application:
+
+```
+$ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node
+Reading Spago workspace configuration...
+
+✓ Selecting package to build: random-bitstring-and-flexible-password-generator
+
+Downloading dependencies...
+Building...
+           Src   Lib   All
+Warnings     0     0     0
+Errors       0     0     0
+
+✓ Build succeeded.
+
+Bundling...
+
+  index.js  77.4kb
+
+⚡ Done in 28ms
+
+✓ Bundle succeeded.
+
+$ node ./index.js
+
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+Password of 12 printable chars OK? 'y' or another integer number >= 8: y
+
+Do you want me to use special characters like .;,+*... ? 'y' or 'n': y
+
+Your password of 12 characters is: +vun(ac:m=KV
+$
+```
 
 <br/>
 
