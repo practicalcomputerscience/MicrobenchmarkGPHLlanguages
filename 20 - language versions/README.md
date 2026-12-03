@@ -64,6 +64,7 @@ Picat | Picat version 3.9 | $ picat --version
 Pike | Pike v8.0 release 1738 Copyright © 1994-2022 Linköping University ... | $ pike -v
 PowerShell | PowerShell 7.6.2 | $ pwsh -v
 Prolog, SWI | SWI-Prolog version 9.0.4 for x86_64-linux | $ swipl --version
+PureScript | 0.15.16; 1.0.5; v24.13.0 | $ purs --version; spago --version; node --version
 Python | Python 3.12.3 | $ python3 --version
 Raku | Welcome to Rakudo™ v2025.11.; Implementing the Raku® Programming Language v6.d.; Built on MoarVM version 2025.11. | $ raku -version
 Roc | roc nightly pre-release, built from commit d73ea109 on Tue 09 Sep 2025 09:02:08 AM UTC | $ roc --version
