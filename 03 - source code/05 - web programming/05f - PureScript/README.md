@@ -12,7 +12,7 @@ Table of contents:
 
 - [Idea of PureScript](#installation-tips)
 - [Installation tips](#idea-of-purescript)
-- [xxx](tbd)
+- [Project specific configurations](#project-specific-configurations)
 - [xxx](tbd)
    
 <br/>
@@ -61,7 +61,7 @@ npm warn install-scripts   ssh2@1.17.0 (install: node install.js)
 npm warn install-scripts   cpu-features@0.0.10 (install: node buildcheck.js > buildcheck.gypi && node-gyp rebuild)
 npm warn install-scripts
 npm warn install-scripts Run `npm install -g --allow-scripts=ssh2,cpu-features` to allow these scripts once, or `npm config set allow-scripts=ssh2,cpu-features --location=user` to allow them for all global installs.
-$ spago --version  # I ignored above suggestion to make these allowances (for now)
+$ spago --version  # I ignored above suggestion to make those allowances (for now)
 1.0.5
 $ mkdir my-project  # make a test project
 $ cd my-project
@@ -95,7 +95,7 @@ $
 
 However, one part (at least) of this installation guide is no longer working, because running _$ spago bundle-app_ no longer works and the apparently new command _$ spago bundle_ also fails without any prerequisites!
 
-As PureScript claims that it "compiles to JavaScript", my goal is to transpile a PureScript script into, at best, one JavaScript and run that on **node.js**.
+As PureScript claims that it "compiles to JavaScript", my goal is to transpile a PureScript script into, at best, one JavaScript and run it on [node.js](https://nodejs.org/en).
 
 I should note that a simple spago run works out of the box (and also produces some extra output in quiet mode):
 
@@ -141,7 +141,9 @@ $
 
 <br/>
 
-Another modification is to expand a project's configuration file _./package.json_ with line _"type": "module",_ like this:
+## Project specific configurations
+
+Another modification for my projects is to expand the project's configuration file _./package.json_ with top line _"type": "module",_ like this:
 
 ```
 {
@@ -165,6 +167,8 @@ Install PureScript packages needed for both PureScript projects, _random_streams
 $ spago install random lists strings exceptions node-fs
 ```
 
+<br/>
+
 An extra [npm](https://www.npmjs.com/package/npm) package is needed for script [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs):
 
 ```
@@ -182,7 +186,7 @@ export const askLine = prompt => () =>
 The last step is to make sure that source code file [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) is
 saved as file _./random_bitstring_and_flexible_password_generator/src/Main.purs_
 
-So, directory _./random_bitstring_and_flexible_password_generator/src_ contains two sources (project _random_streams_for_perf_stats_ only _Main.purs_):
+So, directory _./random_bitstring_and_flexible_password_generator/src_ should now contain two sources (project _random_streams_for_perf_stats_ only _Main.purs_):
 
 ```
 $ ls -1 ./src
@@ -190,7 +194,7 @@ Main.js
 Main.purs
 ```
 
-Now, everything should be ready to compile, build and run the _random_bitstring_and_flexible_password_generator_ application:
+Now, everything should be ready in place to compile, build and run the _random_bitstring_and_flexible_password_generator_ application:
 
 ```
 $ PATH="$PWD/node_modules/.bin:$PATH" spago bundle --platform node
@@ -214,8 +218,7 @@ Bundling...
 
 ✓ Bundle succeeded.
 
-$ node ./index.js
-
+$ node ./index.js  # run the generated JavaScript on node.js
 
 generating a random bit stream...
 Bit stream has been written to disk under name:  random_bitstring.bin
@@ -254,14 +257,13 @@ import Node.FS.Sync (writeTextFile)  -- Google AI
 import Prelude
 ```
 
-..which may be shortened when using only _import Data_, _import Effect_, _import Node_ for example, maybe at the expensive of the readability of this script.
-
-tbd
+..which may be shortened, at least at the top of the source code, when using only _import Data_, _import Effect_, _import Node_ for example, maybe at the expensive of the readability of this script.
 
 <br/>
 
-Fun fact: JavaScript _./random_bitstring_and_flexible_password_generator/index.js_, generated from PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs), has 2,443 lines of source code, (check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_);
-the underlying PureScript only 129 (as of 2026-11-30), plus 3 more lines of JavaScript in [Main.js](./Main.js).
+Fun fact: JavaScript _./random_bitstring_and_flexible_password_generator/index.js_, generated from PureScript [random_bitstring_and_flexible_password_generator.purs](./random_bitstring_and_flexible_password_generator.purs) with 129 lines of source code (as of 2026-11-30), has 2,443 lines of source code, plus 3 more lines of JavaScript in [Main.js](./Main.js)!
+
+Check with command: _$ cloc ./random_bitstring_and_flexible_password_generator/index.js_ for example.
 
 <br/>
 
