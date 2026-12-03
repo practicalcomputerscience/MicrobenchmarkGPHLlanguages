@@ -1,20 +1,3 @@
-2026-02-03: work in progress
-
-tbd: adding/to-do:
-
-- PureScript, a **pure** functional programming language that transpiles to JavaScript: https://www.purescript.org/ --> do this only after a Haskell implementation
-- a "core web programming execution speeds diagram" with only: 
-  - TypeScript / node.js;0,065;0,001;2026-01-31
-  - TypeScript / Deno run;0,045;0,001;2026-02-11
-  - TypeScript / Bun run;0,023;0,001;2026-02-11
-  - JavaScript / node.js;0,042;0,001;2026-01-31
-  - ReScript to JS / node.js;0,045;0,002;2026-02-03
-  - CoffeeScript to JS / node.js;0,040;0,002;2026-02-15
-  - AssemblyScript on Wasmtime;0,028;0,001;2026-05-02
-  - PureScript --> compiles to readable JavaScript --> Bun????
-
-<br/>
-
 - JS = JavaScript
 - TS = TypeScript
 - npm = package manager for [Node.js](https://nodejs.org/en): https://www.npmjs.com/package/npm
@@ -722,7 +705,9 @@ With the current limitations, I decided not to implement the whole program, but 
 
 ## Complete execution speeds diagram
 
-Here's the updated execution speeds diagram with additional results from ReScript, CoffeeScript, WebAssembly and Wasmtime, the last two concepts being competitively fast in comparison to other [natively compiled to machine code languages](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/02%20-%20execution%20times#master-diagram-with-most-program-environments):
+Here's the updated execution speeds diagram with additional results from [ReScript](#rescript-ocamls-javascript), [CoffeeScript](#coffeescript),
+[PureScript](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20web%20programming/05f%20-%20PureScript#purescript),
+[WebAssembly](#the-webassembly-wasm-virtual-machine) and [Wasmtime](#the-wasmtime-runtime), the last two concepts being competitively fast in comparison to other [natively compiled to machine code languages](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/02%20-%20execution%20times#master-diagram-with-most-program-environments):
 
 ![plot](./mean_stddev_err_whiskers%20--%20web%20programming,%20full.png)
 
