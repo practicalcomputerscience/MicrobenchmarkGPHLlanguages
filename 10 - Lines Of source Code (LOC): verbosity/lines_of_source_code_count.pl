@@ -5,6 +5,7 @@
 # 2026-01-03a/06/09/13/15/18/21/24, 2026-02-05/08/11/12/16
 # 2026-03-29, 2026-05-03/11, 2026-05-17/19/21/29/30, 2026-06-11/18/19/23/28,
 # 2026-07-01/05/08/12/16/19/20/24/28
+# 2026-12-03
 #
 #
 # run on Ubuntu 24 LTS: $ perl lines_of_source_code_count.pl random_bitstring_and_flexible_password_generator.<...>
@@ -84,7 +85,7 @@ my @lang_grp11 = ("jl");
 my @lang_grp12 = ("nim");
 my @lang_grp13 = ("rb");
 my @lang_grp14 = ("st");  # Smalltalk
-my @lang_grp15 = ("curry", "hs");  # Haskell style with {-..-} group comments and -- comments
+my @lang_grp15 = ("curry", "hs", "purs");  # Haskell style with {-..-} group comments and -- comments
 my @lang_grp17 = ("pp");  # Free Pascal with (*..*) group comments and // Delphi style comments
 my $line_of_block_comment2 = 0;
 my $line_of_block_comment3 = 0;
