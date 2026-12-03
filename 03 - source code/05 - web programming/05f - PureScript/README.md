@@ -151,7 +151,7 @@ $
 
 <br/>
 
-I noticed that npm command _approve-scripts_ may make problem because of a too old npm version, or due to a suitable npm version which is shadowed by an older version.
+I noticed that npm command _approve-scripts_ may cause problem because of a too old npm version, or due to a suitable npm version which is shadowed by an older version.
 Then fix the npm version to be 11 at least:
 
 ```
