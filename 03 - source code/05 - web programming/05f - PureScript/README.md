@@ -13,7 +13,6 @@ Table of contents:
 - [Idea of PureScript](#installation-tips)
 - [Installation tips](#idea-of-purescript)
 - [Project specific configurations](#project-specific-configurations)
-- [xxx](tbd)
    
 <br/>
 
@@ -157,7 +156,7 @@ Another modification for my projects is to expand the project's configuration fi
 }
 ```
 
-..to make node.js to pars the source code file as an ES module and thus to avoid any performance overhead of testing it first as a CommonJS module.
+..to make node.js to pars the source code file as an ES module, that is an [ECMAScript](https://ecma-international.org/publications-and-standards/standards/ecma-262/) module, and thus to avoid any performance overhead of testing it first as a CommonJS module.
 
 <br/>
 
