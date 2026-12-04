@@ -12,7 +12,6 @@ Table of contents:
 - [Futhark](#futhark)
 - [Old computer programming languages learning new tricks](#old-computer-programming-languages-learning-new-tricks)
 - [Languages that were too slow](#languages-that-were-too-slow)
-- [Koka](#koka)
 - [Miranda](#miranda)
 - [Raku](#raku)
 - [Wolfram Language](#wolfram-language)
@@ -92,10 +91,6 @@ Apparently, almost nothing can be as dangerous to the popularity of a new progra
 ## Languages that were too slow
 
 These languages have (substantially) exceeded [The 1 second execution time limit](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main?tab=readme-ov-file#the-1-second-execution-time-limit):
-
-### Koka
-
-Although my [Koka](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/Koka#koka) program works correctly, and despite some experimentation with big string concatenation (2026-01-26), it's just slow with an execution time of over 3 seconds.
 
 ### Miranda
 
