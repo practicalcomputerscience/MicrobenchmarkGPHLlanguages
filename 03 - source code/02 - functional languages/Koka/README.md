@@ -1,3 +1,7 @@
+2026-12-04: work in progress
+
+tbd: TOC
+
 # Koka
 
 Koka is "a strongly typed functional-style language with effect types and handlers":
@@ -5,9 +9,31 @@ Koka is "a strongly typed functional-style language with effect types and handle
 - http://koka-lang.org/
 - https://github.com/koka-lang/koka
   
-..and has been in development since 2012 by Daan Leijen, who is still at Microsoft Research (as of September 2025): https://www.microsoft.com/en-us/research/people/daan/
+..and has been in development since 2012 by Daan Leijen, who is still at Microsoft Research (as of December 2026): https://www.microsoft.com/en-us/research/people/daan/
 
 ---
+
+## Installation tips
+
+I installed and later version upgraded as officially described here: https://github.com/koka-lang/koka/releases/tag/v3.2.9
+
+```
+$ curl -sSL https://github.com/koka-lang/koka/releases/download/v3.2.9/install.sh | sh
+Installing koka v3.2.9 for ubuntu linux-x64
+...
+Installed Koka v3.2.9 at /usr/local/bin/koka
+
+Type 'koka' to enter the interactive compiler
+
+$ koka --version
+Koka 3.2.9, 05:27:08 Sep 18 2026 (ghc release version)
+...
+$ 
+```
+
+<br/>
+
+tbd
 
 My [Koka program](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Koka/random_streams_for_perf_stats.kk) didn't make into the benchmark list because it's too slow with over 3 seconds execution time, even after compiling it with the _-O3_ optimization switch: [Languages that were too slow](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/30%20-%20languages%20that%20didn't%20make%20it%20to%20my%20list/README.md#languages-that-were-too-slow)
 
