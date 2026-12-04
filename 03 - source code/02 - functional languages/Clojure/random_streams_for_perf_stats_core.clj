@@ -2,6 +2,8 @@
 ;;
 ;; 2025-06-10/11/12/15
 ;; 2025-12-21: see below
+;; 2026-12-04: moved constants like END, m, a, c and n_char_default outside of main, like in the other functional programs
+;;
 ;;
 ;; build on Ubuntu 24 LTS: $ lein new random_streams_for_perf_stats
 ;;                         $ cd random_streams_for_perf_stats
@@ -34,6 +36,20 @@
 (set! *warn-on-reflection* false)  ; not useful for me
 
 
+; 2026-12-04: move constants out of -main:
+(def END 62500)  ; 62500 for exactly 1M binary digits; defining a variable
+; (def END 15)  ; for testing
+; (def M1 (* END 16))
+; (def K250 (* END 4))
+
+(def file_bits_x   "random_bitstring.bin")  ; declaring a string variable
+(def file_bits_hex "random_bitstring.byte")
+
+(def m 65521)  ; = 2^16 - 15; Scala: x(i) = (a*x(i - 1) + c) % m
+(def a 17364)
+(def c 0)
+
+
 ; user defined functions must come before -main:
 ;
 (defn pad16 [str_unpadded]
@@ -49,22 +65,9 @@
 (defn -main  ; defn defines a named function (fn for an anonymous function); minus char at main: starting point of program
   [& args]
 
-  (def END 62500)  ; 62500 for exactly 1M binary digits; defining a variable
-  ; (def END 15)  ; for testing
-  ; (def M1 (* END 16))
-  ; (def K250 (* END 4))
-
-  (def m 65521)  ; = 2^16 - 15; Scala: x(i) = (a*x(i - 1) + c) % m
-  (def a 17364)
-  (def c 0)
-
-  (def file_bits_x   "random_bitstring.bin")  ; declaring a string variable
-  (def file_bits_hex "random_bitstring.byte")
-
   (def x0 (+ (rand-int (- m 1)) 1))  ; end is exclusive; 2025-12-21
   ; https://clojuredocs.org/clojure.core/rand-int
   ; (println x0) ; for testing
-
 
   (println "\ngenerating a random bit stream...")
   ;
