@@ -13,11 +13,13 @@ Koka is "a strongly typed functional-style language with effect types and handle
 
 Koka source code files are first transpiled into C source code files, which are then compiled with the "usual" C compiler, here gcc.
 
+The Koka compiler itself is written in [Haskell](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell#haskell) and compiled using GHC (the Glasgow Haskell Compiler).
+
 ---
 
 ## Installation tips
 
-I installed and later version upgraded as officially described here: https://github.com/koka-lang/koka/releases/tag/v3.2.9
+I installed and later version upgraded Koka as officially described here: https://github.com/koka-lang/koka/releases/tag/v3.2.9
 
 ```
 $ curl -sSL https://github.com/koka-lang/koka/releases/download/v3.2.9/install.sh | sh
