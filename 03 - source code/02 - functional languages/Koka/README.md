@@ -11,6 +11,8 @@ Koka is "a strongly typed functional-style language with effect types and handle
   
 ..and has been in development since 2012 by Daan Leijen, who is still at Microsoft Research (as of December 2026): https://www.microsoft.com/en-us/research/people/daan/
 
+Koka source code files are first transpiled into C source code files, which are then compiled with the "usual" C compiler, here gcc.
+
 ---
 
 ## Installation tips
