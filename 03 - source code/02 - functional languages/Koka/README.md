@@ -19,6 +19,12 @@ Koka source code files are first transpiled into C source code files, which are 
 
 The Koka compiler itself is written in [Haskell](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell#haskell) and compiled using GHC (the Glasgow Haskell Compiler).
 
+Google AI:
+
+> Haskell is a very common implementation language for research compilers because algebraic data types and pattern matching make AST transformations and type inference straightforward to express.
+
+AST = Abstract Syntax Tree
+
 ---
 
 ## Installation tips
