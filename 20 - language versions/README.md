@@ -44,7 +44,7 @@ Hy | hy 1.3.0 | $ hy --version  # in Python 3.12.3 virtual environment
 Inko | inko 0.19.1 | $ inko --version
 Java | javac 25.0.2 | $ javac --version
 Julia | julia version 1.12.3 | $ julia --version
-Koka | Koka 3.2.2, 20:30:51 Jul 22 2025 (ghc release version) | $ koka --version
+Koka | Koka 3.2.9, 05:27:08 Sep 18 2026 (ghc release version) | $ koka --version
 Kotlin | info: kotlinc-jvm 2.3.0 (JRE 25.0.1+8-Ubuntu-124.04) | $ $HOME/.sdkman/candidates/kotlin/current/bin/kotlinc -version
 Lua | Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio | $ lua -v
 LuaJIT | LuaJIT 2.1.1753364724 -- Copyright (C) 2005-2025 Mike Pall. https://luajit.org/ | $ luajit -v
