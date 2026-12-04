@@ -2,7 +2,7 @@
 ;;
 ;; 2025-06-10/11/12/15
 ;; 2025-12-21: see below
-;; 2026-12-04: moved constants like END, m, a, c and n_char_default outside of main, like in the other functional programs
+;; 2026-12-04: moved constants like END, m, a, c outside of main, like in the other functional programs
 ;;
 ;;
 ;; build on Ubuntu 24 LTS: $ lein new random_streams_for_perf_stats
