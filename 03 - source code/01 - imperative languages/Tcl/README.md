@@ -94,7 +94,7 @@ $
 
 <br/>
 
-ollama run qwen2.5-coder:14b-instruct-q8_0
+tbd: _$ ollama run qwen2.5-coder:14b-instruct-q8_0_
 
 <br/>
 
