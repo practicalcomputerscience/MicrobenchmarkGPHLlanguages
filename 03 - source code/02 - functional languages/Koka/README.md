@@ -77,7 +77,7 @@ By the way: the mutable _**array**_ type is not implemented yet ([github.com/kok
 
 ### A much faster user defined function _integer_to_bin_string()_ with precomputed 4-bit nibbles
 
-Google AI suggested also to refactor user defined function _integer_to_bin_string()_ into this, when you only have to process (unsigned) integer numbers with 16 bits length:
+Google AI suggested also to refactor user defined function _integer_to_bin_string()_ into this, when you only have to process (unsigned) integer numbers of 16 bits length:
 
 ```
 // Google AI: precomputed 4-bit nibbles make binary conversion instant (O(1) lookups)
@@ -100,7 +100,7 @@ for converting an integer value into its binary string representation. (Instead,
 Implementing this Google AI solution, only at user defined function _integer_to_bin_string()_, could bring down execution substantially further to about 14 milliseconds!
 (measured with command _$ sudo perf stat -r 20 ./random-streams-for-perf-stats-nibbles_ for example.)
 
-The idea of this algorithm could be also used to compute the hexadecimal string representation of an integer number, like this Google AI solution (for Koka) for example:
+The idea of this algorithm could also be used to compute the hexadecimal string representation of an integer number, like this Google AI solution for Koka for example:
 
 ```
 val hex-digits = [
@@ -115,7 +115,7 @@ fun integer_to_hex_string(nbr : int) : exn string
   h3 ++ h2 ++ h1 ++ h0
 ```
 
-However, in case of Koka, this is not making a faster executable than using again Google AI's idea to just use an inbuilt Koka function (which I overlooked when initially writing this program):
+However, in case of Koka, this is not making a faster executable than using again Google AI's idea to just use inbuilt Koka function _.show-hex()_ (which I overlooked when initially writing this program):
 
 ```
 fun integer_to_hex_string(nbr : int) : string
