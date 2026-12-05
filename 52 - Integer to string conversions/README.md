@@ -93,4 +93,19 @@ Zig | inbuilt function | inbuilt function | inbuilt function in both cases |
 
 <br/>
 
+## Fast nibble-based solutions for integer to binary and hexadecimal string conversions
+
+In case that a programming language is missing an inbuilt or 3rd party function to convert (unsigned) 16 bit integer numbers into their binary string representations, Goole AI suggested a speedy algorithm
+based on using precomputed 4-bit nibbles from "0000" to "1111", which makes these conversions instant (O(1)) lookups:
+
+[A much faster user defined function integer_to_bin_string() with precomputed 4-bit nibbles](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/02%20-%20functional%20languages/Koka/README.md#a-much-faster-user-defined-function-integer_to_bin_string-with-precomputed-4-bit-nibbles) (*)
+
+The same idea also works for converting (unsigned) 16 bit integer numbers into their hexadecimal string representations. However, and as above table shows, more languages feature a ready solution for this kind of conversion, a solution which may also be competitively fast (and not being restricted to unsigned 16 bit integer numbers).
+
+However, I didn't implement this Google AI algorithm in any language implementation (and won't do it):
+
+> ...to not start another execution speed optimization circus for the numerous programming languages (19 times as of 2026-12-05!) which don't have an inbuilt function for converting an integer value into its binary string representation.
+
+from (*).
+
 ##_end
