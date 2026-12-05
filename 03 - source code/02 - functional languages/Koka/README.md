@@ -77,7 +77,7 @@ By the way: the mutable _**array**_ type is not implemented yet ([github.com/kok
 
 ### A much faster user defined function _integer_to_bin_string()_ with precomputed 4-bit nibbles
 
-Google AI suggested also to refactor user defined function _integer_to_bin_string()_ into this:
+Google AI suggested also to refactor user defined function _integer_to_bin_string()_ into this, when you only have to process (unsigned) integer numbers with 16 bits length:
 
 ```
 // Google AI: precomputed 4-bit nibbles make binary conversion instant (O(1) lookups)
