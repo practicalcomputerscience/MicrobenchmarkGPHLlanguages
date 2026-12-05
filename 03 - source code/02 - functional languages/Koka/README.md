@@ -29,6 +29,8 @@ Table of contents:
 
 <br/>
 
+---
+
 ## Installation tips
 
 I installed and later version upgraded Koka (from originally v3.2.2) as officially described here: https://github.com/koka-lang/koka/releases/tag/v3.2.9
@@ -51,7 +53,7 @@ $
 
 ## Be careful with plain string concatenations in a bigger loop
 
-My old solution from 2025 was based on this idea, which is often not a good idea (but not in all cases!), also not in functional programming:
+My original solution from 2025 was based on this idea, which is often not a good idea (but not in all cases!), also not in functional programming:
 
 > This program is doing simple string concatenations with the _++_ operator in a recursive loop (_bits_x := bits_x ++ bits_x_str_), ...
 
@@ -67,7 +69,9 @@ So, I could move Koka from the list of [Languages that were too slow](https://gi
 
 According to my test, putting the randomly generated integer numbers (x_) into a _vector_ instead of a _list_, didn't improve execution speed further (so, I didn't do it).
 
-I didn't try to put the strings computed from the randomly generated integer numbers (these are _bits_x_str_ and _bits_hex_str_) into vectors too, since Google AI suggested not to do it.
+I didn't try to put the strings computed from the randomly generated integer numbers (_bits_x_str_ and _bits_hex_str_) into vectors too, since Google AI suggested not to do it.
+
+By the way: the mutable _**array**_ type is not implemented yet ([github.com/koka-lang/koka/blob/dev/lib/std/data/array.kk#L9](https://github.com/koka-lang/koka/blob/dev/lib/std/data/array.kk#L9)).
 
 <br/>
 
@@ -96,7 +100,7 @@ for converting an integer value into its binary string representation. (Instead,
 Implementing this Google AI solution, only at user defined function _integer_to_bin_string()_, could bring down execution substantially further to about 14 milliseconds!
 (measured with command _$ sudo perf stat -r 20 ./random-streams-for-perf-stats-nibbles_ for example.)
 
-The idea of this algorithm could be also used to compute the hexadecimal string representation of an integer number, for example like this Google AI solution (for Koka):
+The idea of this algorithm could be also used to compute the hexadecimal string representation of an integer number, like this Google AI solution (for Koka) for example:
 
 ```
 val hex-digits = [
@@ -154,10 +158,6 @@ fun integer_to_hex_string (n : int): string =
     paddedHex
   end
 ```
-
-<br/>
-
-By the way: the mutable _**array**_ type is not implemented yet ([github.com/koka-lang/koka/blob/dev/lib/std/data/array.kk#L9](https://github.com/koka-lang/koka/blob/dev/lib/std/data/array.kk#L9)).
 
 <br/>
 
