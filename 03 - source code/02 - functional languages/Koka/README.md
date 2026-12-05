@@ -21,6 +21,12 @@ AST = Abstract Syntax Tree
 
 ---
 
+Table of contents:
+
+- [Installation tips](#installation-tips)
+- [Be careful with plain string concatenations in a bigger loop](#be-careful-with-plain-string-concatenations-in-a-bigger-loop)
+- [A much faster user defined function integer_to_bin_string() with precomputed 4-bit nibbles](#a-much-faster-user-defined-function-integer_to_bin_string-with-precomputed-4-bit-nibbles)
+
 <br/>
 
 ## Installation tips
