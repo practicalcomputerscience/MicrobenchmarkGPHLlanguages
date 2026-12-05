@@ -30,10 +30,10 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 Update 2026-12-05:
 
-I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which is not better here on a RTX 5060 Ti graphics card with 16 GB VRAM),
+I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which is not better on a RTX 5060 Ti graphics card with 16 GB VRAM according to my experience),
 being run with ollama (version 0.40.19).
 
-The job was just to transpile this working PowerShell script, itself being created by local prompt coding with slight manual and cosmetic enhancements, into a Tcl (8.6) script:
+The job was just to transpile this working PowerShell script, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl (8.6) script:
 
 ```
 param (
