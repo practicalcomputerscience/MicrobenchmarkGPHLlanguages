@@ -92,6 +92,8 @@ Standard deviation: 1.289 ms
 $
 ```
 
+Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any special configuration) could not do this tanspilation job within a reasonable amount of time. After iteration number 4 or so I gave up. Asking Google AI gave me a cleanly working Tcl program right out of the box. But that was not the idea behind this transpilation test job.
+
 <br/>
 
 tbd: _$ ollama run qwen2.5-coder:14b-instruct-q8_0_
