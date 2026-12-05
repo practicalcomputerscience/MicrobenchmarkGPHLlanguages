@@ -1,3 +1,5 @@
+2026-12-05: work in progress
+
 # Tcl
 
 https://www.tcl-lang.org/
@@ -21,6 +23,78 @@ I think that Tcl is an interesting alternative to [Perl 5](https://github.com/pr
 From [Features and Benefits](https://www.tcl-lang.org/about/features.html): 
 
 > The most important reason why people use Tcl is that it gets their job done faster. In many cases you can implement applications 5-10x faster with Tcl than with other languages, especially if the application involves GUIs, string-handling, or integration.
+
+<br/>
+
+#### Tcl is not the favorite language of your (small) local LLM in 2026
+
+Update 2026-12-05:
+
+I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which is not better here on a RTX 5060 Ti graphics card with 16 GB VRAM),
+being run with ollama (version 0.40.19).
+
+The job was just to transpile this working PowerShell script, itself being created by local prompt coding with slight manual and cosmetic enhancements, into a Tcl (8.6) script:
+
+```
+param (
+    [Parameter(Mandatory=$true)]
+    [int]$n,
+    
+    [Parameter(Mandatory=$true)]
+    [string]$program
+)
+
+# Initialize arrays to store execution times
+$executionTimes = @()
+
+# Loop to run the program multiple times
+for ($i = 0; $i -lt $n; $i++) {
+    # Start the stopwatch
+    $sw = [System.Diagnostics.Stopwatch]::StartNew()
+    
+    # Execute the program
+    & $program
+    
+    # Stop the stopwatch
+    $sw.Stop()
+    
+    # Store the execution time in milliseconds
+    $executionTimes += $sw.Elapsed.TotalMilliseconds
+}
+
+# Calculate mean execution time
+$meanTime = [math]::Round(($executionTimes | Measure-Object -Average).Average, 3)
+
+# Calculate standard deviation
+$stdDeviation = [math]::Round([math]::Sqrt(($executionTimes | Measure-Object -Sum { ($_ - $meanTime) * ($_ - $meanTime) }).Sum / $n), 3)
+
+# Output the results
+Write-Host "`n============================="  # me, 2026-12-05
+Write-Host "Number of program runs: $n"       # me, 2026-12-05
+Write-Host "Mean execution time: $meanTime ms"
+Write-Host "Standard deviation: $stdDeviation ms"
+```
+
+Run this script like this for example:
+
+```
+$ pwsh ./exe_times_stats_local_llm3.ps -n 10 -program ./random-streams-for-perf-stats_Koka
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+...
+
+=============================
+Number of program runs: 10
+Mean execution time: 30.315 ms
+Standard deviation: 1.289 ms
+$
+```
+
+<br/>
+
+ollama run qwen2.5-coder:14b-instruct-q8_0
 
 <br/>
 
