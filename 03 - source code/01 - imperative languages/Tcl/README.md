@@ -101,7 +101,7 @@ But then I discovered the local [Strata](https://github.com/Niko1221/Strata/tree
 
 It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) in a system with 32 GB of RAM (DDR5) for _agentic coding_.
 
-Although, Ollama is also usable for agentic coding, but with Ollama the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware:
+Although, Ollama is also usable for agentic coding, but with Ollama the model must completely fit into the VRAM (as of December 2026 and as I understand it); Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware:
 
 ```
 $ sudo apt update  # if not done, get a compatible NVIDIA driver ready for the discrete graphics card
@@ -172,7 +172,7 @@ Output matches the original's layout and formatting (only the measured timings d
 
 Usage:
 
-### bash  -- I had to replace the triple backtick marks with the # character, here and everywhere else in OpenCode's terminal output
+### bash  -- I replaced the triple backtick marks with ### characters, here and everywhere else in OpenCode's terminal output to show the intended ouput
 ./exe_times_stats.tcl <n> <program>
 # or, matching the PowerShell parameters:
 ./exe_times_stats.tcl -n <n> -program <program>
@@ -212,9 +212,9 @@ Perfect.
 
 <br/>
 
-In case that there would have been a need to generate a Tcl script like this from scratch, my prompt for OpenCode would look like shown below.
+In case that there would have been a need to generate a Tcl script like this **from scratch**, my prompt for OpenCode would look like shown below.
 
-But first, make OpenCode to "unlearn" everything it may have learned so far from prior sessions to see how it could handle this Tcl coding job from scratch. So, you may list prior sessions:
+But first, make OpenCode to "unlearn" everything it may have learned so far from prior sessions to see how it could handle the Tcl coding job from scratch. So, you may list prior sessions:
 
 ```
 $ opencode session list
@@ -244,11 +244,9 @@ Run and test this script with tclsh and time measured program ./random_streams_f
 A script run should look like this, where the user provides two arguments: \
 tclsh exe_times_stats_scratch.tcl -n <number of program runs> - program <name of executed program>" < /dev/null
 ...
-
-$
 ```
 
-OpenCode got me Tcl script _exe_times_stats_scratch.tcl_, and even noticed an error in above prompt:
+OpenCode got me Tcl script _exe_times_stats_scratch.tcl_, and even noticed an error in my prompt:
 
 ```
 ...
