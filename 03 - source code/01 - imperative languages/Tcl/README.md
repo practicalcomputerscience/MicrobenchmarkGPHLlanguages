@@ -32,6 +32,8 @@ Update 2026-12-05/07:
 
 I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which are not producing better code on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience), being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
 
+By the way: the Qwen2 series, "comprising 0.5 to 72 billion parameter models", has been published in the second half of 2024: [Qwen2 Technical Report](https://huggingface.co/papers/2407.10671), so something like "really old" in December 2026 already.
+
 The job was just to transpile this working PowerShell script named _exe_times_stats.ps_, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl script:
 
 ```
@@ -134,6 +136,10 @@ $ strata launch --family inkling-2-mini --model sq-20  # download and start this
 As shown in the hopefully now opened TUI (Terminal-based User Interface), the resources Strata is using right now should be indicated:
 
 ![plot](./local%20LLM%2C%20OpenCode%20with%20Strata%2C%202026-12-07%20--%20strata%20launch.png)
+
+Here's the background of this very modern model: [Inkling 2 Mini Model Card](https://thinkingmachines.ai/model-card/inkling-2-mini/), just released in November 2026.
+
+<br/>
 
 Open a second terminal to allow Strata to monitor your system setup permanently at this TUI in the first terminal.
 So, run these commands in the second terminal:
