@@ -97,8 +97,9 @@ Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any s
 
 But then I discovered the local [Strata](https://github.com/Niko1221/Strata/tree/main) inference engine!
 
-It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) in a system with 32 GB of RAM (DDR5) for _agentic coding_
-(though, Ollama is also usable for agentic coding, but then the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware):
+It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) in a system with 32 GB of RAM (DDR5) for _agentic coding_.
+
+Although, Ollama is also usable for agentic coding, but then the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware:
 
 ```
 $ sudo apt update  # if not done, get a compatible NVIDIA driver ready for the discrete graphics card
@@ -146,7 +147,7 @@ $
 
 tbd: result?
 
-The terminal standard input redirection _< /dev/null_ prevents opencode from hanging while waiting for interactive standard input,
+The terminal standard input redirection _< /dev/null_ prevents opencode from hanging while waiting for standard input,
 because the very first run of opencode may take some time while it downloads its initial plugin (adapted from Google AI).
 
 tbd: possible already?
