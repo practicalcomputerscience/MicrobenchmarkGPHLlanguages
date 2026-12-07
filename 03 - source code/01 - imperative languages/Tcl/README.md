@@ -1,3 +1,9 @@
+2026-12-07: again, a work in progress
+
+tbd: toc
+
+<br/>
+
 # Tcl
 
 https://www.tcl-lang.org/
@@ -28,7 +34,7 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 Update 2026-12-05/07:
 
-### Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
+## Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
 
 I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which are not producing better code on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience), being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
 
@@ -353,6 +359,8 @@ Then there can be only one possibility, that is subtype _GA107-325-K2-A1_: [NVID
 <br/>
 
 ---
+
+## Welcome to configuration hell: why the PowerShell transpilation job (originally) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine
 
 tbd: copying a Strata model from one machine to another with different hardware: 
 
