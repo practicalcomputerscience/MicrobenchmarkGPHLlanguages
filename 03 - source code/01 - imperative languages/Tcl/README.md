@@ -188,6 +188,10 @@ You don't have to stop Strata while editing. Just add the desired model after _"
 ...
 ```
 
+> [!IMPORTANT]
+> At this moment, I highly recommend to stop and re-start Strata, and in its TUI to select the copied ("installed") model.
+> Reason is that Strata then aims to tune this copied model, a thing which is almost mandatory to do on a new machine for a copied model.
+
 <br/>
 
 Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task:
