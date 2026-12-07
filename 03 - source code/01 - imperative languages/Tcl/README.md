@@ -1,26 +1,26 @@
-2026-12-07: again, a work in progress
-
-tbd: toc
-
-<br/>
-
 # Tcl
 
 https://www.tcl-lang.org/
+
+---
+
+Table of contents:
+
+- [Idea of Tcl](#)
+- [Installation and compilation tips](#)
+- [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](#)
+- [Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine](#)
+
+<br/>
+
+---
+
+## Idea of Tcl
 
 TCL (originally "Tool Command Language") influenced the design of
 [PHP](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20web%20programming/05c%20-%20PHP%20on%20the%20Zend%20Engine%20virtual%20machine#php)
 and [PowerShell](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/PowerShell#powershell),
 and thus should be included in my list of tested languages.
-
-I also tested latest version 9.0.3 (as of 2026-06-19), along with long term version 8.6, which ships with many Linux distributions out of the box.
-
-I compiled this new version from sources (https://www.tcl-lang.org/software/tcltk/download.html) (on a different platform), only to notice that it's about 8% slower than established version 8.6
-at the speed part of the microbenchmark program: [random_streams_for_perf_stats.tcl](tbd) (still with _set_ instead of _list_ for the random integer numbers)
-
-Tcl version 9 looks like a significant step in language modernization: https://www.tcl-lang.org/software/tcltk/9.0.html
-
-<br/>
 
 I think that Tcl is an interesting alternative to [Perl 5](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Perl%205#perl-5) as a scripting language, and same like PowerShell, I think it's also an underrated language:
 
@@ -29,6 +29,15 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 > The most important reason why people use Tcl is that it gets their job done faster. In many cases you can implement applications 5-10x faster with Tcl than with other languages, especially if the application involves GUIs, string-handling, or integration.
 
 <br/>
+
+## Installation and compilation tips
+
+I also tested latest version 9.0.3 (as of 2026-06-19), along with long term version 8.6, which ships with many Linux distributions out of the box.
+
+I compiled this new version from sources (https://www.tcl-lang.org/software/tcltk/download.html) (on a different platform), only to notice that it's about 8% slower than established version 8.6
+at the speed part of the microbenchmark program: [random_streams_for_perf_stats.tcl](tbd) (still with _set_ instead of _list_ for the random integer numbers)
+
+Tcl version 9 looks like a significant step in language modernization: https://www.tcl-lang.org/software/tcltk/9.0.html
 
 <br/>
 
@@ -332,6 +341,145 @@ Different terminal output, but again perfect!
 
 <br/>
 
+## Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine
+
+Copying a Strata model from one machine to another with different hardware, or not, is desired with these big and bigger models.
+
+I came to the conclusion: you can safely do that; but:
+
+> [!NOTE]
+> If things don't go well on the target machine, be it with different hardware or the same, with the same Strata and OpenCode combo with the same model, then something else is most probably wrong there.
+
+I spent a full day with experimenting, configuring and testing to try to find out why the quality of Tcl script generation on the new RTX 5060 target machine was so poor.
+
+For hours, I could not replicate both success stories from the RTX 3050 machine, that is the Powershell script transpilation into a Tcl script and writing a functionally equivalent Tcl script from scratch.
+
+<br/>
+
+At first, I was naively thinking that such a replication could only be a "walk in the park". Far from it!
+
+The interaction between OpenCode and Strata is apparently very complex.
+
+<br/>
+
+In the end, it became clear to me (and Google AI), that the totally unacceptable outcomes from the RTX 5060 machine were rooted in its **bad configuration**,
+even though I thought yeasterday that I got finally everything right there, see <quote> ? TBD <quote from part (2)>?
+
+On the RTX 3050 machine, which I only configured after the RTX 5060 machine, I was just incredible lucky to do installation and configuration of Strata and OpenCode right from start "correctly",
+while on the RTX 5060 machine at first I had a messy, non-working setup: Remember... <quote from part (2)>
+
+<br/>
+
+Google AI thinks this about generating the Tcl script:
+
+> Even on the exact same machine, running the exact same prompt twice with default temperature will sometimes produce the 165-line version with -n/-program flags and self-testing,
+> and sometimes produce the shorter positional-argument version, unless your prompt explicitly specifies the exact requirements like -n/-program flags and tclsh verification.
+
+These exact specifications are exactly the things I try to avoid. Because such a job is only moving the coding problem into a specification problem.
+
+<br/>
+
+MY FINAL SOLUTION for both machines, RTX 3050 + RTX 5060:
+
+- same opencode.json config file (made by Google AI) 
+- same AGENTS.md config file (made by Google AI, with a slight adaption of mine)
+
+Make the _opencode.json_ config file like this:
+
+```
+cat << 'EOF' > ~/.config/opencode/opencode.json
+{
+  "$schema": "https://opencode.ai",
+  "model": "strata/inkling-2-mini-sq-20",
+  "compaction": {
+    "auto": true,
+    "reserved": 16384
+  },
+  "share": "disabled",
+  "provider": {
+    "strata": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strata (local)",
+      "options": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "strata-local",
+        "timeout": 600000
+      },
+      "models": {
+        "inkling-2-mini-sq-20": {
+          "name": "Inkling 2 Mini SQv2-20 (Strata, local)",
+          "tool_call": true,
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "options": {
+            "temperature": 0.15,
+            "top_p": 0.9
+          },
+          "limit": {
+            "context": 131072,
+            "input": 98304,
+            "output": 32768
+          }
+        },
+        "inkling-2-mini-sq-15": {
+          "name": "Inkling 2 Mini SQ-15 (Strata, local)",
+          "tool_call": true,
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "options": {
+            "temperature": 0.15,
+            "top_p": 0.9
+          },
+          "limit": {
+            "context": 131072,
+            "input": 98304,
+            "output": 32768
+          }
+        },
+        "qwen3.6-35b-a3b-ud-q4_k_xl": {
+          "name": "Qwen3.6-35B-A3B (Strata, local)",
+          "tool_call": true,
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "options": {
+            "temperature": 0.15,
+            "top_p": 0.9
+          },
+          "limit": {
+            "context": 32768,
+            "input": 24576,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
+}
+EOF
+```
+
+Make the _AGENTS.md_ config file like this:
+
+```
+cat << 'EOF' > ~/.config/opencode/AGENTS.md
+- Always verify generated scripts or code by executing them in the shell before finishing.
+- When wrapping or timing external CLI programs, inherit standard streams (`<@stdin >@stdout 2>@stderr`) so child console output is visible unless asked otherwise, and use high-resolution timers (`clock microseconds`) with floating-point arithmetic.
+- Check the working directory for exact filenames if a referenced binary or file is not immediately found.
+EOF
+```
+
+<br/>
+
+Finally, both machines, at least with the _inkling-2-mini-sq-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
+
+<br/>
+
 ---
 
 (*) how to find out the _exact_ version of a gpu in use?
@@ -356,47 +504,6 @@ $
 Then there can be only one possibility, that is subtype _GA107-325-K2-A1_: [NVIDIA GA107](https://www.techpowerup.com/gpu-specs/nvidia-ga107.g988)
 
 ..which was released in February 2024: [NVIDIA GeForce RTX 3050 6 GB](https://www.techpowerup.com/gpu-specs/geforce-rtx-3050-6-gb.c4188)
-
-<br/>
-
----
-
-## Welcome to configuration hell: why the PowerShell transpilation job (originally) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine
-
-tbd: copying a Strata model from one machine to another with different hardware: you can do that. If things don't go well on the target machine with different hardware with a Strata and OpenCode combo with the same model, then something else is most probably wrong there.
-
-- no ~/.config/opencode/opencode.json in RTX 3050 machine => deleting it in the RTX 5060 machine => much better source code output, but still not at the level of perfection of the RTX 3050 machine
-
-- OpenCode v1 (RTX 3050) vs. v2 (RTX 3050 + RTX 5060) default agent prompt & tool-use behavior:
-
-=> Google AI: "OpenCode v2's build system prompt is more conservative about running unrequested shell tests unless prompted,
-whereas v1's agent loop routinely executed and verified generated scripts automatically."
-
-However, this is exactly the type of language specific prompt I try to avoid:
-
-"opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script ./exe_times_stats.tcl with the exact same functionality,
-CLI flags (-n and -program as well as positional args), stream redirection, rounding, and error handling.
-Verify the script by running it with tclsh." < /dev/null" (a Google AI proposal)
-
-RTX 5060 machine: $ ~/.opencode/bin/opencode --version
-opencode v2.4.5
-$ whereis opencode
-opencode: /home/booser/.opencode/bin/opencode
-$
-
-RTX 3050 machine: $ ~/.opencode/bin/opencode --version
-opencode v2.4.5
-$ whereis opencode
-opencode: /home/booser/.opencode/bin/opencode
-$ 
-
-Google AI thinks this:
-
-Even on the exact same machine, running the exact same prompt twice with default temperature will sometimes produce the 165-line version with -n/-program flags and self-testing, and sometimes produce the shorter positional-argument version—unless your prompt explicitly specifies the exact requirements like -n/-program flags and tclsh verification.
-
-
-
-
 
 <br/>
 
