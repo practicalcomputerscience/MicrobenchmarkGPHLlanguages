@@ -181,6 +181,10 @@ You don't have to stop Strata while editing. Just add the desired model after _"
 ...
 ```
 
+However, it's still probable that at the next command for OpenCode the model name must be provided explicitly, like for example: _$ opencode run --model strata/inkling-2-mini-sq-20 "..."  < /dev/null_
+
+(I'm still learning how to master all the configurations...)
+
 <br/>
 
 Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task:
