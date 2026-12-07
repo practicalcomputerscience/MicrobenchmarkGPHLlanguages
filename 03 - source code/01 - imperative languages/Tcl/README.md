@@ -149,42 +149,169 @@ opencode v2.4.5
 $
 ```
 
+<br/>
+
 Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task:
 
 ```
 $ opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality." < /dev/null
+...  # OpenCode is working...
+$
+```
+
+The standard input redirection _< /dev/null_ at the end of this command prevents OpenCode from hanging while waiting for standard input,
+because the very first run of OpenCode may take some time while it downloads its initial plugin (adapted from Google AI).
+
+Two minutes later or so (I didn't stopwatch OpenCode's exact execution time, but it was decently low), OpenCode got me Tcl script _exe_times_stats.tcl_, including instructions how to run it flexibly:
+
+```
 ...
+Output matches the original's layout and formatting (only the measured timings differ, as expected). The port is complete and verified.
+
+**Created `~/Local_LLM/exe_times_stats.tcl`** — a Tcl 8.6 port of `exe_times_stats.ps`.
+
+Usage:
+
+### bash  -- I had to replace the triple backtick marks with the # character, here and everywhere else in OpenCode's terminal output
+./exe_times_stats.tcl <n> <program>
+# or, matching the PowerShell parameters:
+./exe_times_stats.tcl -n <n> -program <program>
+###
+
+Translation notes:
+
+- **Timing**: replaced `System.Diagnostics.Stopwatch` with `clock microseconds`, then converts to milliseconds.
+- **Execution**: `exec $program <@stdin >@stdout 2>@stderr` runs the program as a single command token (like `& $program`) with inherited streams, so child output appears on the console identically.
+- **Statistics**: mean and standard deviation use the same formula (`sqrt(sum((x-mean)²)/n)`), rounded to 3 decimals. The original computes the deviation around the *already-rounded* mean; the port preserves that behavior.
+- **Error handling**: a non-zero exit status is ignored (PowerShell doesn't treat it as an error there), while an unlaunchable program prints a warning and the loop continues, mirroring PowerShell's non-terminating error.
+- **Output**: same leading blank line, separator, labels, and PowerShell-style number rendering (trailing zeros stripped, e.g. `12.5 ms`, `0 ms`).
+- **Additions**: input validation (`n` must be a positive integer) and `-h/--help`.
+
+The original `.ps` file was left untouched.
 $
 ```
 
-tbd: result?
-
-The terminal standard input redirection _< /dev/null_ prevents opencode from hanging while waiting for standard input,
-because the very first run of opencode may take some time while it downloads its initial plugin (adapted from Google AI).
-
-tbd: possible already?
+Let's test it:
 
 ```
-$ tclsh exe_times_stats.tcl -n 5 -program ./random-streams-for-perf-stats_Koka
-<tbd>
+$ tclsh ./exe_times_stats.tcl -n 10 -program ./random-streams-for-perf-stats_Koka
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+...
+
+=============================
+Number of program runs: 10
+Mean execution time: 25.189 ms
+Standard deviation: 1.073 ms
+$ 
+```
+
+Perfect.
+
+<br/>
+
+In case that there would have been a need to generate a Tcl script like this from scratch, my prompt for OpenCode would look like shown below.
+
+But first, make OpenCode to "unlearn" everything it may have learned so far from prior sessions to see how it could handle this Tcl coding job from scratch. So, you may list prior sessions:
+
+```
+$ opencode session list
+...
+ses_db23227a4ffeldlZA4cX1RhOkr  Tcl execution time statistics   12/7/2026, 1:02:14 AM  # press [q] to quit
+$ 
+```
+
+Delete them now:
+
+```
+$ opencode session list --format json | jq -r '.[].id' | xargs -r -n1 opencode session delete
+...
+Session ses_db23227a4ffeldlZA4cX1RhOkr deleted
 $
 ```
 
-tbd: result?
-
-Needed?
+I close this terminal now and start with a new one, just to be sure:
 
 ```
-$ opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality. \
+$ opencode run "Make a Tcl script which measures the mean execution time of an executed program. \
+Also calculate the standard deviation of measured execution times. \
 Indicate measured times with three fractional digits. \
 Indicate the number of program runs. \
-Time measurements are shown in milliseconds. \
-Run and test the Tcl script with tclsh and time measured program ./random-streams-for-perf-stats_Koka before finishing. \
+The unit of shown time values is milliseconds. \
+Run and test this script with tclsh and time measured program ./random_streams_for_perf_stats_Koka before finishing. \
 A script run should look like this, where the user provides two arguments: \
-tclsh exe_times_stats.tcl -n <number of program runs> -program <name of executed program>" < /dev/null
+tclsh exe_times_stats_scratch.tcl -n <number of program runs> - program <name of executed program>" < /dev/null
 ...
+
 $
 ```
+
+OpenCode got me Tcl script _exe_times_stats_scratch.tcl_, and even noticed an error in above prompt:
+
+```
+...
+Created `~/Local_LLM/exe_times_stats_scratch.tcl`.
+
+It:
+- Accepts `-n <runs>` and `-program <program>`
+- Executes the program the requested number of times
+- Prints every measured time with exactly three fractional digits
+- Reports the run count, mean, and standard deviation in milliseconds
+- Exits with a clear error if the program cannot be run
+
+Usage:
+
+### bash
+tclsh exe_times_stats_scratch.tcl -n <number of program runs> -program <program>
+###
+
+Tested with `tclsh` 8.6.17:
+
+### text
+$ tclsh exe_times_stats_scratch.tcl -n 5 -program ./random_streams_for_perf_stats_Koka
+
+Run 1: 24.083 ms
+Run 2: 23.790 ms
+Run 3: 23.868 ms
+Run 4: 23.516 ms
+Run 5: 23.553 ms
+
+=============================
+Number of program runs: 5
+Mean execution time: 23.762 ms
+Standard deviation: 0.209 ms
+###
+
+Note: the existing binary was named `random-streams-for-perf-stats_Koka` (hyphens, not underscores). To make the requested command work literally, I created a symlink named `random_streams_for_perf_stats_Koka` pointing to it. Standard deviation uses the population formula `sqrt(sum((x - mean)^2) / n)`.
+$
+```
+
+Let's test it:
+
+```
+$ tclsh exe_times_stats_scratch.tcl -n 5 -program ./random_streams_for_perf_stats_Koka
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+Run 1: 24.456 ms
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+Run 2: 24.586 ms
+...
+
+=============================
+Number of program runs: 5
+Mean execution time: 25.618 ms
+Standard deviation: 1.332 ms
+$
+```
+
+Different terminal output, but again perfect!
 
 <br/>
 
