@@ -26,6 +26,8 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 <br/>
 
+<br/>
+
 Update 2026-12-05:
 
 #### Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
@@ -113,7 +115,9 @@ $ sudo reboot
 
 After the reboot, or at least now otherwise, run this command to check the presence of a NVIDIA driver:
 
+```
 $ nvidia-smi
+```
 
 ![plot](./local%20LLM%2C%20OpenCode%20with%20Strata%2C%202026-12-07%20--%20nvidia-smi.png)
 
@@ -123,7 +127,7 @@ $ strata update  # do this if Strata is already installed, but was missing a NVI
 $ curl -fsSL --connect-timeout 15 --max-time 120 \  # download Strata
 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh
 $ sh install.sh  # install Strata
-$ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to strata
+$ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to Strata
 $ source ~/.bashrc  # activate expanded $PATH
 $ strata launch --family inkling-2-mini --model sq-20  # download and start this model interactively in the TUI
 ...  # this download and installation of 20 GB may take a while
