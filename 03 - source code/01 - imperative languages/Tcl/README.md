@@ -158,7 +158,7 @@ $
 I noticed, that at this moment there can easily be a **mismatch** between Strata, which should be up and running, and OpenCode, for example after copying a Strata model from one machine to another;
 and even when Strata is running the right model.
 
-At the moment, the easiest way apparently to fix this is to manually edit the _~/.config/opencode/opencode.json_ configuration file **as root** by adding the new target model.
+At the moment, the easiest way apparently to fix this, is to manually edit the _~/.config/opencode/opencode.json_ configuration file **as root** by adding the new target model.
 
 You don't have to stop Strata while editing. Just add the desired model after _"models": {_:
 
@@ -197,7 +197,7 @@ because the very first run of OpenCode may take some time while it downloads its
 <br/>
 
 Be aware that OpenCode is quite sophisticated already, almost too clever sometimes for my taste.
-For example, while generating a new _exe_times_stats.tcl_ script, it may look around at **existing** _*.tcl_ scripts, and check also their content, even though you didn't ask for it!
+For example, while generating a new _exe_times_stats.tcl_ script, it may look around for **existing** _*.tcl_ scripts, and check also their content, even though you didn't ask for it!
 And these potentially existing scripts may have an influence on the newly generated script.
 
 <br/>
