@@ -121,7 +121,7 @@ $ strata launch --family inkling-2-mini --model sq-20  # download and start this
 ...  # this download and installation of 20 GB may take a while
 ```
 
-As shown in this TUI (Terminal-based User Interface), in the right top corner, the graphics card in use should be indicated now.
+As shown in the TUI (Terminal-based User Interface), in the right top corner, the graphics card in use should be indicated now:
 
 tbd: picture
 
