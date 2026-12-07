@@ -109,7 +109,15 @@ $ sudo ubuntu-drivers install
 ...  # this may take some time
 $ sudo reboot
 <rebooting your system>
-$ nvidia-smi # after reboot, run this command at an extra terminal to check the presence of a NVIDIA driver
+```
+
+After the reboot, or at least now otherwise, run this command to check the presence of a NVIDIA driver:
+
+$ nvidia-smi
+
+![plot](./local%20LLM%2C%20OpenCode%20with%20Strata%2C%202026-12-07%20--%20nvidia-smi.png)
+
+```
 $ strata update  # do this if Strata is already installed, but was missing a NVIDIA driver
 ...  # this may take a while
 $ curl -fsSL --connect-timeout 15 --max-time 120 \  # download Strata
@@ -121,11 +129,11 @@ $ strata launch --family inkling-2-mini --model sq-20  # download and start this
 ...  # this download and installation of 20 GB may take a while
 ```
 
-As shown in the TUI (Terminal-based User Interface), in the right top corner, the graphics card in use should be indicated now:
+As shown in the hopefully now opened TUI (Terminal-based User Interface), the resources Strata is using right now should be indicated:
 
-tbd: picture
+![plot](./local%20LLM%2C%20OpenCode%20with%20Strata%2C%202026-12-07%20--%20strata%20launch.png)
 
-Open a second terminal to allow strata to monitor your system setup permanently at its TUI in the first terminal.
+Open a second terminal to allow Strata to monitor your system setup permanently at this TUI in the first terminal.
 So, run these commands in the second terminal:
 
 ```
