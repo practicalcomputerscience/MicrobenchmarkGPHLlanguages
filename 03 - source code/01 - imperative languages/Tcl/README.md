@@ -99,7 +99,7 @@ Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any s
 
 But then I discovered the local [Strata](https://github.com/Niko1221/Strata/tree/main) inference engine!
 
-It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) in a system with 32 GB of RAM (DDR5) for _agentic coding_.
+It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) from February 2024 (*) in a system with 32 GB of RAM (DDR5) for _agentic coding_.
 
 Although, Ollama is also usable for agentic coding, but with Ollama the model must completely fit into the VRAM (as of December 2026 and as I understand it); Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware:
 
@@ -314,6 +314,33 @@ $
 ```
 
 Different terminal output, but again perfect!
+
+<br/>
+
+---
+
+(*) how to find out the _exact_ version of a gpu in use?
+
+A first command could be this:
+
+```
+$ nvidia-settings -q CUDACores -t
+2304
+$
+```
+
+The general gpu type can be read like this:
+
+```
+$ lspci -nn | grep -i -E 'vga|3d|display'
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GA107 [GeForce RTX 3050 6GB] [10de:2584] (rev a1)
+0f:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Granite Ridge [Radeon Graphics] [1002:13c0] (rev c6)  # this is the cpu's internal gpu
+$
+```
+
+Then there can be only one possibility, that is subtype _GA107-325-K2-A1_: [NVIDIA GA107](https://www.techpowerup.com/gpu-specs/nvidia-ga107.g988)
+
+..which was released in February 2024: [NVIDIA GeForce RTX 3050 6 GB](https://www.techpowerup.com/gpu-specs/geforce-rtx-3050-6-gb.c4188)
 
 <br/>
 
