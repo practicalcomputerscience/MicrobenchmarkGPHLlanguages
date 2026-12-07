@@ -155,12 +155,12 @@ $
 
 <br/>
 
-I noticed, that at this moment there can easily be a **mismatch** between Strata, which should be up and running, and OpenCode, for example after copying a Strata model from one machine to another;
+I noticed that at this moment there can easily be a **mismatch** between Strata, which should be up and running, and OpenCode, for example after copying a Strata model from one machine to another;
 and even when Strata is running the right model.
 
 At the moment, the easiest way apparently to fix this, is to manually edit the _~/.config/opencode/opencode.json_ configuration file **as root** by adding the new target model.
 
-You don't have to stop Strata while editing. Just add the desired model after _"models": {_, plus set the "model" name at the top to "strata/inkling-2-mini-sq-20" if not done yet:
+You don't have to stop Strata while editing. Just add the desired model after _"models": {_, plus set the model name at the top to "strata/inkling-2-mini-sq-20" (in the current use case), if not done yet:
 
 ```
 {
