@@ -155,45 +155,6 @@ $
 
 <br/>
 
-I noticed that at this moment there can easily be a **mismatch** between Strata, which should be up and running, and OpenCode, for example after copying a Strata model from one machine to another;
-and even when Strata is running the right model.
-
-At the moment, the easiest way apparently to fix this, is to manually edit the _~/.config/opencode/opencode.json_ configuration file **as root** by adding the new target model.
-
-You don't have to stop Strata while editing. Just add the desired model after _"models": {_, plus set the model name at the top to "strata/inkling-2-mini-sq-20" (in the current use case), if not done yet:
-
-```
-{
-  "$schema": "https://opencode.ai",
-  "model": "strata/inkling-2-mini-sq-20",
-  "compaction": {
-    "auto": true,
-    "reserved": 13672
-  },
-...
-      "models": {
-        "inkling-2-mini-sq-20": {
-          "name": "Inkling 2 Mini (Strata, local)",
-          "tool_call": true,
-          "reasoning": true,
-          "interleaved": {
-            "field": "reasoning_content"
-          },
-          "limit": {
-            "context": 32768,
-            "input": 28672,
-            "output": 4096
-          }
-        },
-...
-```
-
-> [!IMPORTANT]
-> At this moment, I highly recommend to stop and re-start Strata, and in its TUI to select the copied ("installed") model.
-> Reason is that Strata then aims to tune this copied model, a thing which is almost mandatory to do on a new machine for a copied model.
-
-<br/>
-
 Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task:
 
 ```
@@ -390,5 +351,9 @@ Then there can be only one possibility, that is subtype _GA107-325-K2-A1_: [NVID
 ..which was released in February 2024: [NVIDIA GeForce RTX 3050 6 GB](https://www.techpowerup.com/gpu-specs/geforce-rtx-3050-6-gb.c4188)
 
 <br/>
+
+---
+
+tbd: copying a Strata model from one machine to another with different hardware: 
 
 ##_end
