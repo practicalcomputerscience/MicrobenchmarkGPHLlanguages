@@ -30,10 +30,9 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 Update 2026-12-05:
 
-I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which is not better on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience),
-being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
+I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which are not producing better code on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience), being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
 
-The job was just to transpile working PowerShell script named _exe_times_stats.ps_, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl (8.6) script:
+The job was just to transpile working PowerShell script named _exe_times_stats.ps_, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl script:
 
 ```
 param (
@@ -92,7 +91,7 @@ Standard deviation: 1.289 ms
 $
 ```
 
-Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any special configuration) could not do this tanspilation job within a reasonable amount of time. After iteration number 4 or so I gave up. Asking Google AI gave me a cleanly working Tcl program right out of the box. But that was not the idea behind this transpilation test job.
+Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any special configuration) could not do this tanspilation job within a reasonable amount of time. After iteration number 4 or so I gave up.
 
 <br/>
 
@@ -137,7 +136,30 @@ opencode v2.4.5
 $
 ```
 
-Everything should be ready now for agentic coding, so give OpenCode this task:
+Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task:
+
+```
+$ opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality." < /dev/null
+...
+$
+```
+
+tbd: result?
+
+The terminal standard input redirection _< /dev/null_ prevents opencode from hanging while waiting for interactive standard input,
+because the very first run of opencode may take some time while it downloads its initial plugin (adapted from Google AI).
+
+tbd: possible already?
+
+```
+$ tclsh exe_times_stats.tcl -n 5 -program ./random-streams-for-perf-stats_Koka
+<tbd>
+$
+```
+
+tbd: result?
+
+Needed?
 
 ```
 $ opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality. \
@@ -150,27 +172,6 @@ tclsh exe_times_stats.tcl -n <number of program runs> -program <name of executed
 ...
 $
 ```
-
-The terminal standard input redirection _< /dev/null_ prevents opencode from hanging while waiting for interactive standard input,
-because the very first run of opencode may take some time while it downloads its initial plugin (adapted from Google AI).
-
-tbd 
-
-```
-$ tclsh exe_times_stats.tcl -n 5 -program ./random-streams-for-perf-stats_Koka
-<tbd>
-$
-```
-
-tbd: result?
-
-Question: 
-
-- are all requirements after _Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality._ really needed for a working Tcl script?
-
-I don't know, so let's find out:
-
-tbd: first, clear the memory of OpenCode.
 
 <br/>
 
