@@ -218,7 +218,7 @@ Perfect.
 
 In case that there would have been a need to generate a Tcl script like this **from scratch**, my prompt for OpenCode would look like shown below.
 
-But first, make OpenCode to "unlearn" everything it may have learned so far from prior sessions to see how it could handle the Tcl coding job from scratch. So, you may list prior sessions:
+But first, make OpenCode to "unlearn" everything it may have learned so far from prior sessions (this is totally my own, speculative idea) to see how it could handle the Tcl coding job from scratch. So, you may list prior sessions:
 
 ```
 $ opencode session list
