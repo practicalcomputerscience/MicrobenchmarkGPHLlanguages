@@ -26,14 +26,14 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 <br/>
 
-#### Tcl is not the favorite language of your (small) local LLM in 2026
+#### Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
 
 Update 2026-12-05:
 
-I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which is not better on a RTX 5060 Ti graphics card with 16 GB VRAM according to my experience),
-being run with ollama (version 0.40.19).
+I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which is not better on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience),
+being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
 
-The job was just to transpile this working PowerShell script, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl (8.6) script:
+The job was just to transpile working PowerShell script named _exe_times_stats.ps_, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl (8.6) script:
 
 ```
 param (
@@ -96,7 +96,76 @@ Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any s
 
 <br/>
 
-tbd: _$ ollama run qwen2.5-coder:14b-instruct-q8_0_
+But then I discovered the local [Strata](https://github.com/Niko1221/Strata/tree/main) inference engine!
+
+It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) for _agentic coding_
+(though, Ollama is also usable for agentic coding, but then the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware):
+
+```
+$ sudo apt update  # if not done, get a compatible NVIDIA driver ready for the discrete graphics card
+$ sudo ubuntu-drivers list
+…
+$ sudo ubuntu-drivers install
+… # this may take some time
+$ sudo reboot
+<rebooting your system>
+$ nvidia-smi # after the reboot, open this command at an extra terminal to check the presence of a NVIDIA driver
+$ strata update  # do this if Strata is already installed, but was missing a NVIDIA driver
+<this may take a while...>
+$ curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh
+$ sh install.sh  # install Strata
+$ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to strata
+$ source ~/.bashrc
+$ strata launch --family inkling-2-mini --model sq-20 --context 16384  # download and start this model, suitable for a RTX 3050 gpu with 32 GB system memory
+<this may take a while...>
+```
+
+tbd: <picture of Strata TUI>
+
+As shown in this TUI (Terminal-based User Interface), in the right top corner the graphics card in use should be indicated now.
+
+Open a second terminal to allow strata to monitor your system setup permanently in the first terminal:
+
+```
+$ curl -fsSL https://opencode.ai/v2/install | bash  # install AI coding agent OpenCode
+...
+$ exec $SHELL # activate the updated $PATH environment variable
+$ opencode --version  # just a version check
+opencode v2.4.5
+$
+```
+
+Everything should be ready now for agentic coding, so give OpenCode this task:
+
+```
+$ opencode run "Transpile Powershell script  Make a Tcl script which measures the mean
+execution time of an executed program. \
+Also calculate the standard deviation of measured
+execution times. \
+Indicate measured times with three fractional digits. \
+Indicate the number of program runs. \
+Unit is milliseconds. \
+Run and test this script with tclsh and time measured
+program ./random_streams_for_perf_stats_OCaml before finishing. \
+A script run should look like this, where the user
+provides two arguments: \
+tclsh exe_times_stats.tcl -n <number of program runs> -
+program <name of executed program>" < /dev/null
+...
+$
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 <br/>
 
