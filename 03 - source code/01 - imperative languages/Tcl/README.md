@@ -260,11 +260,12 @@ Indicate the number of program runs. \
 The unit of shown time values is milliseconds. \
 Run and test this script with tclsh and time measured program ./random_streams_for_perf_stats_Koka before finishing. \
 A script run should look like this, where the user provides two arguments: \
-tclsh exe_times_stats_scratch.tcl -n <number of program runs> - program <name of executed program>" < /dev/null
+tclsh exe_times_stats_scratch.tcl -n <number of program runs> -program <name of executed program>" < /dev/null
 ...
 ```
 
-OpenCode got me Tcl script _exe_times_stats_scratch.tcl_, and even noticed an error in my prompt:
+OpenCode got me Tcl script _exe_times_stats_scratch.tcl_, and even noticed an error in my prompt
+(actually two, since it understood also this original typo with an extra space character correctly: _- program <name of executed program>_):
 
 ```
 ...
@@ -364,8 +365,39 @@ Then there can be only one possibility, that is subtype _GA107-325-K2-A1_: [NVID
 
 tbd: copying a Strata model from one machine to another with different hardware: you can do that. If things don't go well on the target machine with different hardware with a Strata and OpenCode combo with the same model, then something else is most probably wrong there.
 
-- no ~~/.config/opencode/opencode.json in RTX 3050 machine => deleting it in the RTX 5060 machine => much better source code output, but still not at the level of perfection of the RTX 3050 machine
+- no ~/.config/opencode/opencode.json in RTX 3050 machine => deleting it in the RTX 5060 machine => much better source code output, but still not at the level of perfection of the RTX 3050 machine
 
-- OpenCode v1 vs. v2 (RTX 3050) default agent prompt & tool-use behavior: tbd
+- OpenCode v1 (RTX 3050) vs. v2 (RTX 3050 + RTX 5060) default agent prompt & tool-use behavior:
+
+=> Google AI: "OpenCode v2's build system prompt is more conservative about running unrequested shell tests unless prompted,
+whereas v1's agent loop routinely executed and verified generated scripts automatically."
+
+However, this is exactly the type of language specific prompt I try to avoid:
+
+"opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script ./exe_times_stats.tcl with the exact same functionality,
+CLI flags (-n and -program as well as positional args), stream redirection, rounding, and error handling.
+Verify the script by running it with tclsh." < /dev/null" (a Google AI proposal)
+
+RTX 5060 machine: $ ~/.opencode/bin/opencode --version
+opencode v2.4.5
+$ whereis opencode
+opencode: /home/booser/.opencode/bin/opencode
+$
+
+RTX 3050 machine: $ ~/.opencode/bin/opencode --version
+opencode v2.4.5
+$ whereis opencode
+opencode: /home/booser/.opencode/bin/opencode
+$ 
+
+Google AI thinks this:
+
+Even on the exact same machine, running the exact same prompt twice with default temperature will sometimes produce the 165-line version with -n/-program flags and self-testing, and sometimes produce the shorter positional-argument version—unless your prompt explicitly specifies the exact requirements like -n/-program flags and tclsh verification.
+
+
+
+
+
+<br/>
 
 ##_end
