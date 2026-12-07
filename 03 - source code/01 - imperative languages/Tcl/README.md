@@ -32,7 +32,7 @@ Update 2026-12-05:
 
 I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which are not producing better code on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience), being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
 
-The job was just to transpile working PowerShell script named _exe_times_stats.ps_, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl script:
+The job was just to transpile this working PowerShell script named _exe_times_stats.ps_, itself being created by local prompt coding with _qwen2.5-coder:7b/14b_ with my cosmetic enhancements, into a Tcl script:
 
 ```
 param (
@@ -77,7 +77,7 @@ Write-Host "Standard deviation: $stdDeviation ms"
 Run this script like this for example:
 
 ```
-$ pwsh ./exe_times_stats_local_llm3.ps -n 10 -program ./random-streams-for-perf-stats_Koka
+$ pwsh ./exe_times_stats.ps -n 10 -program ./random-streams-for-perf-stats_Koka
 
 generating a random bit stream...
 Bit stream has been written to disk under name:  random_bitstring.bin
@@ -86,8 +86,8 @@ Byte stream has been written to disk under name: random_bitstring.byte
 
 =============================
 Number of program runs: 10
-Mean execution time: 30.315 ms
-Standard deviation: 1.289 ms
+Mean execution time: 27.585 ms
+Standard deviation: 3.755 ms
 $
 ```
 
@@ -116,8 +116,8 @@ https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o instal
 $ sh install.sh  # install Strata
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to strata
 $ source ~/.bashrc  # activate expanded $PATH
-$ strata launch --family inkling-2-mini --model sq-20 --context 16384  # download and start this model
-<this may take a while...>
+$ strata launch --family inkling-2-mini --model sq-20  # download and start this model interactively
+<this download and installation of 20 GB may take a while...>
 ```
 
 tbd: <picture of Strata TUI>
