@@ -362,6 +362,10 @@ Then there can be only one possibility, that is subtype _GA107-325-K2-A1_: [NVID
 
 ## Welcome to configuration hell: why the PowerShell transpilation job (originally) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine
 
-tbd: copying a Strata model from one machine to another with different hardware: 
+tbd: copying a Strata model from one machine to another with different hardware: you can do that. If things don't go well on the target machine with different hardware with a Strata and OpenCode combo with the same model, then something else is most probably wrong there.
+
+- no ~~/.config/opencode/opencode.json in RTX 3050 machine => deleting it in the RTX 5060 machine => much better source code output, but still not at the level of perfection of the RTX 3050 machine
+
+- OpenCode v1 vs. v2 (RTX 3050) default agent prompt & tool-use behavior: tbd
 
 ##_end
