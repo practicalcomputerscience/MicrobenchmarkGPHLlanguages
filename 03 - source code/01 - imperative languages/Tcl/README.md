@@ -345,10 +345,12 @@ Different terminal output, but again perfect!
 
 Copying a Strata model from one machine to another with different hardware, or not, is desired with these big and bigger models.
 
-I came to the conclusion: you can safely do that; but:
+I came to the conclusion that you can safely do this, but:
 
 > [!NOTE]
 > If things don't go well on the target machine, be it with different hardware or the same, with the same Strata and OpenCode combo with the same model, then something else is most probably wrong there.
+
+<br/>
 
 I spent a full day with experimenting, configuring and testing to try to find out why the quality of Tcl script generation on the new RTX 5060 target machine was so poor.
 
