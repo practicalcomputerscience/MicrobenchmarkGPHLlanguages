@@ -26,7 +26,7 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 <br/>
 
-Update 2026-12-05:
+Update 2026-12-05/07:
 
 ### Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
 
