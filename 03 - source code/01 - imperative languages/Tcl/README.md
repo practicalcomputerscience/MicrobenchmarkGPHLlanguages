@@ -99,26 +99,26 @@ But then I discovered the local [Strata](https://github.com/Niko1221/Strata/tree
 
 It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) in a system with 32 GB of RAM (DDR5) for _agentic coding_.
 
-Although, Ollama is also usable for agentic coding, but then the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware:
+Although, Ollama is also usable for agentic coding, but with Ollama the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware:
 
 ```
 $ sudo apt update  # if not done, get a compatible NVIDIA driver ready for the discrete graphics card
 $ sudo ubuntu-drivers list
 …
 $ sudo ubuntu-drivers install
-… # this may take some time
+...  # this may take some time
 $ sudo reboot
 <rebooting your system>
 $ nvidia-smi # after reboot, run this command at an extra terminal to check the presence of a NVIDIA driver
 $ strata update  # do this if Strata is already installed, but was missing a NVIDIA driver
-<this may take a while...>
+...  # this may take a while
 $ curl -fsSL --connect-timeout 15 --max-time 120 \  # download Strata
 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh
 $ sh install.sh  # install Strata
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to strata
 $ source ~/.bashrc  # activate expanded $PATH
 $ strata launch --family inkling-2-mini --model sq-20  # download and start this model interactively
-<this download and installation of 20 GB may take a while...>
+...  # this download and installation of 20 GB may take a while
 ```
 
 tbd: <picture of Strata TUI>
