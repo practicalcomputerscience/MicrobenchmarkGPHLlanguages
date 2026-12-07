@@ -354,7 +354,7 @@ I came to the conclusion that you can safely do this, but:
 
 I spent a full day with experimenting, configuring and testing to try to find out why the quality of Tcl script generation on the new RTX 5060 target machine was so poor.
 
-For hours, I could not replicate both success stories from the RTX 3050 machine, that is the Powershell script transpilation into a Tcl script and writing a functionally equivalent Tcl script from scratch.
+For hours, I could not replicate both success stories from the RTX 3050 machine, that is the Powershell script transpilation into a Tcl script and writing a functionally equivalent Tcl script from scratch, see the prior chapter.
 
 <br/>
 
@@ -365,12 +365,12 @@ The interaction between OpenCode and Strata is apparently very complex.
 <br/>
 
 In the end, it became clear to me (and Google AI), that the totally unacceptable outcomes from the RTX 5060 machine were rooted in its **bad configuration**,
-even though I thought yeasterday that I got finally everything right there, see <quote> ? TBD <quote from part (2)>?
+even though I thought yeasterday that I got finally everything right there.
 
 On the RTX 3050 machine, which I only configured after the RTX 5060 machine, I was just incredibly lucky to do installation and configuration of Strata and OpenCode right from start "correctly",
 while on the RTX 5060 machine at first I had a messy, non-working setup, because I was naively installing the OpenCode AI coding agent with the npm package manager. So, be careful with Strata's
-recommendations of what to do next potentially. These may not be the best configuration choices for your specific, local setup. It was then Google AI which finally helped me to get a working Strata and
-OpenCode combo!
+recommendations of what to do next potentially. These may not be the best configuration choices for your specific, local setup. It was then Google AI which finally helped me out with a solution,
+but apparently not one for a working combo of Strata and OpenCode with model _Inkling-2-Mini-SQ-20_ at least.
 
 <br/>
 
@@ -484,7 +484,7 @@ EOF
 
 <br/>
 
-Finally, both machines, at least with the _inkling-2-mini-sq-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
+Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
 
 <br/>
 
