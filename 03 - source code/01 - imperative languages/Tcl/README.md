@@ -367,24 +367,30 @@ The interaction between OpenCode and Strata is apparently very complex.
 In the end, it became clear to me (and Google AI), that the totally unacceptable outcomes from the RTX 5060 machine were rooted in its **bad configuration**,
 even though I thought yeasterday that I got finally everything right there, see <quote> ? TBD <quote from part (2)>?
 
-On the RTX 3050 machine, which I only configured after the RTX 5060 machine, I was just incredible lucky to do installation and configuration of Strata and OpenCode right from start "correctly",
-while on the RTX 5060 machine at first I had a messy, non-working setup: Remember... <quote from part (2)>
+On the RTX 3050 machine, which I only configured after the RTX 5060 machine, I was just incredibly lucky to do installation and configuration of Strata and OpenCode right from start "correctly",
+while on the RTX 5060 machine at first I had a messy, non-working setup, because I was naively installing the OpenCode AI coding agent with the npm package manager. So, be careful with Strata's
+recommendations of what to do next potentially. These may not be the best configuration choices for your specific, local setup. It was then Google AI which finally helped me to get a working Strata and
+OpenCode combo!
 
 <br/>
 
-Google AI thinks this about generating the Tcl script:
+Google AI generally thought this about generating the Tcl script:
 
 > Even on the exact same machine, running the exact same prompt twice with default temperature will sometimes produce the 165-line version with -n/-program flags and self-testing,
 > and sometimes produce the shorter positional-argument version, unless your prompt explicitly specifies the exact requirements like -n/-program flags and tclsh verification.
 
-These exact specifications are exactly the things I try to avoid. Because such a job is only moving the coding problem into a specification problem.
+These exact specifications are exactly the things I try to avoid. Because doing so is only moving the coding problem into a specification problem.
 
 <br/>
 
-MY FINAL SOLUTION for both machines, RTX 3050 + RTX 5060:
+This was then my final solution (for how long?) for both machines, RTX 3050 and RTX 5060:
 
-- same opencode.json config file (made by Google AI) 
-- same AGENTS.md config file (made by Google AI, with a slight adaption of mine)
+- having the same _opencode.json_ config file (made by Google AI) 
+- having the same _AGENTS.md_ config file (made by Google AI, with a slight adaption of mine),
+
+..both located in hidden directory _~/.config/opencode_.
+
+<br/>
 
 Make the _opencode.json_ config file like this:
 
@@ -479,6 +485,8 @@ EOF
 <br/>
 
 Finally, both machines, at least with the _inkling-2-mini-sq-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
+
+<br/>
 
 <br/>
 
