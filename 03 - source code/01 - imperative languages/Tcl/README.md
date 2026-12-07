@@ -117,15 +117,15 @@ https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o instal
 $ sh install.sh  # install Strata
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to strata
 $ source ~/.bashrc  # activate expanded $PATH
-$ strata launch --family inkling-2-mini --model sq-20  # download and start this model interactively
+$ strata launch --family inkling-2-mini --model sq-20  # download and start this model interactively in the TUI
 ...  # this download and installation of 20 GB may take a while
 ```
 
-tbd: <picture of Strata TUI>
-
 As shown in this TUI (Terminal-based User Interface), in the right top corner, the graphics card in use should be indicated now.
 
-Open a second terminal to allow strata to monitor your system setup permanently in the first terminal.
+tbd: picture
+
+Open a second terminal to allow strata to monitor your system setup permanently at its TUI in the first terminal.
 So, run these commands in the second terminal:
 
 ```
