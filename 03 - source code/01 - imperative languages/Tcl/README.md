@@ -26,9 +26,9 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 
 <br/>
 
-#### Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
-
 Update 2026-12-05:
+
+#### Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
 
 I had a **local** prompt coding job for open-weight models _qwen2.5-coder:7b_ and _qwen2.5-coder:14b_ (which are not producing better code on a RTX 5060 Ti graphics card (gpu) with 16 GB of Video RAM (VRAM) according to my experience), being run with local inference engine [Ollama](https://ollama.com/) (version 0.40.19).
 
