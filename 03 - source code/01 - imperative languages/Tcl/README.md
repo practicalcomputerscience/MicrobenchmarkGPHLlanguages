@@ -98,7 +98,7 @@ Long story short: using _qwen2.5-coder:7b_ or _qwen2.5-coder:14b_ (without any s
 
 But then I discovered the local [Strata](https://github.com/Niko1221/Strata/tree/main) inference engine!
 
-It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) for _agentic coding_
+It even allowed me to use my older NVIDIA RTX 3050 graphics card with only 6 GB of VRAM (DDR6) in a system with 32 GB of RAM (DDR5) for _agentic coding_
 (though, Ollama is also usable for agentic coding, but then the model must completely fit into the VRAM; Strata allows to additionally use **system RAM**, which allows to run much bigger LLM's on local hardware):
 
 ```
@@ -109,22 +109,24 @@ $ sudo ubuntu-drivers install
 … # this may take some time
 $ sudo reboot
 <rebooting your system>
-$ nvidia-smi # after the reboot, open this command at an extra terminal to check the presence of a NVIDIA driver
+$ nvidia-smi # after reboot, run this command at an extra terminal to check the presence of a NVIDIA driver
 $ strata update  # do this if Strata is already installed, but was missing a NVIDIA driver
 <this may take a while...>
-$ curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh
+$ curl -fsSL --connect-timeout 15 --max-time 120 \  # download Strata
+https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh
 $ sh install.sh  # install Strata
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to strata
-$ source ~/.bashrc
-$ strata launch --family inkling-2-mini --model sq-20 --context 16384  # download and start this model, suitable for a RTX 3050 gpu with 32 GB system memory
+$ source ~/.bashrc  # activate expanded $PATH
+$ strata launch --family inkling-2-mini --model sq-20 --context 16384  # download and start this model
 <this may take a while...>
 ```
 
 tbd: <picture of Strata TUI>
 
-As shown in this TUI (Terminal-based User Interface), in the right top corner the graphics card in use should be indicated now.
+As shown in this TUI (Terminal-based User Interface), in the right top corner, the graphics card in use should be indicated now.
 
-Open a second terminal to allow strata to monitor your system setup permanently in the first terminal:
+Open a second terminal to allow strata to monitor your system setup permanently in the first terminal.
+So, run these commands in the second terminal:
 
 ```
 $ curl -fsSL https://opencode.ai/v2/install | bash  # install AI coding agent OpenCode
@@ -138,34 +140,37 @@ $
 Everything should be ready now for agentic coding, so give OpenCode this task:
 
 ```
-$ opencode run "Transpile Powershell script  Make a Tcl script which measures the mean
-execution time of an executed program. \
-Also calculate the standard deviation of measured
-execution times. \
+$ opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality. \
 Indicate measured times with three fractional digits. \
 Indicate the number of program runs. \
-Unit is milliseconds. \
-Run and test this script with tclsh and time measured
-program ./random_streams_for_perf_stats_OCaml before finishing. \
-A script run should look like this, where the user
-provides two arguments: \
-tclsh exe_times_stats.tcl -n <number of program runs> -
-program <name of executed program>" < /dev/null
+Time measurements are shown in milliseconds. \
+Run and test the Tcl script with tclsh and time measured program ./random-streams-for-perf-stats_Koka before finishing. \
+A script run should look like this, where the user provides two arguments: \
+tclsh exe_times_stats.tcl -n <number of program runs> -program <name of executed program>" < /dev/null
 ...
 $
 ```
 
+The terminal standard input redirection _< /dev/null_ prevents opencode from hanging while waiting for interactive standard input,
+because the very first run of opencode may take some time while it downloads its initial plugin (adapted from Google AI).
 
+tbd 
 
+```
+$ tclsh exe_times_stats.tcl -n 5 -program ./random-streams-for-perf-stats_Koka
+<tbd>
+$
+```
 
+tbd: result?
 
+Question: 
 
+- are all requirements after _Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality._ really needed for a working Tcl script?
 
+I don't know, so let's find out:
 
-
-
-
-
+tbd: first, clear the memory of OpenCode.
 
 <br/>
 
