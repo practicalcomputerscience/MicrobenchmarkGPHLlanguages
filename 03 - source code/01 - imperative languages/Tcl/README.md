@@ -1,5 +1,3 @@
-2026-12-05: work in progress
-
 # Tcl
 
 https://www.tcl-lang.org/
