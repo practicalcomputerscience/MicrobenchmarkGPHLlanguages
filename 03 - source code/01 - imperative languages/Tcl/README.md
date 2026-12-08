@@ -436,7 +436,7 @@ I had then an _opencode.json_ config file like this:
 cat << 'EOF' > ~/.config/opencode/opencode.json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "strata/qwen3.6-35b-a3b-ud-q4_k_xl",
+  "model": "strata/inkling-2-mini-sq-20",
   "share": "disabled",
   "agent": {
     "build": {
@@ -628,11 +628,11 @@ Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 5m27.511s | yes | A
 Perl 5 | qwen3.8-flash-next-coder-iq1_m/32k context | 6m53.359s| no ("Missing $ on loop variable") | n.a.
 Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 0m56.798s | yes | A
 Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 26m14.535s | yes | A
-Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | tbd | tbd | tbd
+Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | no ("Error: Compaction summary reached the output token limit") | n.a.
 
 <br/>
 
-=> and the winner so far is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it looks that it gets faster to a slightly more precise result than Qwen3.6-35B-A3B, and 
+=> and the winner so far is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it looks that it gets faster to a slightly more precise result than Qwen3.6-35B-A3B (and huge model _Qwen3.8-Flash-Next Coder IQ1_M_: https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m, was a dud in this system with its configuration; I stopped using it)
 
 <br/>
 
@@ -672,17 +672,6 @@ $ opencode run --model strata/inkling-2-mini-sq-20 ...
 $ opencode run --model strata/qwen3.6-35b-a3b-ud-q4_k_xl ...
 $ opencode run --model strata/qwen3.8-flash-next-coder-iq1_m ...
 ```
-
-<br/>
-
-Huge model _qwen3.8-flash-next-coder-iq1_m_ ("Qwen3.8-Flash-Next Coder IQ1_M": https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) tbd
-
-the Perl 5 coding task in its initial configuration by OpenCode,
-I stopped code generation after 30 minutes, even though a basically working script has been generated.
-I asked Google AI again how to optimize its entry in the _opencode.json_ config file to force the Strata-OpenCode combo to "come to a point".
-This helped to get a well working Perl 5 script within "only" 7 minutes, but generating a Tcl script with this new configuration still wasn't finished after more than 15 minutes, even though a basically working script has been generated.
-
-Then I decided to stop using this model.
 
 <br/>
 
