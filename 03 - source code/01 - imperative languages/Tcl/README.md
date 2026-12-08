@@ -3,7 +3,8 @@
 tbd: finish table at chapter "A little model benchmarking with the Strata-OpenCode combo"
 
 tbd: "combo tuning" for the model + coding agent combination: I think there's definitely a need for some rough tuning at least (in _opencode.json_ for example) based on the **size of a coding job**.
-For example: to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 16k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
+For example: to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 32k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
+
 In this case, you may additionally shut down or at least restrict **subagents**, which run the background jobs.
 
 ```
@@ -76,7 +77,7 @@ Tcl version 9 looks like a significant step in language modernization: https://w
 
 <br/>
 
-Update 2026-12-05/07:
+Update 2026-12-05/.../08:
 
 ## Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
 
@@ -418,9 +419,9 @@ These exact specifications are exactly the things I try to avoid. Because doing 
 
 <br/>
 
-This was then my final solution (for how long?) for both machines, RTX 3050 and RTX 5060:
+This was then my solution (as of 2026-12-08) for both machines, RTX 3050 and RTX 5060:
 
-- having the same _opencode.json_ config file (made by Google AI) 
+- having the same _opencode.json_ config file (made by Google AI, plus some modifications of mine) 
 - having the same _AGENTS.md_ config file (made by Google AI, with a slight modification of mine),
 
 ..both located in hidden directory _~/.config/opencode_.
@@ -432,23 +433,77 @@ I had then an _opencode.json_ config file like this:
 ```
 cat << 'EOF' > ~/.config/opencode/opencode.json
 {
-  "$schema": "https://opencode.ai",
-  "model": "strata/inkling-2-mini-sq-20",
-  "compaction": {
-    "auto": true,
-    "reserved": 16384
-  },
+  "$schema": "https://opencode.ai/config.json",
+  "model": "strata/qwen3.6-35b-a3b-ud-q4_k_xl",
   "share": "disabled",
-  "provider": {
+  "agent": {
+    "build": {
+      "tools": {
+        "task": false
+      }
+    },
+    "explore": {
+      "steps": 3
+    }
+  },
+  "providers": {
     "strata": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Strata (local)",
-      "options": {
-        "baseURL": "http://localhost:8080/v1",
-        "apiKey": "strata-local",
-        "timeout": 600000
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "strata-local"
       },
       "models": {
+        "qwen3.8-flash-next-coder-iq1_m": {
+          "name": "Qwen3.8-Flash-Next (Strata, local)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"],
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "high"],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none",
+                "enable_thinking": false,
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                },
+                "temperature": 0.7,
+                "top_p": 0.8,
+                "top_k": 20,
+                "presence_penalty": 1.5
+              }
+            },
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 512,
+                "temperature": 0.6,
+                "top_p": 0.95,
+                "top_k": 20
+              }
+            }
+          ],
+          "limit": {
+            "context": 32768,
+            "input": 12288,
+            "output": 4096
+          }
+        },
         "inkling-2-mini-sq-20": {
           "name": "Inkling 2 Mini SQv2-20 (Strata, local)",
           "tool_call": true,
@@ -461,7 +516,7 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
             "top_p": 0.9
           },
           "limit": {
-            "context": 131072,
+            "context": 32768,
             "input": 98304,
             "output": 32768
           }
@@ -478,7 +533,7 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
             "top_p": 0.9
           },
           "limit": {
-            "context": 131072,
+            "context": 32768,
             "input": 98304,
             "output": 32768
           }
@@ -500,8 +555,13 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
             "output": 8192
           }
         }
-      }
+      },
+      "name": "Strata (local)"
     }
+  },
+  "compaction": {
+    "auto": true,
+    "buffer": 13672
   }
 }
 EOF
@@ -558,19 +618,14 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
-Tcl | inkling-2-mini-sq-20/32k context | 2m10.131s | yes | B (output of time measured program missing)
-Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 0m25.071s | yes | B (output of time measured program missing)
-Perl 5 | inkling-2-mini-sq-20/32k context | 0m34.162s | yes | A
-Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 3m8.648s | yes | A
-Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 27m5.607s: "Error: request exceeds the context window: ..." | no | n.a.
-Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 51m48.002s: "waiting for 2 background jobs" for a long time | yes | A
+Tcl | inkling-2-mini-sq-20/32k context |  |  | 
+Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 0m49.680s | yes | B (output of time measured program missing; mean value probably not calculated from microseconds values)
+Perl 5 | inkling-2-mini-sq-20/32k context |  |  | 
+Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 5m27.511s | yes | A 
+Standard ML (Mlton) | inkling-2-mini-sq-20/32k context |  |  | 
+Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 26m14.535s | yes | A
 
-=> and the winner so far is: **Qwen3.6-35B-A3B** (_qwen3.6-35b-a3b-ud-q4_k_xl_) with an (arbitrary) 32k context window, because it still finished the demanding Standard ML-coding task.
-Source code, which could be compiled into a working program, was generated way before its total job execution time of almost 52 minutes.
-
-But this very long total job execution time for two source code files show, at least to me, that there's probably further room to optimize the related configuration; see more at chapter [tbd]() below.
-
-<br/>
+=> and the winner so far is: **Qwen3.6-35B-A3B** (_qwen3.6-35b-a3b-ud-q4_k_xl_) with an 32k context window (at Strata and _openconfig.json_), because it still finished the demanding Standard ML-coding task. 
 
 Notes: 
 
