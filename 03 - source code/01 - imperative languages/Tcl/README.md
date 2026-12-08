@@ -77,6 +77,8 @@ Tcl version 9 looks like a significant step in language modernization: https://w
 
 <br/>
 
+---
+
 Update 2026-12-05/.../08:
 
 ## Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!
