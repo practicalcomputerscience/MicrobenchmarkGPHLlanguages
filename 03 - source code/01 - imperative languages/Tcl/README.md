@@ -549,9 +549,11 @@ All generated scripts have also been tested on a different Ubuntu 26 LTS machine
 <br/>
 
 After giving huge model _qwen3.8-flash-next-coder-iq1_m_ ("Qwen3.8-Flash-Next Coder IQ1_M": https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) the Perl 5 coding task in its initial configuration by OpenCode,
-I stopped code generation after 30 minutes, even though a basic working script has been generated,
-and asked Google AI (again) how to optimize its entry in the _opencode.json_ config file to force the Strata-OpenCode combo to "come to a point".
-This helped to get a well working Perl 5 script within "only" 7 minutes, but a Tcl script still needed more than 15 minutes. Then I decided to stop using this model.
+I stopped code generation after 30 minutes, even though a basically working script has been generated.
+I asked Google AI again how to optimize its entry in the _opencode.json_ config file to force the Strata-OpenCode combo to "come to a point".
+This helped to get a well working Perl 5 script within "only" 7 minutes, but generating a Tcl script with this new configuration still wasn't finished after more than 15 minutes, even though a basically working script has been generated.
+
+Then I decided to stop using this model.
 
 <br/>
 
