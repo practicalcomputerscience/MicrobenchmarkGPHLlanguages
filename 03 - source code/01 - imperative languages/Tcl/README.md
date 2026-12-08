@@ -2,6 +2,27 @@
 
 tbd: finish table at chapter "A little model benchmarking with the Strata-OpenCode combo"
 
+tbd: "combo tuning" for the model + coding agent combination: I think there's definitely a need for some rough tuning at least (in _opencode.json_ for example) based on the **size of a coding job**.
+For example: to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 16k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
+In this case, you may additionally shut down or at least restrict **subagents**, which run the background jobs.
+
+```
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "build": {
+      "tools": {
+        "task": false
+      }
+    },
+    "explore": {
+      "steps": 3
+    }
+  }
+}
+```
+
+
 <br/>
 
 > [!NOTE]
@@ -535,20 +556,47 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 ### A little model benchmarking with the Strata-OpenCode combo
 
-Development and testing machine (with Ubuntu 26 LTS) is always the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu).
-
-Coding task is always like given at prompt (+), including minor changes for other languages than Tcl:
-
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
-Tcl | inkling-2-mini-sq-20/32K context | 2m10.131s | yes | B (output of time measured program missing)
-Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32K context | 0m25.071s | yes | B (output of time measured program missing)
-Perl 5 | inkling-2-mini-sq-20/32K context | 0m34.162s | yes | A
-Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32K context | 3m8.648s | yes | A
-Standard ML (Mlton) | inkling-2-mini-sq-20/32K context |  |  | 
-Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32K context |  |  | 
+Tcl | inkling-2-mini-sq-20/32k context | 2m10.131s | yes | B (output of time measured program missing)
+Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 0m25.071s | yes | B (output of time measured program missing)
+Perl 5 | inkling-2-mini-sq-20/32k context | 0m34.162s | yes | A
+Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 3m8.648s | yes | A
+Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 27m5.607s: "Error: request exceeds the context window: ..." | no | n.a.
+Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 51m48.002s: "waiting for 2 background jobs" for a long time | yes | A
 
-All generated scripts have also been tested on a different Ubuntu 26 LTS machine.
+=> and the winner so far is: **Qwen3.6-35B-A3B** (_qwen3.6-35b-a3b-ud-q4_k_xl_) with an (arbitrary) 32k context window, because it still finished the demanding Standard ML-coding task.
+Source code, which could be compiled into a working program, was generated way before its total job execution time of almost 52 minutes.
+
+But this very long total job execution time for two source code files show, at least to me, that there's probably further room to optimize the related configuration; see more at chapter [tbd]() below.
+
+<br/>
+
+Notes: 
+
+- development and testing machine (with Ubuntu 26 LTS) is always the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu)
+- for the scripts (Tcl and Perl 5), the coding task has been given like shown at prompt (+), including minor changes for another language than Tcl
+- as a double-check, all generated scripts and programs have also been tested successfully on a different Ubuntu 26 LTS machine
+- for the Standard ML (Mlton) program, the coding task has been provided like this (just change the model name if needed): 
+
+```
+opencode run --model strata/inkling-2-mini-sq-20 \
+"Make a Standard ML program for the MLton compiler which measures the mean execution time of an executed program. \
+Also calculate the standard deviation of measured execution times. \
+Indicate measured times with three fractional digits. \
+Indicate the number of program runs. \
+The unit of shown time values is milliseconds. \
+Run and test this program with time measured program ./random-streams-for-perf-stats_Koka before finishing. \
+A program run should look like this, where the user provides two arguments: \
+exe_times_stats_scratch_SML_MLton -n <number of program runs> -program <name of executed program> \
+You may need to make a library file first, here named exe_times_stats_scratch_SML_MLton.mlb, \
+to use functions inside a library of SML/NJ which are not automatically available to the MLton compiler: \
+(* import libraries *) \
+$(SML_LIB)/smlnj-lib/Util/smlnj-lib.mlb \
+$(SML_LIB)/basis/basis.mlb  (* this order is important! *) \
+(* program files *) \
+./exe_times_stats_scratch_SML_MLton.sml" < /dev/null
+```
 
 <br/>
 
@@ -558,6 +606,8 @@ I asked Google AI again how to optimize its entry in the _opencode.json_ config 
 This helped to get a well working Perl 5 script within "only" 7 minutes, but generating a Tcl script with this new configuration still wasn't finished after more than 15 minutes, even though a basically working script has been generated.
 
 Then I decided to stop using this model.
+
+<br/>
 
 <br/>
 
