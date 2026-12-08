@@ -533,7 +533,7 @@ Development and testing machine (with Ubuntu 26 LTS) is always the one with a NV
 
 Coding task is always like given at prompt (+), including minor changes for other languages than Tcl:
 
-Language | model | wallclock time (1 run only) | generated program or script working? | quality of generated program or script: A=best
+Language | model | wallclock time (1 run only) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl | inkling-2-mini-sq-20 |  |  | 
 Tcl | qwen3.8-flash-next-coder-iq1_m | tbd | tbd | tbd
