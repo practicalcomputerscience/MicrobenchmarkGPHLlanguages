@@ -625,7 +625,11 @@ Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 5m27.511s | yes | A
 Standard ML (Mlton) | inkling-2-mini-sq-20/32k context |  |  | 
 Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 26m14.535s | yes | A
 
+<br/>
+
 => and the winner so far is: **Qwen3.6-35B-A3B** (_qwen3.6-35b-a3b-ud-q4_k_xl_) with an 32k context window (at Strata and _openconfig.json_), because it still finished the demanding Standard ML-coding task. 
+
+<br/>
 
 Notes: 
 
