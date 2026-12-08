@@ -484,7 +484,7 @@ See also: [The future of transpiling](https://github.com/practicalcomputerscienc
 
 ### Building MLton from sources
 
-Motivation: I revisited the implementation of the Microbenchmark program in Standard ML, because I tried to compile from [Standard ML source code](./random_streams_for_perf_stats.sml) directly into [WebAssembly](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20%22web%20languages%22%20on%20node.js%2C%20WebAssembly%20and%20Wasmtime#the-webassembly-wasm-virtual-machine) with the help of the MLton compiler, see from here: [RunningOnWASI](http://mlton.org/RunningOnWASI).
+Motivation: I revisited the implementation of the Microbenchmark program in Standard ML, because I tried to compile from [Standard ML source code](./random_streams_for_perf_stats.sml) directly into [WebAssembly](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/05%20-%20web%20programming/05a%20-%20web%20languages%20on%20node.js%2C%20WebAssembly%20and%20Wasmtime#the-webassembly-wasm-virtual-machine) with the help of the MLton compiler, see from here: [RunningOnWASI](http://mlton.org/RunningOnWASI).
 
 However, this was a failure, and probably it will stay like that. In the end and after elaborate experimentation, file _assert.h_ was missing during compilation. Then I gave up.
 
