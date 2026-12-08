@@ -1,3 +1,9 @@
+2026-12-08: work in progress
+
+tbd: finish table at chapter "A little model benchmarking with the Strata-OpenCode combo"
+
+<br/>
+
 # Tcl
 
 https://www.tcl-lang.org/
@@ -517,18 +523,20 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 ### A little model benchmarking with the Strata-OpenCode combo
 
-Machine here is always the one with the RTX 5060 gpu.
+Development and testing machine (with Ubuntu 26 LTS) is always the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu).
 
-Coding task is always like given at prompt (+), including changes for other languages than Tcl:
+Coding task is always like given at prompt (+), including minor changes for other languages than Tcl:
 
 Language | model | wallclock time | generated program or script working? | quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
-Tcl |  |  |  | 
+Tcl | inkling-2-mini-sq-20 |  |  | 
 Tcl | qwen3.8-flash-next-coder-iq1_m | 2m46.225s | yes | B
-Perl 5 |  |  |  | 
+Perl 5 | inkling-2-mini-sq-20 |  |  | 
 Perl 5 | qwen3.8-flash-next-coder-iq1_m | tbd | tbd
-Standard ML |  |  |  | 
-Standard ML | qwen3.8-flash-next-coder-iq1_m |  |  | 
+Standard ML (Mlton) | inkling-2-mini-sq-20 |  |  | 
+Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m |  |  | 
+
+Testing also with model qwen3.6-35b-a3b-ud-q4_k_xl ??
 
 <br/>
 
