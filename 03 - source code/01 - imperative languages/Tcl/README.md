@@ -10,6 +10,7 @@ Table of contents:
 - [Installation and compilation tips](#installation-and-compilation-tips)
 - [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
 - [Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine](#welcome-to-configuration-hell-why-the-powershell-transpilation-job-initially-ran-much-better-in-the-old-rtx-3050-machine-than-in-the-new-rtx-5060-machine)
+- [Strata-OpenCode connectivity the easy way](#tbd)
 
 <br/>
 
@@ -487,6 +488,29 @@ EOF
 Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
 
 <br/>
+
+### Strata-OpenCode connectivity the easy way
+
+Theoretically and automatically setting up a successful connection between Strata and OpenCode should work like this (and succeeded with me at least once):
+
+Start with downloading and installing a new model or with setting up an already existing model with the _strata_ command in Terminal #1:
+
+```
+$ strata launch <whatsoever or without to work interactively from start>
+<change now to terminal #2 to keep the Strata TUI open at terminal #1>
+$ strata connect opencode  # prints the proposed setup for ~/.config/opencode/opencode.json without changing it
+$ strata connect opencode --write  # asks before saving and backs up anything it replaces
+$ strata connect opencode --check  # tests a prompt and a tool call
+…
+Checking: one prompt and one tool call, sent the way this app sends them (this can take a minute).
+PASS prompt: It answered: 'pong'. (1 s)
+PASS tool call: It called get_weather with {"city": "Paris"}. (2 s)
+$
+```
+
+The new or modified configuration should now be available at file _~/.config/opencode/opencode.json_
+
+So far, I did not follow Strata's advice (again) and did not install (again): _$ npm i -g opencode-ai_
 
 <br/>
 
