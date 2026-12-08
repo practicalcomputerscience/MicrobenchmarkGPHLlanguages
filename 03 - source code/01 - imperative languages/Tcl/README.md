@@ -171,7 +171,7 @@ $
 
 <br/>
 
-Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task:
+Everything should be ready now for agentic coding, so give OpenCode this allegedly simple and clear task (~):
 
 ```
 $ opencode run "Transpile Powershell script ./exe_times_stats.ps into a Tcl script with the same functionality." < /dev/null
@@ -260,7 +260,7 @@ Session ses_db23227a4ffeldlZA4cX1RhOkr deleted
 $
 ```
 
-I close this terminal now and start with a new one, just to be sure:
+I close this terminal now and start with a new one, just to be sure (+):
 
 ```
 $ opencode run "Make a Tcl script which measures the mean execution time of an executed program. \
@@ -355,7 +355,7 @@ I came to the conclusion that you can safely do this, but:
 
 I spent a full day with experimenting, configuring and testing to try to find out why the quality of Tcl script generation on the new RTX 5060 target machine was so poor.
 
-For hours, I could not replicate both success stories from the RTX 3050 machine, that is the Powershell script transpilation into a Tcl script and writing a functionally equivalent Tcl script from scratch, see the prior chapter.
+For hours, I could not replicate both success stories from the RTX 3050 machine, that is the Powershell script transpilation into a Tcl script (~) and writing a functionally equivalent Tcl script from scratch (+), see the prior chapter.
 
 <br/>
 
@@ -511,6 +511,21 @@ $
 The new or modified configuration should now be available at file _~/.config/opencode/opencode.json_
 
 So far, I did not follow Strata's advice (again) and did not install (again): _$ npm i -g opencode-ai_
+
+<br/>
+
+### A little model benchmarking with the Strata-OpenCode combo
+
+Coding task is always like given at prompt (+), including changes for other languages than Tcl:
+
+Language | model | wallclock time | generated program or script working? | quality of generated program or script: A=best
+--- | --- | --- | --- | --- 
+Tcl |  |  |  | 
+Tcl | qwen3.8-flash-next-coder-iq1_m | 2m46.225 | yes | B
+Perl 5 |  |  |  | 
+Perl 5 | qwen3.8-flash-next-coder-iq1_m | s | 
+Standard ML |  |  |  | 
+Standard ML | qwen3.8-flash-next-coder-iq1_m |  |  | 
 
 <br/>
 
