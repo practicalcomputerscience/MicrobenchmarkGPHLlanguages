@@ -1,4 +1,4 @@
-As of 2026-12-08: still some tbd's: replicate 6 benchmarks on amd9600x machine
+As of 2026-12-08: still some tbd's: replicate 6 benchmarks on amd9600x machine  etc.
 
 <br/>
 
@@ -21,7 +21,7 @@ Table of contents:
 - [Installation and compilation tips](#installation-and-compilation-tips)
 - [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
 - [Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine](#welcome-to-configuration-hell-why-the-powershell-transpilation-job-initially-ran-much-better-in-the-old-rtx-3050-machine-than-in-the-new-rtx-5060-machine)
-- ["Combo tuning" for the model + coding agent combination](#tbd)
+- ["Combo tuning" for the model + coding agent combination](#combo-tuning-for-the-model--coding-agent-combination)
 - [Strata-OpenCode connectivity the easy way](#strata-opencode-connectivity-the-easy-way)
 - [A little model benchmarking with the Strata-OpenCode combo](#a-little-model-benchmarking-with-the-strata-opencode-combo)
 
@@ -621,6 +621,8 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 ### A little model benchmarking with the Strata-OpenCode combo
 
+<br/>
+
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl | inkling-2-mini-sq-20/32k context | 1m17.214s | yes | B (output of time measured program missing)
@@ -635,16 +637,16 @@ Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | n
 
 <br/>
 
-=> and the winner so far is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it looks that it gets faster to a slightly more precise result than Qwen3.6-35B-A3B (and huge model _Qwen3.8-Flash-Next Coder IQ1_M_: https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m, was a dud in this system with its configuration; I stopped using it)
+=> and the winner so far (as of 2026-12-08) is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it appears that it gets faster to a slightly more precise result than _Qwen3.6-35B-A3B_ (and huge model _Qwen3.8-Flash-Next Coder IQ1_M_: https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m, was a dud in this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it: tbd: amd9600x with tuning?)
 
 <br/>
 
 Notes: 
 
-- development and testing machine (with Ubuntu 26 LTS) is always the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu)
+- development and testing machine (with Ubuntu 26 LTS) is always the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu): tbd: amd9600x?
 - for the scripts (Tcl and Perl 5), the coding task has been given like shown at prompt (+), including minor changes for another language than Tcl
-- as a double-check, all generated scripts and programs have also been tested successfully on a different Ubuntu 26 LTS machine
-- model Qwen3.8-Flash-Next has not been tuned as offered by Strata. Even the "fast tuning" would have cost another 20 minutes as predicted. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to only 32k wide; this width seems to be like a Sweet spot for short, single-file programs and scripts for this kind of hardware and tools setup
+- as a triple-check, all generated scripts and programs have also been tested successfully on a third, non-development Ubuntu 26 LTS machine
+- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata: tbd amd9600x. Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a Sweet spot for short, single-file programs and scripts for this kind of hardware and tools setup
 - for the Standard ML (Mlton) program, the coding task has been provided like this (just change the model name when needed): 
 
 ```
