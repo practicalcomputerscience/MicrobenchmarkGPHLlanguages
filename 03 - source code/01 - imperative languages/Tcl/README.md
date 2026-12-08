@@ -27,7 +27,7 @@ In this case, you may additionally shut down or at least restrict **subagents**,
 <br/>
 
 > [!NOTE]
-> This page got a bit out of control. Everything after chaper "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore.
+> This page got a bit out of control. Everything after chaper "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore. For me, the Tcl language has just become a good test case for agentic coding.
 
 
 <br/>
