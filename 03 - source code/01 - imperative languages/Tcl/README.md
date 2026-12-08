@@ -426,8 +426,6 @@ This was then my solution (as of 2026-12-08) for both machines, RTX 3050 and RTX
 
 ..both located in hidden directory _~/.config/opencode_.
 
-<br/>
-
 I had then an _opencode.json_ config file like this:
 
 ```
