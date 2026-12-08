@@ -10,7 +10,7 @@ Table of contents:
 - [Installation and compilation tips](#installation-and-compilation-tips)
 - [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
 - [Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine](#welcome-to-configuration-hell-why-the-powershell-transpilation-job-initially-ran-much-better-in-the-old-rtx-3050-machine-than-in-the-new-rtx-5060-machine)
-- [Strata-OpenCode connectivity the easy way](#tbd)
+- [Strata-OpenCode connectivity the easy way](#strata-opencode-connectivity-the-easy-way)
 
 <br/>
 
