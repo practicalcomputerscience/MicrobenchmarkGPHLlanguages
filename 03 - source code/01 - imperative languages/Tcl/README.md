@@ -386,13 +386,13 @@ These exact specifications are exactly the things I try to avoid. Because doing 
 This was then my final solution (for how long?) for both machines, RTX 3050 and RTX 5060:
 
 - having the same _opencode.json_ config file (made by Google AI) 
-- having the same _AGENTS.md_ config file (made by Google AI, with a slight adaption of mine),
+- having the same _AGENTS.md_ config file (made by Google AI, with a slight modification of mine),
 
 ..both located in hidden directory _~/.config/opencode_.
 
 <br/>
 
-Make the _opencode.json_ config file like this:
+I had then a _opencode.json_ config file like this:
 
 ```
 cat << 'EOF' > ~/.config/opencode/opencode.json
@@ -472,7 +472,7 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
 EOF
 ```
 
-Make the _AGENTS.md_ config file like this:
+..and an _AGENTS.md_ config file like this:
 
 ```
 cat << 'EOF' > ~/.config/opencode/AGENTS.md
