@@ -525,6 +525,10 @@ $
 
 The new or modified configuration should now be available at file _~/.config/opencode/opencode.json_
 
+However, doing so is not a sure way to get acceptable code generation quality and swiftness according to my experience!
+
+<br/>
+
 So far, I did not follow Strata's advice (again) and did not install (again): _$ npm i -g opencode-ai_
 
 <br/>
