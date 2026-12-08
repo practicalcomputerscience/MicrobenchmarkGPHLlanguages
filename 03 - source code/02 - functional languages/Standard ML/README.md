@@ -528,7 +528,7 @@ $
 
 With GMP hopefully ready by now, we can build MLton for the amd64 Linux runtime target:
 
-I got sources _mlton-20241230.src.tgz_ from this page at chapter "20241230 source packages": http://mlton.org/Release20241230
+I got sources _mlton-20241230.src.tgz_ from this page at chapter "20241230 source packages": http://mlton.org/Release20241230.html
 
 I unzipped this file and did this:
 
