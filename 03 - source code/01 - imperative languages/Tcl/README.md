@@ -496,6 +496,8 @@ cat << 'EOF' > ~/.config/opencode/AGENTS.md
 EOF
 ```
 
+I nevertheless think that this configuration file is being ignored.
+
 <br/>
 
 Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
@@ -533,18 +535,23 @@ Development and testing machine (with Ubuntu 26 LTS) is always the one with a NV
 
 Coding task is always like given at prompt (+), including minor changes for other languages than Tcl:
 
-Language | model | wallclock time (1 run only) | generated program or script working? | output quality of generated program or script: A=best
+Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
-Tcl | inkling-2-mini-sq-20/32K context |  |  | 
-Tcl | qwen3.6-35b-a3b-ud-q4_k_xl | | | 
-Perl 5 | inkling-2-mini-sq-20/32K context |  |  | 
-Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl |  |  | 
+Tcl | inkling-2-mini-sq-20/32K context | 2m10.131s | yes | B (output of time measured program missing)
+Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32K context | 0m25.071s | yes | B (output of time measured program missing)
+Perl 5 | inkling-2-mini-sq-20/32K context | 0m34.162s | yes | A
+Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32K context | 3m8.648s | yes | A
 Standard ML (Mlton) | inkling-2-mini-sq-20/32K context |  |  | 
-Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl |  |  | 
+Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32K context |  |  | 
+
+All generated scripts have also been tested on a different Ubuntu 26 LTS machine.
 
 <br/>
 
-After giving huge model _qwen3.8-flash-next-coder-iq1_m_ the Perl 5 coding task in OpenCode's initial configuration, I stopped code generation after 30 minutes and asked Google AI again how to optimize its entry in the _opencode.json_ configuration file to force the Strata-OpenCode combo to "come to a point". This helped to get a well working Perl 5 script within 7 minutes, but a Tcl script still needed more than 5 minutes. I decided then to stop using this model.
+After giving huge model _qwen3.8-flash-next-coder-iq1_m_ ("Qwen3.8-Flash-Next Coder IQ1_M": https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) the Perl 5 coding task in its initial configuration by OpenCode,
+I stopped code generation after 30 minutes, even though a basic working script has been generated,
+and asked Google AI (again) how to optimize its entry in the _opencode.json_ config file to force the Strata-OpenCode combo to "come to a point".
+This helped to get a well working Perl 5 script within "only" 7 minutes, but a Tcl script still needed more than 15 minutes. Then I decided to stop using this model.
 
 <br/>
 
