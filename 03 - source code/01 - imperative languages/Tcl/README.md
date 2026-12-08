@@ -4,6 +4,12 @@ tbd: finish table at chapter "A little model benchmarking with the Strata-OpenCo
 
 <br/>
 
+> [!NOTE]
+> This page got a bit out of control. Everything after chaper "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore.
+
+
+<br/>
+
 # Tcl
 
 https://www.tcl-lang.org/
