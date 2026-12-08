@@ -533,18 +533,75 @@ Development and testing machine (with Ubuntu 26 LTS) is always the one with a NV
 
 Coding task is always like given at prompt (+), including minor changes for other languages than Tcl:
 
-Language | model | wallclock time | generated program or script working? | quality of generated program or script: A=best
+Language | model | wallclock time (1 run only) | generated program or script working? | quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl | inkling-2-mini-sq-20 |  |  | 
-Tcl | qwen3.8-flash-next-coder-iq1_m | 2m46.225s | yes | B
+Tcl | qwen3.8-flash-next-coder-iq1_m | tbd | tbd | tbd
 Perl 5 | inkling-2-mini-sq-20 |  |  | 
-Perl 5 | qwen3.8-flash-next-coder-iq1_m | tbd | tbd
+Perl 5 | qwen3.8-flash-next-coder-iq1_m | 6m40.222s | A
 Standard ML (Mlton) | inkling-2-mini-sq-20 |  |  | 
 Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m |  |  | 
 
 <br/>
 
-tbd: testing also with model qwen3.6-35b-a3b-ud-q4_k_xl ??
+tbd: testing also with model qwen3.6-35b-a3b-ud-q4_k_xl ?? (Qwen3.6-35B-A3B)
+
+<br/>
+
+After giving huge model _qwen3.8-flash-next-coder-iq1_m_ the Perl 5 coding task in OpenCode's initial configuration, I stopped code generation after 30 minutes and asked Google AI again how to optimize its entry in the _opencode.json_ configuration file to force the Strata-OpenCode combo to "come to a point":
+
+```
+"qwen3.8-flash-next-coder-iq1_m": {
+  "name": "Qwen3.8-Flash-Next (Strata, local)",
+  "type": "chat",
+  "capabilities": {
+    "tools": true,
+    "input": ["text"],
+    "output": ["text"],
+    "reasoning": {
+      "supported": true,
+      "effort": ["low", "medium", "high"],
+      "toggle": true
+    }
+  },
+  "compatibility": {
+    "reasoningField": "reasoning_content"
+  },
+  "variants": [
+    {
+      "id": "none",
+      "body": {
+        "reasoning_effort": "none",
+        "enable_thinking": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "temperature": 0.7,
+        "top_p": 0.8,
+        "top_k": 20,
+        "presence_penalty": 1.5
+      }
+    },
+    {
+      "id": "low",
+      "settings": {
+        "reasoningEffort": "low"
+      },
+      "body": {
+        "reasoning_budget_tokens": 512,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20
+      }
+    }
+  ],
+  "limit": {
+    "context": 16384,
+    "input": 12288,
+    "output": 4096
+  }
+}
+```
 
 <br/>
 
