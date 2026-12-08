@@ -583,7 +583,7 @@ I think that this configuration file is not always considered; this may be model
 
 <br/>
 
-Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
+Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior: re-check tbd
 
 <br/>
 
