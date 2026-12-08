@@ -11,6 +11,7 @@ Table of contents:
 - [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
 - [Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine](#welcome-to-configuration-hell-why-the-powershell-transpilation-job-initially-ran-much-better-in-the-old-rtx-3050-machine-than-in-the-new-rtx-5060-machine)
 - [Strata-OpenCode connectivity the easy way](#strata-opencode-connectivity-the-easy-way)
+- [A little model benchmarking with the Strata-OpenCode combo](#a-little-model-benchmarking-with-the-strata-opencode-combo)
 
 <br/>
 
@@ -516,14 +517,16 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 ### A little model benchmarking with the Strata-OpenCode combo
 
+Machine here is always the one with the RTX 5060 gpu.
+
 Coding task is always like given at prompt (+), including changes for other languages than Tcl:
 
 Language | model | wallclock time | generated program or script working? | quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl |  |  |  | 
-Tcl | qwen3.8-flash-next-coder-iq1_m | 2m46.225 | yes | B
+Tcl | qwen3.8-flash-next-coder-iq1_m | 2m46.225s | yes | B
 Perl 5 |  |  |  | 
-Perl 5 | qwen3.8-flash-next-coder-iq1_m | s | 
+Perl 5 | qwen3.8-flash-next-coder-iq1_m | tbd | tbd
 Standard ML |  |  |  | 
 Standard ML | qwen3.8-flash-next-coder-iq1_m |  |  | 
 
