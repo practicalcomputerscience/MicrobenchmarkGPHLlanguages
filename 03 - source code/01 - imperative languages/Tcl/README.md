@@ -1,28 +1,4 @@
-2026-12-08: work in progress
-
-tbd: finish table at chapter "A little model benchmarking with the Strata-OpenCode combo"
-
-tbd: "combo tuning" for the model + coding agent combination: I think there's definitely a need for some rough tuning at least (in _opencode.json_ for example) based on the **size of a coding job**.
-For example: to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 32k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
-
-In this case, you may additionally shut down or at least restrict **subagents**, which run the background jobs.
-
-```
-{
-  "$schema": "https://opencode.ai/config.json",
-  "agent": {
-    "build": {
-      "tools": {
-        "task": false
-      }
-    },
-    "explore": {
-      "steps": 3
-    }
-  }
-}
-```
-
+As of 2026-12-08: still some tbd's: replicate 6 benchmarks on amd9600x machine
 
 <br/>
 
@@ -30,7 +6,6 @@ In this case, you may additionally shut down or at least restrict **subagents**,
 > This page got a bit out of control.
 > 
 > Everything after chaper "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore. For me, the Tcl language has just become a good test case for agentic coding. Tcl is not really your "plain vanilla" programming language, though it's an "academically correct" language.
-
 
 <br/>
 
@@ -46,6 +21,7 @@ Table of contents:
 - [Installation and compilation tips](#installation-and-compilation-tips)
 - [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
 - [Welcome to configuration hell: why the PowerShell transpilation job (initially) ran much better in the old RTX 3050 machine than in the new RTX 5060 machine](#welcome-to-configuration-hell-why-the-powershell-transpilation-job-initially-ran-much-better-in-the-old-rtx-3050-machine-than-in-the-new-rtx-5060-machine)
+- ["Combo tuning" for the model + coding agent combination](#tbd)
 - [Strata-OpenCode connectivity the easy way](#strata-opencode-connectivity-the-easy-way)
 - [A little model benchmarking with the Strata-OpenCode combo](#a-little-model-benchmarking-with-the-strata-opencode-combo)
 
@@ -423,7 +399,7 @@ These exact specifications are exactly the things I try to avoid. Because doing 
 
 <br/>
 
-This was then my solution (as of 2026-12-08) for both machines, RTX 3050 and RTX 5060:
+This was then my solution (as of 2026-12-08) for both machines, with the RTX 3050 gpu and with the RTX 5060 gpu:
 
 - having the same _opencode.json_ config file (made by Google AI, plus some modifications of mine) 
 - having the same _AGENTS.md_ config file (made by Google AI, with a slight modification of mine),
@@ -584,6 +560,33 @@ I think that this configuration file is not always considered; this may be model
 <br/>
 
 Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior: re-check tbd
+
+<br/>
+
+### "Combo tuning" for the model + coding agent combination
+
+I think there's definitely a need for some rough tuning at least (in _opencode.json_ for example) based on the **size of a coding job**.
+
+For example: to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 32k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
+
+In this case, you may additionally shut down or at least restrict **subagents**, which run the background jobs, here at _opencode.json_ for the configuration of the OpenCode AI coding agent:
+
+```
+{
+  ...
+  "agent": {
+    "build": {
+      "tools": {
+        "task": false
+      }
+    },
+    "explore": {
+      "steps": 3
+    }
+  },
+  ...
+}
+```
 
 <br/>
 
