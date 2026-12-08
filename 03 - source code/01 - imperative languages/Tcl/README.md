@@ -538,7 +538,7 @@ Language | model | wallclock time (1 run only) | generated program or script wor
 Tcl | inkling-2-mini-sq-20 |  |  | 
 Tcl | qwen3.8-flash-next-coder-iq1_m | tbd | tbd | tbd
 Perl 5 | inkling-2-mini-sq-20 |  |  | 
-Perl 5 | qwen3.8-flash-next-coder-iq1_m | 6m40.222s | A
+Perl 5 | qwen3.8-flash-next-coder-iq1_m | 6m40.222s | yes | A 
 Standard ML (Mlton) | inkling-2-mini-sq-20 |  |  | 
 Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m |  |  | 
 
