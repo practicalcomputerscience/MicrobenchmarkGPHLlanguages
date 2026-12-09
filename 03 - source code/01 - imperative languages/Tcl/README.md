@@ -693,7 +693,7 @@ Perl 5 | inkling-2-mini-sq-20/32k context | 0m32.412s | yes | A
 Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 5m27.511s | yes | A 
 Perl 5 | qwen3.8-flash-next-coder-iq1_m/32k context | 6m53.359s| no ("Missing $ on loop variable") | n.a.
 Perl 5 | qwen4-35b-a3b-ud-iq4_xs/32k context | 0m12.485s | yes | A
-Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 0m56.798s | yes | A
+Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | tbd | yes | A
 Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 26m14.535s | yes | A
 Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | no ("Error: Compaction summary reached the output token limit") | n.a.
 Standard ML (Mlton) | qwen4-35b-a3b-ud-iq4_xs/32k context | 7m44.871s | yes | A
