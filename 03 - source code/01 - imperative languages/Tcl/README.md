@@ -623,6 +623,8 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 <br/>
 
+Development and testing machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu):
+
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl | inkling-2-mini-sq-20/32k context | 1m17.214s | yes | B (output of time measured program missing)
@@ -641,12 +643,25 @@ Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | n
 
 <br/>
 
+Let's see, how the same coding jobs fare on my second "LLM" system (also with Ubuntu 26 LTS) with a NVIDIA RTX 3050 gpu with 6 GB of VRAM (DDR6) and 32 GB of system RAM (DDR5) (with an AMD Ryzen 5 9600X cpu) 
+
+Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
+--- | --- | --- | --- | --- 
+Tcl | inkling-2-mini-sq-20/32k context | tbd | tbd | tbd
+Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | tbd | tbd | tbd
+Perl 5 | inkling-2-mini-sq-20/32k context | tbd | tbd | tbd
+Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | tbd | tbd | tbd
+Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | tbd | tbd | tbd
+Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | tbd | tbd | tbd
+
+<br/>
+
 Notes: 
 
-- development and testing machine (with Ubuntu 26 LTS) is always the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu): tbd: amd9600x?
+- development and testing machine (with Ubuntu 26 LTS) is the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu): tbd: amd9600x?
 - for the scripts (Tcl and Perl 5), the coding task has been given like shown at prompt (+), including minor changes for another language than Tcl
-- as a triple-check, all generated scripts and programs have also been tested successfully on a third, non-development Ubuntu 26 LTS machine
-- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata: tbd amd9600x. Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a Sweet spot for short, single-file programs and scripts for this kind of hardware and tools setup
+- as a triple-check, all generated scripts and programs, which work, have also been tested successfully on a third, non-development Ubuntu 26 LTS machine
+- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata: tbd amd9600x. Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a Sweet spot for short, single-file programs and scripts for this kind of hardware and tools setup: tbd: amd9600x?
 - for the Standard ML (Mlton) program, the coding task has been provided like this (just change the model name when needed): 
 
 ```
