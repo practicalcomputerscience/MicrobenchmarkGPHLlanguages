@@ -156,7 +156,7 @@ https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o instal
 $ sh install.sh  # install Strata
 $ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc  # add the path to Strata
 $ source ~/.bashrc  # activate expanded $PATH
-$ strata launch --family inkling-2-mini --model sq-20  # download and start this model interactively in the TUI
+$ strata launch --family inkling-2-mini --model sq-20 --context 32k  # download and start this model interactively in the TUI
 ...  # this download and installation of 20 GB may take a while
 ```
 
