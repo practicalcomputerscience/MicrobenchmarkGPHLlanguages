@@ -641,7 +641,7 @@ Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with 
 
 => and the winner so far (as of 2026-12-08) is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it appears that it gets faster to a slightly more precise result than _Qwen3.6-35B-A3B_.
 
-The huge and more "modern" model _Qwen3.8-Flash-Next Coder IQ1_M_ (https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) was a dud in this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it.
+The huge and more "modern" model _Qwen3.8-Flash-Next Coder IQ1_M_ (https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) was a dud on this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it.
 
 <br/>
 
