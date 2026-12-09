@@ -1,7 +1,3 @@
-As of 2026-12-08: still some tbd's: replicate 6 benchmarks on amd9600x machine  etc.
-
-<br/>
-
 > [!NOTE]
 > This page got a bit out of control.
 > 
@@ -49,7 +45,7 @@ From [Features and Benefits](https://www.tcl-lang.org/about/features.html):
 I also tested latest version 9.0.3 (as of 2026-06-19), along with long term version 8.6, which ships with many Linux distributions out of the box.
 
 I compiled this new version from sources (https://www.tcl-lang.org/software/tcltk/download.html) (on a different platform), only to notice that it's about 8% slower than established version 8.6
-at the speed part of the microbenchmark program: [random_streams_for_perf_stats.tcl](tbd) (still with _set_ instead of _list_ for the random integer numbers)
+at the speed part of the microbenchmark program: [random_streams_for_perf_stats.tcl](./random_streams_for_perf_stats.tcl) (still with _set_ instead of _list_ for the random integer numbers)
 
 Tcl version 9 looks like a significant step in language modernization: https://www.tcl-lang.org/software/tcltk/9.0.html
 
@@ -559,7 +555,7 @@ I think that this configuration file is not always considered; this may be model
 
 <br/>
 
-Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior: re-check tbd
+Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Strata in version 0.2.28 and OpenCode in version 2.4.5, should now show at many "not so big coding jobs" similar output behavior.
 
 <br/>
 
@@ -639,7 +635,7 @@ Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | n
 
 <br/>
 
-=> and the winner so far (as of 2026-12-08) is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it appears that it gets faster to a slightly more precise result than _Qwen3.6-35B-A3B_ (and huge model _Qwen3.8-Flash-Next Coder IQ1_M_: https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m, was a dud in this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it: tbd: amd9600x with tuning?)
+=> and the winner so far (as of 2026-12-08) is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it appears that it gets faster to a slightly more precise result than _Qwen3.6-35B-A3B_ (and huge model _Qwen3.8-Flash-Next Coder IQ1_M_: https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m, was a dud in this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it)
 
 <br/>
 
@@ -647,21 +643,19 @@ Let's see, how the same coding jobs fare on my second "LLM" system (also with Ub
 
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
-Tcl | inkling-2-mini-sq-20/32k context | tbd | tbd | tbd
-Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | tbd | tbd | tbd
-Perl 5 | inkling-2-mini-sq-20/32k context | tbd | tbd | tbd
-Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | tbd | tbd | tbd
-Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | tbd | tbd | tbd
-Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | tbd | tbd | tbd
+Tcl | inkling-2-mini-sq-20/32k context | 3m25.723s | yes | B (output of time measured program missing)
+Perl 5 | inkling-2-mini-sq-20/32k context | 2m46.300s | yes | A  
+Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 43m, then the Linux kernel killed Strata due to out-of-memory | yes | A
+
+Model _Qwen3.6-35B-A3B UD-Q4_K_XL_ is already too big for the 6 GB of VRAM of a RTX 3050 card, no matter in what configuration apparently.
 
 <br/>
 
 Notes: 
 
-- development and testing machine (with Ubuntu 26 LTS) is the one with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM and 32 GB of system RAM (with an Intel Core Ultra 7 270K PLUS cpu): tbd: amd9600x?
 - for the scripts (Tcl and Perl 5), the coding task has been given like shown at prompt (+), including minor changes for another language than Tcl
-- as a triple-check, all generated scripts and programs, which work, have also been tested successfully on a third, non-development Ubuntu 26 LTS machine
-- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata: tbd amd9600x. Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a Sweet spot for short, single-file programs and scripts for this kind of hardware and tools setup: tbd: amd9600x?
+- as a triple-check, all generated and working scripts and programs have also been tested successfully on a third, non-development Ubuntu 26 LTS machine
+- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata (on the RTX 5060 machine). Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a sweet spot for short, single-file programs and scripts for this kind of desktop hardware and tools setup
 - for the Standard ML (Mlton) program, the coding task has been provided like this (just change the model name when needed): 
 
 ```
