@@ -6,6 +6,8 @@
 # 2026-03-29, 2026-05-03/11, 2026-05-17/19/21/29/30, 2026-06-11/18/19/23/28,
 # 2026-07-01/05/08/12/16/19/20/24/28
 # 2026-12-03
+# 2026-12-09: Koka added; star_bwdslash_detected corrected into star_fwdslash_detected
+#
 #
 #
 # run on Ubuntu 24 LTS: $ perl lines_of_source_code_count.pl random_bitstring_and_flexible_password_generator.<...>
@@ -40,7 +42,7 @@ my $line_cmt_Forth_style = 0;    # \
 
 
 my $fwdslash_star_detected = 0;              # 0 is false --> use strict prevents using true or false
-my $star_bwdslash_detected = 0;              # 0 is false
+my $star_fwdslash_detected = 0;              # 0 is false
 my $triple_dbl_quote_detected = 0;           # 0 is false
 my $bracket_star_detected = 0;               # 0 is false
 my $star_bracket_detected = 0;               # 0 is false
@@ -72,7 +74,7 @@ my @lang_grp16 = ("hy");  # similar to Python, @lang_grp3: "document strings"
 
 # language groups with block comments:
 my @lang_grp2 = ("go", "scala", "swift", "v", "c", "c3", "kt", "chpl", "cs", "odin", "cpp", "d",
-                 "groovy", "dart", "php", "ts", "ts_wasm", "hx", "java", "pike", "dylan");
+                 "groovy", "dart", "php", "ts", "ts_wasm", "hx", "java", "pike", "dylan", "kk");
 my @lang_grp3 = ("py");
 my @lang_grp4 = ("ml", "sml", "mod", "m3", "obn");
 my @lang_grp5 = ("ps");
@@ -177,14 +179,14 @@ if ( grep(/^$language_ext$/, @lang_grp2)) {
     #   ending    */: with potentially any kind of stuff before ..*/ and potentially trailing white spaces
     if ($_ =~ /^\s*\/\*/ and not $fwdslash_star_detected) {
       $fwdslash_star_detected = 1;
-      $star_bwdslash_detected = 0;
+      $star_fwdslash_detected = 0;
       print "  fwdslash_star_detected", "\n";
       $line_of_block_comment2 += 1;
     } else {
       if ($_ =~ /\*\/\s*$/ and $fwdslash_star_detected) {
         $fwdslash_star_detected = 0;
-        $star_bwdslash_detected = 1;
-        print "  star_bwdslash_detected", "\n";
+        $star_fwdslash_detected = 1;
+        print "  star_fwdslash_detected", "\n";
       } else {
         # case: empty line or line with white spaces:
         if ($_ =~ /^\s*$/ and not $fwdslash_star_detected) {
@@ -506,14 +508,14 @@ if ( grep(/^$language_ext$/, @lang_grp10)) {
     #   ending    */: with potentially any kind of stuff before ..*/ and potentially trailing white spaces
     if ($_ =~ /^\s*\/\*/ and not $fwdslash_star_detected) {
       $fwdslash_star_detected = 1;
-      $star_bwdslash_detected = 0;
+      $star_fwdslash_detected = 0;
       print "  fwdslash_star_detected", "\n";
       $line_of_block_comment2 += 1;
     } else {
       if ($_ =~ /\*\/\s*$/ and $fwdslash_star_detected) {
         $fwdslash_star_detected = 0;
-        $star_bwdslash_detected = 1;
-        print "  star_bwdslash_detected", "\n";
+        $star_fwdslash_detected = 1;
+        print "  star_fwdslash_detected", "\n";
       } else {
         # case: empty line or line with white spaces:
         if ($_ =~ /^\s*$/ and not $fwdslash_star_detected) {
