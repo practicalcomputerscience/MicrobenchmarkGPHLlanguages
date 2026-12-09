@@ -734,7 +734,9 @@ Notes:
 
 - for the scripts (Tcl and Perl 5), the coding task has been given like shown at prompt (+), including minor changes for another language than Tcl
 - as a triple-check, all generated and working scripts and programs have also been tested successfully on a third, non-development Ubuntu 26 LTS machine
-- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata (on the RTX 5060 machine). Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a sweet spot for short, single-file programs and scripts for this kind of desktop hardware and tools setup
+- model _Qwen3.8-Flash-Next Coder IQ1_M_ has not been tuned as offered by Strata (on both machines). Even the "fast tuning" would have cost another 20 minutes as predicted by Strata. I kept the parameter values in _opencode.json_ as mainly suggested by Google AI, and only set the context window also to 32k wide; this width seems to be like a sweet spot for short, single-file programs and scripts for this kind of desktop hardware and tools setup
+- model _Qwen4-35B-A3B-UD-IQ4_XS_ was indicated by Strata as "fits" on both systems, and needs some decent preparation time after its initial loading; though I think it's worth this waiting
+- I also didn't tune model _Qwen4-35B-A3B-UD-IQ4_XS_ as suggested by Strata after its initially loading (on both machines)
 - for the Standard ML (Mlton) program, the coding task has been provided like this (just change the model name when needed): 
 
 ```
