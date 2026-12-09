@@ -701,6 +701,9 @@ Standard ML (Mlton) | qwen4-35b-a3b-ud-iq4_xs/32k context | 7m44.871s | yes | A
 
 Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu).
 
+> [!CAUTION]
+> Above wallclock times are only "indicative", since I didn't do repeated generating jobs systematically! (Though, they look plausible to me.)
+
 <br/>
 
 => and the winner so far (as of 2026-12-09) is: **Qwen4-35B-A3B-UD-IQ4_XS** with a 32k context window (at Strata and _openconfig.json_) and about a size of **53 GB** (depending on configuration).
