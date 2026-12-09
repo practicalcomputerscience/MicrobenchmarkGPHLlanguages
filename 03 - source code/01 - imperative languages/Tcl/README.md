@@ -623,7 +623,7 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 <br/>
 
-Development and testing machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu):
+Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu):
 
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
