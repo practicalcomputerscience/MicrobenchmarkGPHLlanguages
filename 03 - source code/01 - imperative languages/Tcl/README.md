@@ -561,11 +561,11 @@ Finally, both machines, at least with the _Inkling-2-Mini-SQ-20_ model, and Stra
 
 ### "Combo tuning" for the model + coding agent combination
 
-I think there's definitely a need for some rough tuning at least (in _opencode.json_ for example) based on the **size of a coding job**.
+I think there's definitely a need for some rough tuning at least (in _opencode.json_ for example) based on the **size of a coding job** and the available hardware.
 
-For example: to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 32k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
+For example: (1) to make efficient code generation for single file programs (in one language), the **context window** may not be set higher than 32k, at least with models _inkling-2-mini-sq-20_ and _qwen3.6-35b-a3b-ud-q4_k_xl_.
 
-In this case, you may additionally shut down or at least restrict **subagents**, which run the background jobs, here at _opencode.json_ for the configuration of the OpenCode AI coding agent:
+(2) you may additionally shut down or at least restrict **subagents**, which run the background jobs, here at _opencode.json_ (for the configuration of the OpenCode AI coding agent):
 
 ```
 {
@@ -583,6 +583,10 @@ In this case, you may additionally shut down or at least restrict **subagents**,
   ...
 }
 ```
+
+<br/>
+
+I'm convinced that those two settings, (1) and (2), were the real keys to success after lots of experimentation.
 
 <br/>
 
@@ -641,7 +645,7 @@ The huge and more "modern" model _Qwen3.8-Flash-Next Coder IQ1_M_ (https://llm-b
 
 <br/>
 
-Here a list of the results for the same coding jobs on my second and smaller "LLM" system (also with Ubuntu 26 LTS) with a NVIDIA RTX 3050 gpu with 6 GB of VRAM (DDR6) and 32 GB of system RAM (DDR5) (with an AMD Ryzen 5 9600X cpu):
+Here's a list of the results for the same coding jobs on my second and smaller "LLM" system (also with Ubuntu 26 LTS) with a NVIDIA RTX 3050 gpu with 6 GB of VRAM (DDR6) and 32 GB of system RAM (DDR5) (with an AMD Ryzen 5 9600X cpu):
 
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
