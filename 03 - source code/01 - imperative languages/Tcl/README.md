@@ -377,12 +377,11 @@ The interaction between OpenCode and Strata is apparently very complex.
 <br/>
 
 In the end, it became clear to me (and Google AI), that the totally unacceptable outcomes from the RTX 5060 machine were rooted in its **bad configuration**,
-even though I thought yesterday that I got finally everything right.
+even though I thought initially that I got everything right.
 
 On the RTX 3050 machine, which I only configured after the RTX 5060 machine, I was just incredibly lucky to do installation and configuration of Strata and OpenCode right from start "correctly",
 while on the RTX 5060 machine at first I had a messy, non-working setup, because I was naively installing the OpenCode AI coding agent with the npm package manager. So, be careful with Strata's
-recommendations of what to do next potentially. These may not be the best configuration choices for your specific, local setup. It was then Google AI which finally helped me out with a solution,
-but apparently not one for a working combo of Strata and OpenCode with model _Inkling-2-Mini-SQ-20_ at least.
+recommendations of what to do next potentially. These may not be the best configuration choices for your specific, local setup. It was then Google AI which finally helped me out with a solution for the Strata-OpenCode combo on the RTX 5060 machine.
 
 <br/>
 
