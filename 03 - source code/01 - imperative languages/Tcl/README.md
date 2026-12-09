@@ -1,7 +1,11 @@
+2026-12-09: work in progress: adding model **qwen4-35b-a3b-ud-iq4_xs/32k** -- it's great so far!! Generated all three scripts/programs in the RXT 3050 system fabulously!
+
+<br/>
+
 > [!NOTE]
 > This page got a bit out of control.
 > 
-> Everything after chaper "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore. For me, the Tcl language has just become a good test case for agentic coding. Tcl is not really your "plain vanilla" programming language, though it's an "academically correct" language.
+> Everything after chapter "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore. For me, the Tcl language has just become a good test case for agentic coding. Tcl is not really your "plain vanilla" programming language, though it's an "academically correct" language.
 
 <br/>
 
@@ -408,7 +412,7 @@ I had then an _opencode.json_ config file like this:
 cat << 'EOF' > ~/.config/opencode/opencode.json
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "strata/inkling-2-mini-sq-20",
+  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
   "share": "disabled",
   "agent": {
     "build": {
@@ -433,11 +437,19 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
           "type": "chat",
           "capabilities": {
             "tools": true,
-            "input": ["text"],
-            "output": ["text"],
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "high"],
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ],
               "toggle": true
             }
           },
@@ -527,6 +539,59 @@ cat << 'EOF' > ~/.config/opencode/opencode.json
             "context": 32768,
             "input": 24576,
             "output": 8192
+          }
+        },
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "Qwen4-35B-A3B (Strata, local)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 2048
+              }
+            },
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "budget",
+              "body": {
+                "reasoning_budget_tokens": 4096
+              }
+            }
+          ],
+          "limit": {
+            "context": 32768,
+            "input": 28672,
+            "output": 4096
           }
         }
       },
@@ -628,20 +693,25 @@ Language | model | wallclock time (1 run) | generated program or script working?
 Tcl | inkling-2-mini-sq-20/32k context | 1m17.214s | yes | B (output of time measured program missing)
 Tcl | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 0m49.680s | yes | B- (output of time measured program missing; mean value probably not calculated from microsecond values)
 Tcl | qwen3.8-flash-next-coder-iq1_m/32k context | 5m54.662s | yes | A
+Tcl | qwen4-35b-a3b-ud-iq4_xs/32k context | tbd | tbd | tbd
 Perl 5 | inkling-2-mini-sq-20/32k context | 0m32.412s | yes | A
 Perl 5 | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 5m27.511s | yes | A 
 Perl 5 | qwen3.8-flash-next-coder-iq1_m/32k context | 6m53.359s| no ("Missing $ on loop variable") | n.a.
+Perl 5 | qwen4-35b-a3b-ud-iq4_xs/32k context | tbd | tbd | tbd
 Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 0m56.798s | yes | A
 Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 26m14.535s | yes | A
 Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | no ("Error: Compaction summary reached the output token limit") | n.a.
+Standard ML (Mlton) | qwen4-35b-a3b-ud-iq4_xs/32k context | tbd | tbd | tbd
 
 Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu).
 
 <br/>
 
-=> and the winner so far (as of 2026-12-08) is: **Inkling-2-Mini-SQ-20** with a 32k context window (at Strata and _openconfig.json_), because it appears that it gets faster to a slightly more precise result than _Qwen3.6-35B-A3B_.
+=> and the winner so far (as of 2026-12-09) is: **Qwen4-35B-A3B-UD-IQ4_XS** with a 32k context window (at Strata and _openconfig.json_), because it just gets same precise results faster than _Inkling-2-Mini-SQ-20_.
 
-The huge and more "modern" model _Qwen3.8-Flash-Next Coder IQ1_M_ (https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) was a dud on this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it.
+Both models, Inkling 2 Mini Model and Qwen4-35B-A3B, are so called **Mixture of Experts** (MoE) models: [What Is Mixture of Experts? - Nvidia](https://www.nvidia.com/en-us/glossary/mixture-of-experts/)
+
+The huge and also modern model _Qwen3.8-Flash-Next Coder IQ1_M_ (https://llm-bench.io/models/qwen3-8-flash-next-coder-iq1-m) was a dud on this system with its configuration, though I didn't tune it as initially offered by Strata (see below); I stopped using it.
 
 <br/>
 
@@ -650,10 +720,13 @@ Here's a list of the results for the same coding jobs on my second and smaller "
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl | inkling-2-mini-sq-20/32k context | 3m25.723s | yes | B (output of time measured program missing)
-Perl 5 | inkling-2-mini-sq-20/32k context | 2m46.300s | yes | A  
+Tcl | qwen4-35b-a3b-ud-iq4_xs/32k context | 2m20.430s | yes | B (output of time measured program missing)
+Perl 5 | inkling-2-mini-sq-20/32k context | 2m46.300s | yes | A
+Perl 5 | qwen4-35b-a3b-ud-iq4_xs/32k context | 0m55.752s | yes | A
 Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 43m, then the Linux kernel killed Strata due to out-of-memory | yes | A
+Standard ML (Mlton) | qwen4-35b-a3b-ud-iq4_xs/32k context | 15m14.478s | yes | A
 
-Model _Qwen3.6-35B-A3B_ is already too big for the 6 GB of VRAM of a RTX 3050 card apparently, no matter in what configuration I tried.
+Monolithic model _Qwen3.6-35B-A3B_ is already too big for the 6 GB of VRAM of a RTX 3050 card apparently, no matter in what configuration I tried.
 
 <br/>
 
@@ -691,6 +764,7 @@ Some command beginnings (just for convenience):
 $ opencode run --model strata/inkling-2-mini-sq-20 ...
 $ opencode run --model strata/qwen3.6-35b-a3b-ud-q4_k_xl ...
 $ opencode run --model strata/qwen3.8-flash-next-coder-iq1_m ...
+$ opencode run --model strata/qwen4-35b-a3b-ud-iq4_xs ...
 ```
 
 <br/>
