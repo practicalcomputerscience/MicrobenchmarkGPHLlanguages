@@ -641,7 +641,7 @@ The huge and more "modern" model _Qwen3.8-Flash-Next Coder IQ1_M_ (https://llm-b
 
 <br/>
 
-Let's see, how the same coding jobs fare on my second "LLM" system (also with Ubuntu 26 LTS) with a NVIDIA RTX 3050 gpu with 6 GB of VRAM (DDR6) and 32 GB of system RAM (DDR5) (with an AMD Ryzen 5 9600X cpu) 
+Here a list of the results for the same coding jobs on my second and smaller "LLM" system (also with Ubuntu 26 LTS) with a NVIDIA RTX 3050 gpu with 6 GB of VRAM (DDR6) and 32 GB of system RAM (DDR5) (with an AMD Ryzen 5 9600X cpu):
 
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
@@ -649,7 +649,7 @@ Tcl | inkling-2-mini-sq-20/32k context | 3m25.723s | yes | B (output of time mea
 Perl 5 | inkling-2-mini-sq-20/32k context | 2m46.300s | yes | A  
 Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 43m, then the Linux kernel killed Strata due to out-of-memory | yes | A
 
-Model _Qwen3.6-35B-A3B UD-Q4_K_XL_ is already too big for the 6 GB of VRAM of a RTX 3050 card, no matter in what configuration apparently.
+Model _Qwen3.6-35B-A3B_ is already too big for the 6 GB of VRAM of a RTX 3050 card apparently, no matter in what configuration I tried.
 
 <br/>
 
