@@ -623,8 +623,6 @@ So far, I did not follow Strata's advice (again) and did not install (again): _$
 
 <br/>
 
-Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu):
-
 Language | model | wallclock time (1 run) | generated program or script working? | output quality of generated program or script: A=best
 --- | --- | --- | --- | --- 
 Tcl | inkling-2-mini-sq-20/32k context | 1m17.214s | yes | B (output of time measured program missing)
@@ -636,6 +634,8 @@ Perl 5 | qwen3.8-flash-next-coder-iq1_m/32k context | 6m53.359s| no ("Missing $ 
 Standard ML (Mlton) | inkling-2-mini-sq-20/32k context | 0m56.798s | yes | A
 Standard ML (Mlton) | qwen3.6-35b-a3b-ud-q4_k_xl/32k context | 26m14.535s | yes | A
 Standard ML (Mlton) | qwen3.8-flash-next-coder-iq1_m/32k context | 34m9.781s | no ("Error: Compaction summary reached the output token limit") | n.a.
+
+Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu).
 
 <br/>
 
