@@ -701,7 +701,7 @@ Standard ML (Mlton) | qwen4-35b-a3b-ud-iq4_xs/32k context | 7m44.871s | yes | A
 Development and testing happened on a desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu).
 
 > [!CAUTION]
-> Above wallclock times are only "indicative", since I didn't do repeated generating jobs systematically! (Though, they look plausible to me.)
+> Above wallclock times are only "indicative", since I (mostly) didn't do repeated code generation jobs of the same task! (Though, these time look plausible to me.)
 
 <br/>
 
