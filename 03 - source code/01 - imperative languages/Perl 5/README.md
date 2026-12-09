@@ -22,7 +22,7 @@ Though, I have not tested _try/catch_ with latest version Perl 5.42 as of Septem
 
 ## On Perl 5 versions
 
-Here, I refer to chaper [On configuring building and execution environments](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages#on-configuring-building-and-execution-environments) of the main page:
+Here, I refer to chapter [On configuring building and execution environments](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages#on-configuring-building-and-execution-environments) of the main page:
 
 > Some versions were already a bit outdated when I started this project; for example with Perl in version 5.38.2, which just came with Ubuntu 24 LTS. This is an example where I don't want to break things potentially.
 
