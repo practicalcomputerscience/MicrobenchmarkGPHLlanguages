@@ -23,7 +23,7 @@ Table of contents:
 - [Installing Steel Bank Common Lisp](#installing-steel-bank-common-lisp)
 - [Execution speed of a Lisp program as a standalone executable in Linux: Steel Bank Common Lisp](#execution-speed-of-a-lisp-program-as-a-standalone-executable-in-linux-steel-bank-common-lisp)
 - [Common Lisp on the Java Virtual Machine (JVM) with Armed Bear Common Lisp (ABCL)](#common-lisp-on-the-java-virtual-machine-jvm-with-armed-bear-common-lisp-abcl)
-- [Portability, the great advantage of (interpreted) Common Lisp over compiled languages](#)
+- [Portability, the great advantage of (interpreted) Common Lisp over compiled languages](#portability-the-great-advantage-of-interpreted-common-lisp-over-compiled-languages)
 
 <br/>
 
@@ -498,7 +498,7 @@ The major difference to Scala, Kotlin and Clojure on the GraalVM is the fact tha
 
 <br/>
 
-####  Portability, the great advantage of (interpreted) Common Lisp over compiled languages
+###  Portability, the great advantage of (interpreted) Common Lisp over compiled languages
 
 One great advantage of interpreted, functional languages like Common Lisp over compiled languages is the often very good portability between operating systems (OS's), like Windows and Linux for example, because of (Google AI):
 
