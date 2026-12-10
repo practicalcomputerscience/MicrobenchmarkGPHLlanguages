@@ -500,7 +500,7 @@ The major difference to Scala, Kotlin and Clojure on the GraalVM is the fact tha
 
 ###  Portability, the great advantage of (interpreted) Common Lisp over compiled languages
 
-One great advantage of interpreted, functional languages like Common Lisp over compiled languages is the often very good portability between operating systems (OS's), like Windows and Linux for example, because of (Google AI):
+One great advantage of interpreted, functional languages like Common Lisp over compiled languages is the often very good portability between operating systems (OS's), like Windows and Linux for example, because of (according to Google AI):
 
 - Standardized Runtime Abstraction: Common Lisp defines high-level primitives for memory management, I/O streams, and pathnames (make-pathname, merge-pathnames) in its ANSI standard
 - Zero Recompilation Boilerplate: SBCL compiles source code directly to native machine code on whichever OS loads it
