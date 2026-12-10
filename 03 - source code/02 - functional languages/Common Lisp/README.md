@@ -23,6 +23,7 @@ Table of contents:
 - [Installing Steel Bank Common Lisp](#installing-steel-bank-common-lisp)
 - [Execution speed of a Lisp program as a standalone executable in Linux: Steel Bank Common Lisp](#execution-speed-of-a-lisp-program-as-a-standalone-executable-in-linux-steel-bank-common-lisp)
 - [Common Lisp on the Java Virtual Machine (JVM) with Armed Bear Common Lisp (ABCL)](#common-lisp-on-the-java-virtual-machine-jvm-with-armed-bear-common-lisp-abcl)
+- [Portability, the great advantage of (interpreted) Common Lisp over compiled languages](#)
 
 <br/>
 
@@ -494,6 +495,21 @@ $
 Well, I guess that nobody claimed so far that uberJAR files based on Armed Bear Common Lisp can be used for the GraalVM.
 
 The major difference to Scala, Kotlin and Clojure on the GraalVM is the fact that with those languages I could just use my default OpenJDK environment to build an uberJAR file which is then being AOT compiled.
+
+<br/>
+
+####  Portability, the great advantage of (interpreted) Common Lisp over compiled languages
+
+One great advantage of interpreted, functional languages like Common Lisp over compiled languages is the often very good portability between operating systems (OS's), like Windows and Linux for example, because of (Google AI):
+
+- Standardized Runtime Abstraction: Common Lisp defines high-level primitives for memory management, I/O streams, and pathnames (make-pathname, merge-pathnames) in its ANSI standard
+- Zero Recompilation Boilerplate: SBCL compiles source code directly to native machine code on whichever OS loads it
+- Self-Contained Data & Logic: Functional-style code keeps state transformations inside pure functions and standard data structures rather than relying on OS-specific system APIs or manual pointer arithmetic
+
+Though, Google AI has these warnings:
+
+- Path separators: Prefer _(merge-pathnames "results.csv" *default-pathname-defaults*)_ or _uiop:subpathp_ / _uiop:native-namestring_ over hardcoded strings with \ or /
+- External processes: If you ever call external tools via _uiop:run-program_, remember that shell commands (dir vs. ls) still depend on the host OS unless you use pure Lisp equivalents like _uiop:directory-files_
 
 <br/>
 
