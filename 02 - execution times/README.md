@@ -16,11 +16,11 @@ Table of contents:
 
 <br/>
 
-The used version of _perf-stat_ (https://linux.die.net/man/1/perf-stat) as of 2026-06-20 is:
+The used version of _perf-stat_ (https://linux.die.net/man/1/perf-stat) as of 2026-12-12 is (so, the perf version changed over the months):
 
 ```
 $ perf --version
-perf version 6.17.13
+perf version 7.0.14
 $
 ```
 
