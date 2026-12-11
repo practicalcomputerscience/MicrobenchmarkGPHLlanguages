@@ -9,6 +9,7 @@ To-do:
 - fix TBD's (this is a continous task)
 - Haskell + Roc + OCaml: map coloring problem of Australia (as a constraint satisfaction problem), a task not possible within the means of Mercury 
 - a **pure** Haskell program version of [random_streams_for_perf_stats.hs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell/random_streams_for_perf_stats.hs) with no "imperative tinkering"; compare with original version for exe speed
+- Roc: still a "pure" version with updated Roc compiler from 2026/2027 as an updated, official version (because my source from 2025 is no longer working with compiler versions from 2026!!)
 - TBD: a list of languages I used with a **sound type system**, at least at their core parts: Gleam (Erlang VM), OCaml, ReScript, Standard ML
 - ___
 
