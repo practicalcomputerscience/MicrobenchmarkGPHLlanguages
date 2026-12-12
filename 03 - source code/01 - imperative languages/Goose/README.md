@@ -16,7 +16,9 @@ https://github.com/aardappel/goose/tree/master
 
 ## Idea of Goose
 
-_A memory-safe systems language with no heap allocator, garbage collector, or lifetime annotations. In this repository's benchmarks, Goose runs faster than C++ and Rust while using less memory._
+_A memory-safe systems language with **no heap allocator**, garbage collector, or lifetime annotations. In this repository's benchmarks, Goose runs faster than C++ and Rust while using less memory._
+
+(my emphasis in bold)
 
 </br> 
 
