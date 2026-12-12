@@ -2,6 +2,8 @@
 random_streams_for_perf_stats.goose
 
 2026-12-12
+2026-12-13: final branching for exit(main_return_val) is redudant: deleted
+
 
 build on Ubuntu 24 LTS: $ goose build random_streams_for_perf_stats.goose --stats
 
@@ -103,9 +105,7 @@ fn main() {
         print("Byte stream has been written to disk under name: ", file_bits_hex);
     }
 
-    if main_return_val != 0 {
-        exit(main_return_val);
-    }
+    exit(main_return_val);
 }
 
 // end of random_streams_for_perf_stats.goose
