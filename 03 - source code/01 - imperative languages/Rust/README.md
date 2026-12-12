@@ -89,4 +89,16 @@ https://pointersgonewild.com/2022/05/23/minimalism-in-programming-language-desig
 
 <br/>
 
+## Praise for Rust
+
+**2026: Rewriting Bun in Rust**
+
+https://bun.com/blog/bun-in-rust
+
+> A large percentage of bugs from that list are use-after-free, double-free, and "forgot to free" in an error path. In safe Rust, these are compiler errors and RAII-like automatic cleanup with _Drop_.
+
+RAII = Resource Acquisition Is Initialization
+
+
+
 ##_end
