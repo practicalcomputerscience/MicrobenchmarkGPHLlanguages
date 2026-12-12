@@ -2,8 +2,7 @@
 
 </br>
 
-A new (*2026) and as fast as [Zig](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Zig#zig) (as of 2026-12-12)
-kid in town.
+A new (*2026) and as fast as [Zig](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Zig#zig) kid in town (as of 2026-12-12).
 
 (both executables have obviously reached the theoretical minimum mean execution time of around 3 milliseconds on my testing system):
 
@@ -18,8 +17,6 @@ https://github.com/aardappel/goose/tree/master
 ## Idea of Goose
 
 _A memory-safe systems language with no heap allocator, garbage collector, or lifetime annotations. In this repository's benchmarks, Goose runs faster than C++ and Rust while using less memory._
-
-And what about [Zig](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Zig#zig)?
 
 </br> 
 
