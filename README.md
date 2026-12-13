@@ -1,7 +1,7 @@
 GPHL = general purpose, high-level (programming language)
 
 
-# Microbenchmark: a simple pseudo-random number generator with a user dialog for password generation in 25+ general purpose, high-level programming languages
+# Microbenchmark: a simple pseudo-random number generator with a user dialog for password generation in 60+ general purpose, high-level programming languages
 
 2025-07-16: starting this work in progress
 
