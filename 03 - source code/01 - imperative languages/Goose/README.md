@@ -1,7 +1,5 @@
 A new (*2026) and as fast as [Zig](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Zig#zig) kid in town (as of 2026-12-12).
 
-(Both executables have obviously reached the theoretical minimum mean execution time of around 3 milliseconds on my testing system.)
-
 # Goose
 
 https://github.com/aardappel/goose/tree/master
