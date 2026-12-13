@@ -8,7 +8,8 @@
 2026-09-16: eliminated this redundancy two times: if nbr == 0 then, because nbr should never be 0
 2026-12-04: moved constants like END, m, a, c and n_char_default outside of main, like in the other functional programs
             fun integer_to_hex_string() made much shorter by Duck.ai.
-2026-12-05: applied Google AI's refactoring of random-streams-for-perf-stats.kk also here
+2026-12-05: applied Google AI's refactoring of random-streams-for-perf-stats.kk also in this program
+2026-12-14: using regular expressions: https://github.com/koka-lang/koka/blob/dev/lib/std/text/regex.kk
 
 
 build on Ubuntu 24 LTS: $ koka -O2 -o random-bitstring-and-flexible-password-generator random-bitstring-and-flexible-password-generator.kk
@@ -33,6 +34,7 @@ import std/num/int32
 import std/os/path
 import std/os/file
 import std/os/readline
+import std/text/regex  // 2026-12-13
 
 
 // 2026-12-04: move constants out of main:
@@ -48,6 +50,9 @@ val file_bits_hex = "random_bitstring.byte"
 
 val n_char_default = 12
 
+val print_re = regex(r"^[!-~]$")        // 2026-12-14
+val alnum_re = regex(r"^[A-Za-z0-9]$")  // 2026-12-14
+
 
 ///////////////////////  user defined functions  ////////////////////////////
 //
@@ -60,10 +65,7 @@ fun integer_to_bin_string(nbr : int) : <div|_e> string  // <div|_e> for effect t
     if n >= 0 && j >= 1 then
       aux (n / 2, j - 1)
 
-      if n % 2 == 0 then
-        aux_char := "0"
-      else
-        aux_char := "1"
+      if n % 2 == 0 then aux_char := "0" else aux_char := "1"
 
       buffer := buffer ++ aux_char  // string concatenation
 
@@ -115,13 +117,14 @@ fun answer_yes_or_no(): <console|_e> bool
     False
 
 
-fun cp_string(start : int, end : int) : <div|_e> string
-  var i := start
-  var str := ""
-  while { i <= end }
-    str       := str ++ char/string(int/char(i))
-    i         := i + 1
-  return str
+// 2026-12-14: not needed anymore, using regular expressions:
+// fun cp_string(start : int, end : int) : <div|_e> string
+//   var i := start
+//   var str := ""
+//   while { i <= end }
+//     str       := str ++ char/string(int/char(i))
+//     i         := i + 1
+//   return str
 
 
 fun binary_str_to_unsigned_int(inp_str : string) : <div|_e> int
@@ -147,7 +150,7 @@ fun binary_str_to_unsigned_int(inp_str : string) : <div|_e> int
 //------------------  iterative password creation  ---------------------------
 //
 // similar to the Racket solution
-fun pw_generator(n_char_ : int, x_ : list<int>, char_set_ : string)
+fun pw_generator(n_char_ : int, x_ : list<int>, pattern_ : regex)
   var pw_chars_ := ""
   var j         := 0  // counter for x
   val x_v        = x_.vector  // convert list into vector since vector allows access to individual elements
@@ -181,15 +184,12 @@ fun pw_generator(n_char_ : int, x_ : list<int>, char_set_ : string)
     val char1 = char/string(int/char(char1_nbr))
     // println("char0 = " ++ char0 ++ " -- char1 = " ++ char1)  // for testing
 
-    // is string char0 element of a string? --> contains( s : string, sub : string ) : bool
-    // https://koka-lang.github.io/koka/doc/std_core_string.html#contains
-
-    if contains(char_set_, char0) then
+    if char0.contains(pattern_) then
       char0_add := char0
     else
       char0_add := ""
 
-    if contains(char_set_, char1) && (pw_chars_.count + 1) < n_char_ then
+    if char1.contains(pattern_) && (pw_chars_.count + 1) < n_char_ then
       char1_add := char1
     else
       char1_add := ""
@@ -273,20 +273,21 @@ fun main()  // fun: named function
   val with_special_chars = answer_yes_or_no()
   // println("\nmain: with_special_chars = " ++ with_special_chars.show)  // for testing
 
-  var char_set := ""
-  if with_special_chars then
-    char_set := cp_string(33, 126)  // both inclusive
-  else
-    char_set := cp_string(48, 57)  // both inclusive
-    char_set := char_set ++ cp_string(65, 90)
-    char_set := char_set ++ cp_string(97, 122)
+  // 2026-12-14: use regular expressions instead:
+  // var char_set := ""
+  // if with_special_chars then
+  //   char_set := cp_string(33, 126)  // both inclusive
+  // else
+  //   char_set := cp_string(48, 57)  // both inclusive
+  //   char_set := char_set ++ cp_string(65, 90)
+  //   char_set := char_set ++ cp_string(97, 122)
   // println("\nchar_set = " ++ char_set)  // for testing
+  val pattern = if with_special_chars then print_re else alnum_re
 
+  // so far (2025-06-23), this function has been outsourced only in this programming language:
+  val pw_chars = pw_generator(n_char, x, pattern)
 
-  // so far (2025-06-23) only outsourced in this programming language:
-  val pw_chars = pw_generator(n_char, x, char_set)
-
-  println("\nYour password of " ++ n_char.show ++ " characters is: " ++ pw_chars ++ "\n")
+  println("\nYour password of " ++ n_char.show ++ " characters is: " ++ pw_chars)  // 2026-12-14
   // Last statement in a block must be an expression
 
 // end of random-bitstring-and-flexible-password-generator.kk

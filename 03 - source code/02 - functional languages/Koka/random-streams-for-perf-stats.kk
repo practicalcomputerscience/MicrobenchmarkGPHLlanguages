@@ -7,6 +7,7 @@
             Program refactered by Google AI for substantially faster execution speed
             by replacing the string concatenations in the masterloop with list Cons(),
             a very functional approach.
+2026-12-13: see below
 
 
 build on Ubuntu 24 LTS: $ koka -o random-streams-for-perf-stats random-streams-for-perf-stats.kk  # for development
@@ -22,7 +23,7 @@ build on Ubuntu 24 LTS: $ koka -o random-streams-for-perf-stats random-streams-f
                             - no exe speed improvement with -O3 over -O2
                             - no exe speed improvement with -O2 over -O1 (Same C file generated)
                             - putting the integer random numbers, generated in the masterloop, into a vector
-                              instead of a list is a more complicated solution without any exe speed improvement!
+                              instead of a list is a more complicated solution without any exe speed improvement
 
 
 run on Ubuntu 24 LTS:   $ ./random-streams-for-perf-stats
@@ -89,10 +90,12 @@ fun integer_to_bin_string(nbr : int) : <div|_e> string  // <div|_e> for effect t
     if n >= 0 && j >= 1 then
       aux (n / 2, j - 1)
 
-      if n % 2 == 0 then
-        aux_char := "0"
-      else
-        aux_char := "1"
+      // if n % 2 == 0 then
+      //   aux_char := "0"
+      // else
+      //   aux_char := "1"
+      // 2026-12-13: shorter:
+      if n % 2 == 0 then aux_char := "0" else aux_char := "1"
 
       buffer := buffer ++ aux_char  // string concatenation
 
