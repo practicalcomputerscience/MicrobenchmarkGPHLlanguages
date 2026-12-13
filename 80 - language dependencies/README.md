@@ -49,7 +49,7 @@ FreeBASIC | self-hosted with the help of the [GNU Binutils](https://www.gnu.org/
 (Object) Free Pascal | self-hosted | https://www.freepascal.org/faq.html#WhatIsFP
 Gleam | Rust and Erlang (BEAM) | https://gleam.run/getting-started/installing/#installing-gleam; the Erlang compiler _erlc_ is written in Erlang, a language which started "as a modified prolog": https://www.erlang.org/faq/academic.html#idp33045264
 Go | self-hosted since 2015; the Go compiler was originally written in C | [Installing Go from source](https://go.dev/doc/install/source)
-Goose | C; Goose source code is first compiled to C source code by its bundled TinyCC backend | https://github.com/aardappel/goose
+Goose | C++; a Goose program is first implicitly transpiled into a C program, which is then compiled to an executable by the bundled TinyCC backend | [History & Use of AI](https://github.com/aardappel/goose/tree/master#history--use-of-ai)
 Groovy | Groovy’s main compiler, groovyc, is written in Groovy itself; the rest in Java; so, partly self-hosted | 
 Haskell | self-hosted; runtime written in C and cmm, a derivate of [C--](https://www.cs.tufts.edu/~nr/c--/) | https://gitlab.haskell.org/ghc/ghc
 Haxe | as a standard target on the "backend" nowadays, Haxe source code is compiled to bytecode for the HashLink virtual machine; this compiler has been implemented in OCaml | [Building Haxe from source](https://github.com/HaxeFoundation/haxe/blob/development/extra/BUILDING.md#building-haxe-from-source): "The Haxe compiler is written in OCaml, ..."
