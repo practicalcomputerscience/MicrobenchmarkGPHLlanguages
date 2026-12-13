@@ -89,6 +89,10 @@ fn main() {
         bits_hex.append(bits_hex_str);
     }
 
+    // write_stdout(str("\nbits_x = ", bits_x));  // for testing
+    // write_stdout(str("\nbits_hex = ", bits_hex, "\n\n"));  // for testing
+
+
     // Write bit stream to disk
     if !write_file(file_bits_x, bits_x) {
         write_stderr(str("could not write to file: ", file_bits_x, " !\n"));
