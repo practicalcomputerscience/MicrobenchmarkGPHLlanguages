@@ -72,7 +72,7 @@ $
 
 Outcomes can vary from 2.0 to 3.7 milliseconds for one, average program run on my testing system!
 
-This (rough) range means that such an executable based on assembly language is not necessarily faster in average than an executable from an equivalent [Zig](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Zig/random_streams_for_perf_stats.zig) program, there with an average execution time of 3.3 milliseconds (as of 2025-12-18; also fastest batch out of three) in the same execution environment!
+This (rough) range means that such an executable based on assembly language is not necessarily faster in average than an executable from an equivalent [Zig](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Zig/random_streams_for_perf_stats.zig) program, there with an average execution time of 3.0 milliseconds (as of 2026-12-12; also the fastest batch out of three) in the same execution environment!
 
 <br/>
 
@@ -186,13 +186,13 @@ avx-512 | 2.7 |
 
 (Be aware, that compiling and linking still happened on my old [Intel Core i7-11700K](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main#on-configuring-building-and-execution-environments) testing system with older NASM version 2.16.01 and older gcc version 14.2.0.)
 
-I also tested a version with direct Linux x86-64 syscalls based on the original x86-64-v1 version. But that is with an approximate, average execution time of 3.0 milliseconds statistically not a winner.
+I also tested a version with direct Linux x86-64 syscalls based on the original x86-64-v1 version, but that was with an approximate, average execution time of 3.0 milliseconds statistically not a winner.
 
 After some more testing on three different platforms (Intel Core i7-11700K, AMD Ryzen 5 9600X, Intel Alder Lake N100), I came to the conclusion that the [./random_streams_for_perf_stats_x86-64-v3_direct_syscalls.asm](./random_streams_for_perf_stats_x86-64-v3_direct_syscalls.asm) program is probably not only the fastest variant (by a thin margin), but also a variant with good portability among "modern" 64-bit Linux systems (without any AVX-512 instructions).
 
 <br/>
 
-However, I won't add assembly to my "official" list of languages, and the main reason for this is the very high variance of program execution times from one _perf stat_ measurement batch to the next, even for the same executable in the same execution environment. This makes it impossible for me to get an idea of the true, average program execution times.
+However, I won't add assembly to my "official" list of languages, and the main reason for this is the **very high variance of program execution times** from one _perf stat_ measurement batch to the next, even for the same executable in the same execution environment. This makes it impossible for me to get an idea of the true, average program execution times.
 
 <br/>
 
