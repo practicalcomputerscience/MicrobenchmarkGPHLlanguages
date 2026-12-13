@@ -52,6 +52,7 @@ FreeBASIC | inbuilt function | inbuilt function | inbuilt function in both cases
 (Object) Free Pascal | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Gleam | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Go | inbuilt function | inbuilt function | inbuilt function in both cases | 
+Goose | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Groovy | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Haskell | **user defined function** | **user defined function** | implicitly done at each user defined function | 
 Haxe |  **user defined function** | inbuilt function | integrated in user defined function for integer to binary string conversion; using inbuilt function at integer to hexa-decimal string conversion | 
