@@ -125,6 +125,7 @@ FreeBASIC |  |  | OK | _char_set_ is a string of allowed characters in both case
 (Object) Free Pascal | yes |  | OK | non-POSIX patterns: _'[!-~]'_, _'[A-Za-z0-9]'_ | | 2026-07-19
 Gleam | yes |  | OK | non-POSIX patterns: _"^[!-~]$"_, _"^[A-Za-z0-9]$"_ | | 2026-05-31
 Go | yes |  | OK | POSIX patterns: _"[[:graph:]]+"_, _"[[:alnum:]]+"_ | yes | 2026-06-17
+Goose | yes |  | OK | non-POSIX patterns: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-12-13
 Groovy | yes | | OK | non-POSIX patterns: _'[!-~]'_, _'[A-Za-z0-9]'_ | | 2026-05-27
 Haskell | yes | | OK | non-POSIX patterns: _"^[!-~]$"_, _"^[A-Za-z0-9]$"_ | | 2026-07-29
 Haxe | yes | | OK | non-POSIX patterns used for reliable processing at the target platform: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-05-27
