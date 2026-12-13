@@ -37,6 +37,7 @@ FreeBASIC | FreeBASIC Compiler - Version 1.10.1 (2023-12-24), built for linux-x8
 (Object) Free Pascal | Free Pascal Compiler version 3.2.2 [2021/05/16] for x86_64; Copyright (c) 1993-2021 by Florian Klaempfl and others; ... | $ fpc -V
 Gleam | gleam 1.18.1; Erlang (SMP,ASYNC_THREADS) (BEAM) emulator version 17.0.6 | $ gleam -V; $ erl -version
 Go | go version go1.26.3 linux/amd64 | $ go version
+Goose | goose v2026.6 (runtime 7dae532b125a) | $ goose --version
 Groovy | Groovy Version: 5.0.4 JVM: 25.0.2 Vendor: Homebrew OS: Linux; ...Gradle 9.3.0...; openjdk 25.0.2 2026-01-20... | $ groovy --version; $ gradle -v; $ java --version
 Haskell | The Glorious Glasgow Haskell Compilation System, version 9.10.3 | $ ghc --version
 Haxe | 4.3.3; 1.15.0 | $ haxe --version; hl --version
