@@ -160,6 +160,7 @@ Perl 5            | 122 | interpreted, very mature language: verbosity with if-t
 Rust              | 122 | compiled, mature language | 2026-06-18
 Smalltalk (GNU)   | 122 | interpreted, very mature language, though at least GNU Smalltalk needs some user-defined functions | 2026-05-24
 Go                | 121 | compiled, mature language | 2026-05-28
+Goose             | 121 | compiled, very young language only from 2026 | 2026-12-13
 Modula-3 (CM3)    | 117 | compiled, very mature language | 2026-07-19
 (Object) Free Pascal | 116 | compiled, very mature language | 2026-07-23
 Chapel            | 115 | compiled, mature language | 2026-06-15
@@ -229,6 +230,7 @@ FreeBASIC          | 1
 (Object) Free Pascal | 0
 Gleam              | 6
 Go                 | 0
+Goose              | 0
 Groovy             | 0
 Haxe               | 2
 Haskell            | 8
