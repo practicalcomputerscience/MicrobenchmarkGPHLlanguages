@@ -31,6 +31,7 @@ Go | no | "not a dynamic executable"
 Goose | yes, but with good portability | yes | 
 Haskell | yes, but with good portability | yes | yes, with switches _-static -optl-static_ | -4%
 Inko | yes, but with good portability | yes
+Koka | yes, but with good portability | yes
 Nim | yes, but with good portability | yes
 OCaml | yes, but with good portability | yes
 Odin | yes, but with good portability | yes
