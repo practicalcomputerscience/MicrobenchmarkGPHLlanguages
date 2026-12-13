@@ -39,7 +39,7 @@ Common Lisp (SBCL) | self-hosted; an ANSI-compliant Common Lisp implementation i
 Crystal | bootstrapping by using an older version of the Crystal compiler; self-hosted since 2013; LLVM is still needed; the Crystal compiler was originally written in Ruby | https://crystal-lang.org/install/from_sources/
 Curry (KiCS2) | partly self-hosted: the KiCS2-Curry compiler transpiles Curry source code into Haskell, which is then compiled into an executable by the Glasgow Haskell Compiler (GHC) | https://github.com/curry-language/kics2/tree/master/src/KiCS2; compilation command _$ kics2 :compile factorial.curry :q_ for example also automatically leaves a non-human readable Haskell program at hidden directory: _.curry/kics2-3.5.0/Curry_factorial.hs_
 D | LDC (LLVM-based D Compiler): D + C++ + C; DMD (Digital Mars D compiler): D + C++ + C | https://github.com/ldc-developers/ldc; https://github.com/dlang/dmd; https://github.com/D-Programming-GDC/gcc
-Dart | Dart + C++ + C, so, it's partly self-hosted | 
+Dart | Dart + C++ + C, so, it's partly self-hosted | https://github.com/dart-lang/
 Dylan (Open Dylan) | Open Dylan is mostly self-hosted, the rest implemented in C to bind the language to its runtime and garbage collector | https://github.com/dylan-lang/opendylan/tree/master
 Eiffel (Liberty) | C for gcc or g++, and also Eiffel, or cl in Windows; so it's partly self-hosted | Eiffel source code is first fully transpiled into ANSI C code, which is then compiled to executable machine code by a standard C compiler
 Factor | partly self-hosted, but traces of Zig and C++ can be seen on GitHub | https://github.com/factor/factor/
@@ -49,6 +49,7 @@ FreeBASIC | self-hosted with the help of the [GNU Binutils](https://www.gnu.org/
 (Object) Free Pascal | self-hosted | https://www.freepascal.org/faq.html#WhatIsFP
 Gleam | Rust and Erlang (BEAM) | https://gleam.run/getting-started/installing/#installing-gleam; the Erlang compiler _erlc_ is written in Erlang, a language which started "as a modified prolog": https://www.erlang.org/faq/academic.html#idp33045264
 Go | self-hosted since 2015; the Go compiler was originally written in C | [Installing Go from source](https://go.dev/doc/install/source)
+Goose | C; Goose source code is first compiled to C source code by its bundled TinyCC backend | https://github.com/aardappel/goose
 Groovy | Groovy’s main compiler, groovyc, is written in Groovy itself; the rest in Java; so, partly self-hosted | 
 Haskell | self-hosted; runtime written in C and cmm, a derivate of [C--](https://www.cs.tufts.edu/~nr/c--/) | https://gitlab.haskell.org/ghc/ghc
 Haxe | as a standard target on the "backend" nowadays, Haxe source code is compiled to bytecode for the HashLink virtual machine; this compiler has been implemented in OCaml | [Building Haxe from source](https://github.com/HaxeFoundation/haxe/blob/development/extra/BUILDING.md#building-haxe-from-source): "The Haxe compiler is written in OCaml, ..."
