@@ -152,7 +152,6 @@ PureScript        | 129 | compiled to JavaScript, and then interpreted, JIT (Jus
 Zig               | 129 | compiled, young language still going through major changes | 2026-06-17
 Odin              | 127 | compiled, young language | 2026-06-18
 Bigloo Scheme     | 126 | compiled, mature language | 2026-10-27
-OCaml             | 125 | compiled, mature language; some user-defined functions needed | 2026-09-16
 SWI Prolog        | 123 | compiled, very mature language: lots of user-defined functions needed, even though SWI Prolog is a Prolog system with "batteries included" | 2026-06-16
 FreeBASIC         | 122 | compiled, mature language | 2026-06-14
 Perl 5            | 122 | interpreted, very mature language: verbosity with if-then-else form of error handling when writing to files | 2026-05-25
@@ -160,6 +159,7 @@ Rust              | 122 | compiled, mature language | 2026-06-18
 Smalltalk (GNU)   | 122 | interpreted, very mature language, though at least GNU Smalltalk needs some user-defined functions | 2026-05-24
 Go                | 121 | compiled, mature language | 2026-05-28
 Goose             | 121 | compiled, very young language only from 2026 | 2026-12-13
+OCaml             | 120 | compiled, mature language; some user-defined functions needed | 2026-12-14
 Koka              | 117 | compiled, young functional programming language: numerous user-defined functions needed | 2026-12-14
 Modula-3 (CM3)    | 117 | compiled, very mature language | 2026-07-19
 (Object) Free Pascal | 116 | compiled, very mature language | 2026-07-23
