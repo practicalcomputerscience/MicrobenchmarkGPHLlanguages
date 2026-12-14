@@ -60,7 +60,7 @@ Hy | inbuilt function | inbuilt function | inbuilt function in both cases |
 Inko | **user defined function** | **user defined function** | implicitly done with a preset result string "0000000000000000" or "0000" respectively | 2026-08-17: refactored both user defined functions for better efficiency
 Java | inbuilt function | inbuilt function | inbuilt function in both cases |
 Julia | inbuilt function | inbuilt function | inbuilt function in both cases |
-Koka | **user defined function** | inbuilt function  | 
+Koka | **user defined function** | inbuilt function | integrated in user defined function for integer to binary string conversion; using inbuilt function at integer to hexa-decimal string conversion 
 Kotlin | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Lua |  **user defined function** | inbuilt function | inbuilt function in both cases | 
 Mercury | inbuilt function | inbuilt function | inbuilt function in both cases |
