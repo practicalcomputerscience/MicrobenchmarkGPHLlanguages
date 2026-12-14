@@ -13,13 +13,30 @@ https://github.com/ponylang/ponyc
 At first, that was in May 2025, I had to give up further development of the microbenchmark program in Pony,
 because I was not able to implement the user dialog as mentioned here at: [Reading user input from the keyboard into a string.](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main#reading-user-input-from-the-keyboard-into-a-string)
 
-I was not able to properly read a user input as a string (in the end) from the keyboard, even with investing a decent amount of time with
-searching it's open source code and it's examples. Back then, it was the only language I had to give up for maybe my own deficits.
+I was not able to properly read a user input as a string (in the end) from the keyboard, even after having invested a decent amount of time with searching it's open source code and it's examples.
+Back then, it was the only language I had to give up for maybe my own deficits.
 
-But computer programming has dramatically changed in the last 1 1/2 years since then. AI coding agents are now all around, and some of the "Big AI" to some extent even free to use!
+But computer programming has dramatically changed since then. AI coding agents are now all around, and some of the "Big AI" corporations allow access to their hyperscaler models even for free to some extent!
 
-From another little side-project I discovered Meta AI's [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier](https://research.meta.ai/blog/muse-ember-1-1),
+From another little side-project I discovered Meta's [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier](https://research.meta.ai/blog/muse-ember-1-1),
 and was impressed by its capabilities (though for a much smaller program, then in fringe language [Goose](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Goose#goose)).
+
+So, just I took the [C++ sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/C%2B%2B/random_bitstring_and_flexible_password_generator.cpp) of the microbenchmark program, and with the help of [OpenCode](https://opencode.ai/) and [OpenRouter](https://openrouter.ai/) (with an account there),
+I tried my luck with Muse Ember 1.1.
+
+I took C++, and not my usual [Groovy sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Groovy/random_bitstring_and_flexible_password_generator.groovy), because of Pony's history:
+
+[Sean: Why did that not work?](https://www.ponylang.io/blog/2017/05/an-early-history-of-pony/#sean-why-did-that-not-work)
+
+> Because C. And C++ too, of course - the application level code was generally written in C++. Over and over again, programmers ran into memory errors.
+
+..and then I thought that C++ would be a good source language here (which is probably not true).
+
+
+
+
+
+
 
 </br>
 
