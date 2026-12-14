@@ -106,7 +106,7 @@ Go | program doesn't finish | -- | no | 2026-06-19
 Goose | 66,832 bytes in 3 blocks | 66,832 bytes in 3 blocks | no | 2026-12-13
 Haskell | 4,555,068 bytes in 12 blocks | 4,555,068 bytes in 12 blocks | no | 2026-07-29
 Inko | Segmentation fault (core dumped) | -- | no | 2026-06-19
-Koka | program doesn't finish | -- | no | 2026-06-19
+Koka | 0 bytes in 0 blocks | -- | yes <<<<<< | 2026-12-14
 Mercury | 995 bytes in 3 blocks | 944 bytes in 2 blocks | no | 2026-06-19
 Modula-2 (GNU) | 9,389,751 bytes in 316 blocks | 9,385,287 bytes in 313 blocks | no | 2026-07-12
 Modula-3 (CM3) | Aborted (core dumped) | -- | no | 2026-07-19
@@ -155,6 +155,7 @@ C3 | yes |
 COBOL (GnuCOBOL) | no | using a string of allowed characters in both cases
 Dylan | yes | an Open Dylan application depends on numerous application specific and Open Dylan specific shared libraries
 (Object) Free Pascal | yes |
+Koka | yes |
 Roc | no | working with two user defined functions to provide filtering of allowed characters
 V | yes | 
 Zig | no | working with _ArrayList's_ of allowed UTF-8 characters
