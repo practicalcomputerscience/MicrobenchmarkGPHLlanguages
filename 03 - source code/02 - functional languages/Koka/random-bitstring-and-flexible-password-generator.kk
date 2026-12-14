@@ -39,7 +39,7 @@ import std/text/regex  // 2026-12-13
 
 
 // 2026-12-04: move constants out of main:
-val upper_limit = 62501  // 62501 for exactly 1M binary digits; val is immutable
+val upper_limit = 62500  // 62500 for exactly 1M binary digits; val is immutable; 2026-12-14
 // val upper_limit = 10  // for testing
 
 val m = 65521  // = 2^16 - 15
