@@ -5,6 +5,7 @@
 ;
 ; 2026-06-30, 2026-07-01
 ; 2026-08-05: renamed next_seed to new_seed to be more compliant with other implementations
+; 2026-12-14: constants before user defined functions
 ;
 ;
 ; run on Ubuntu 24 LTS, in a dedicated virtual Python environment, here named Hy:
@@ -22,6 +23,23 @@
 
 (import random)
 (import re)
+
+
+(setv END 62500)  ; 62500 for exactly 1M binary digits
+; (setv END 10)  ; for testing
+
+(setv m 65521)  ; = 2^16 - 15
+(setv a 17364)
+(setv c 0)
+
+(setv file_bits_x   "random_bitstring.bin")
+(setv file_bits_hex "random_bitstring.byte")
+
+(setv n_char_default 12)
+
+;; Compile regex patterns using Python's 're' module
+(setv print-re (re.compile r"[!-~]+"))
+(setv alnum-re (re.compile r"[A-Za-z0-9]+"))
 
 
 ;----------------------  user defined functions  ----------------------------
@@ -56,17 +74,6 @@
 ;
 ;---------------------  end of user defined functions  ----------------------
 
-
-
-(setv END 62500)  ; 62500 for exactly 1M binary digits
-; (setv END 10)  ; for testing
-
-(setv m 65521)  ; = 2^16 - 15
-(setv a 17364)
-(setv c 0)
-
-(setv file_bits_x   "random_bitstring.bin")
-(setv file_bits_hex "random_bitstring.byte")
 
 ; using Python's random module
 (setv x0 (random.randint 1 (- m 1)))
@@ -124,18 +131,13 @@
 
 
 ; make a password of n_char printable chars: user input requested here
-(setv n_char_default 12)
 (setv n_char (input_a_valid_number n_char_default))
 ; (print "n_char =" (str n_char))  ; for testing
 
 (setv with_special_chars (answer_yes_or_no))
 ; (print "with_special_chars =" (str with_special_chars))  ; for testing
 
-;; Compile regex patterns using Python's 're' module
-(setv print-re (re.compile r"[!-~]+"))
-(setv alnum-re (re.compile r"[A-Za-z0-9]+"))
 (setv pattern (if with-special-chars print-re alnum-re))
-
 
 ;; --- Password Generator Logic ---
 (defn pw_generator [n_char acc_nbr_v]
@@ -166,7 +168,6 @@
     (setv j (+ j 1)))
 
   pw_chars_)
-
 
 (setv pw_chars (pw_generator n_char x))
 
