@@ -100,7 +100,7 @@ for converting an integer value into its binary string representation. (Instead,
 Implementing this Google AI solution, only at user defined function _integer_to_bin_string()_, could bring down execution substantially further to about 14 milliseconds!
 (measured with command _$ sudo perf stat -r 20 ./random-streams-for-perf-stats-nibbles_)
 
-The idea of this algorithm could also be used to compute the hexadecimal string representation of an integer number, like this Google AI solution for Koka for example:
+The idea of this algorithm could also be used to compute the **hexadecimal string representation of an integer number**, like this Google AI solution for Koka for example:
 
 ```
 val hex-digits = [
