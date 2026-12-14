@@ -98,7 +98,7 @@ fun integer_to_bin_string(nbr : int) : exn string  // exn = exception
 for converting an integer value into its binary string representation. (Instead, I just re-used the established idea as implemented in the [OCaml solution](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/master/03%20-%20source%20code/02%20-%20functional%20languages/OCaml/random_streams_for_perf_stats_main.ml#L56) for example.)
 
 Implementing this Google AI solution, only at user defined function _integer_to_bin_string()_, could bring down execution substantially further to about 14 milliseconds!
-(measured with command _$ sudo perf stat -r 20 ./random-streams-for-perf-stats-nibbles_ for example.)
+(measured with command _$ sudo perf stat -r 20 ./random-streams-for-perf-stats-nibbles_)
 
 The idea of this algorithm could also be used to compute the hexadecimal string representation of an integer number, like this Google AI solution for Koka for example:
 
@@ -118,9 +118,7 @@ fun integer_to_hex_string(nbr : int) : exn string
 However, in case of Koka, this is not making a faster executable than using again Google AI's idea to just use inbuilt Koka function _.show-hex()_ (which I overlooked when initially writing this program):
 
 ```
-fun integer_to_hex_string(nbr : int) : string
-  // Uses Koka's built-in hex formatter padded to 4 characters
-  nbr.show-hex(width = 4, use-capitals = False, pre = "")
+      val bits_hex_str = new_seed.show-hex(width = 4, use-capitals = False, pre = "")  // 2026-12-04/14: Google AI
 ```
 
 However, in languages which miss such an inbuilt function, I will also stick to this  established idea as implemented in the [Standard ML](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/master/03%20-%20source%20code/02%20-%20functional%20languages/Standard%20ML/random_streams_for_perf_stats.sml#L73) solution for example:
