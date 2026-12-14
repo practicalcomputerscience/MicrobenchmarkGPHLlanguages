@@ -147,7 +147,6 @@ Factor            | 143 | interpreted, mature language: numerous user-defined fu
 Gleam             | 143 | interpreted, very young language, together with Erlang and JavaScript ecosystem: lots of user-defined functions needed | 2026-09-15
 Picat (old B-Prolog) | 142 | interpreted, mature language: lots of user-defined functions needed | 2026-06-17
 AssemblyScript    | 140 | interpreted, young language, together with WebAssembly ecosystem: lots of user-defined functions needed | 2026-05-24
-Koka              | 132 | compiled, young functional programming language: numerous user-defined functions needed | 2026-12-09
 C++               | 131 | compiled, very mature language; memory-safe source code can be very well more concise and be compiled to a bit faster program than with C | 2026-10-09
 PureScript        | 129 | compiled to JavaScript, and then interpreted, JIT (Just-In-Time) compiled, or AOT (Ahead-Of-Time) compiled; young language | 2026-11-30
 Zig               | 129 | compiled, young language still going through major changes | 2026-06-17
@@ -161,6 +160,7 @@ Rust              | 122 | compiled, mature language | 2026-06-18
 Smalltalk (GNU)   | 122 | interpreted, very mature language, though at least GNU Smalltalk needs some user-defined functions | 2026-05-24
 Go                | 121 | compiled, mature language | 2026-05-28
 Goose             | 121 | compiled, very young language only from 2026 | 2026-12-13
+Koka              | 119 | compiled, young functional programming language: numerous user-defined functions needed | 2026-12-14
 Modula-3 (CM3)    | 117 | compiled, very mature language | 2026-07-19
 (Object) Free Pascal | 116 | compiled, very mature language | 2026-07-23
 Chapel            | 115 | compiled, mature language | 2026-06-15
@@ -238,7 +238,7 @@ Hy                 | 2
 Inko               | 4
 Java               | 0
 Julia              | 0
-Koka               | 8
+Koka               | 7
 Kotlin             | 1
 Lua                | 1
 Mercury            | 9
