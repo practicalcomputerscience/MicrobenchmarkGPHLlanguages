@@ -7,6 +7,7 @@
 # 2026-07-01/05/08/12/16/19/20/24/28
 # 2026-12-03
 # 2026-12-09: Koka added; star_bwdslash_detected corrected into star_fwdslash_detected
+# 2026-12-13
 #
 #
 #
@@ -74,7 +75,7 @@ my @lang_grp16 = ("hy");  # similar to Python, @lang_grp3: "document strings"
 
 # language groups with block comments:
 my @lang_grp2 = ("go", "scala", "swift", "v", "c", "c3", "kt", "chpl", "cs", "odin", "cpp", "d",
-                 "groovy", "dart", "php", "ts", "ts_wasm", "hx", "java", "pike", "dylan", "kk");
+                 "groovy", "dart", "php", "ts", "ts_wasm", "hx", "java", "pike", "dylan", "kk", "goose");
 my @lang_grp3 = ("py");
 my @lang_grp4 = ("ml", "sml", "mod", "m3", "obn");
 my @lang_grp5 = ("ps");
