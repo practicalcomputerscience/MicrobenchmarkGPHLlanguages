@@ -6,6 +6,7 @@
 2026-10-24: no more RNG initialization at: val r = Random.rand (Int.fromLarge(secs mod maxInt), Int.fromLarge usecs),
             just using a hashed value from: val (secs, usecs) = getTime ().
             What really happens at function call Random.rand (int1, int2) is totally obscure to me in this MLton/(legacy?)SMLNJ mix.
+2026-12-14: constants before user defined functions and out of Main structure
 
 
 build on Ubuntu 24 LTS: take mlton-20241230.x86_64-linux-gnu.tar.gz from: https://github.com/ii8/mlton-builds/releases/tag/20241230
@@ -33,6 +34,25 @@ MLton 20241230.203305-gb15e2d2
 $
 
 *)
+
+
+val END = 62499  (* 62499 for exactly 1M binary digits; variable END is immutable *)
+(*val END = 10  (* for testing *)*)
+
+val m = 65521  (* = 2^16 - 15 *)
+val m_word : Word64.word = 0wx000000000000fff1  (* 2^16 - 15 as 64 bit hex word; correct typing with Word64.word is important for the LunarML compiler *)
+
+val a = 17364
+val c = 0
+
+val file_bits_x   = "random_bitstring.bin"
+val file_bits_hex = "random_bitstring.byte"
+
+val x = Array.array(END+1, 0)
+val bits_x = Array.array(END+1, "0000000000000000")
+val bits_hex = Array.array(END+1, "0000")
+
+(*val xx = MLton.Vector.create (END+1) (* OK *)*)
 
 
 (**********************************************************)
@@ -124,31 +144,11 @@ val write_to_file = fn (filename: string, content: string, file_type: string) =>
 
 structure Main =
   struct
-    val END = 62499  (* 62499 for exactly 1M binary digits; variable END is immutable *)
-    (*val END = 10  (* for testing *)*)
-
-    val m = 65521  (* = 2^16 - 15 *)
-    val m_word : Word64.word = 0wx000000000000fff1  (* 2^16 - 15 as 64 bit hex word; correct typing with Word64.word is important for the LunarML compiler *)
-
-    val a = 17364
-    val c = 0
-
-    val file_bits_x   = "random_bitstring.bin"
-    val file_bits_hex = "random_bitstring.byte"
-
-
-    val x = Array.array(END+1, 0)
-    val bits_x = Array.array(END+1, "0000000000000000")
-    val bits_hex = Array.array(END+1, "0000")
-
-    (*val xx = MLton.Vector.create (END+1) (* OK *)*)
-
     (* 2026-10-24: constants for the 64 bit FNV-1a hashing algorithm: *)
     val offsetBasis64 : Word64.word = 0wxcbf29ce484222325  (* 64-bit, which is not prime! *)
     val prime64       : Word64.word = 0wx00000100000001B3  (* FNV prime in 64 bit *)
     (* source: https://mojoauth.com/security-guides/fnv-1a-in-c *)
     (* also see at: ./lib/smlnj-lib/Util/fnv-hash.sml *)
-
 
     (*
     (* http://www.mlton.org/MLtonRandom *)
@@ -246,6 +246,5 @@ structure Main =
     val _ = print ("\n")
 
   end
-
 
 (* end of random_streams_for_perf_stats.sml *)
