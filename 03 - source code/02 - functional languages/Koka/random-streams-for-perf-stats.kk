@@ -8,6 +8,7 @@
             by replacing the string concatenations in the masterloop with list Cons(),
             a very functional approach.
 2026-12-13: see below
+2026-12-14: user defined function integer_to_hex_string() is redundant with using new_seed.show-hex() directly in the master loop
 
 
 build on Ubuntu 24 LTS: $ koka -o random-streams-for-perf-stats random-streams-for-perf-stats.kk  # for development
@@ -107,13 +108,6 @@ fun integer_to_bin_string(nbr : int) : <div|_e> string  // <div|_e> for effect t
   buffer
 
 
-// 2026-12-04: proposed implementation by Google AI
-//             I will take this solution for its idiomatic syntax
-//             and for just being shorter:
-fun integer_to_hex_string(nbr : int) : string
-  // Uses Koka's built-in hex formatter padded to 4 characters
-  nbr.show-hex(width = 4, use-capitals = False, pre = "")
-
 // 2026-12-04: alternative by Google AI with similar exe time:
 // val hex-digits = [
 //   "0", "1", "2", "3", "4", "5", "6", "7",
@@ -164,7 +158,7 @@ fun main()  // fun: named function
       val bits_x_str = integer_to_bin_string(new_seed)
       // println("  bits_x_str = " ++ bits_x_str)  // for testing
 
-      val bits_hex_str = integer_to_hex_string(new_seed)
+      val bits_hex_str = new_seed.show-hex(width = 4, use-capitals = False, pre = "")  // 2026-12-04/14: Google AI
       // println("  bits_hex_str = " ++ bits_hex_str)  // for testing
 
       masterloop(i - 1, new_seed,  // recursion

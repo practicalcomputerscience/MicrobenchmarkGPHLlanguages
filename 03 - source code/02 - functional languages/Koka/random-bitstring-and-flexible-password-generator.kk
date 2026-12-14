@@ -10,6 +10,7 @@
             fun integer_to_hex_string() made much shorter by Duck.ai.
 2026-12-05: applied Google AI's refactoring of random-streams-for-perf-stats.kk also in this program
 2026-12-14: using regular expressions: https://github.com/koka-lang/koka/blob/dev/lib/std/text/regex.kk
+            user defined function integer_to_hex_string() is redundant with using new_seed.show-hex() directly in the master loop
 
 
 build on Ubuntu 24 LTS: $ koka -O2 -o random-bitstring-and-flexible-password-generator random-bitstring-and-flexible-password-generator.kk
@@ -76,10 +77,6 @@ fun integer_to_bin_string(nbr : int) : <div|_e> string  // <div|_e> for effect t
   aux(nbr, 16)
   buffer
 
-// 2026-12-04: proposed implementation by Google AI
-fun integer_to_hex_string(nbr : int) : string
-  // Uses Koka's built-in hex formatter padded to 4 characters
-  nbr.show-hex(width = 4, use-capitals = False, pre = "")
 
 // 2026-06-17: Google AI
 fun is_all_digits(s : string) : bool {
@@ -236,7 +233,7 @@ fun main()  // fun: named function
       val bits_x_str = integer_to_bin_string(new_seed)
       // println("  bits_x_str = " ++ bits_x_str)  // for testing
 
-      val bits_hex_str = integer_to_hex_string(new_seed)
+      val bits_hex_str = new_seed.show-hex(width = 4, use-capitals = False, pre = "")  // 2026-12-04/14: Google AI
       // println("  bits_hex_str = " ++ bits_hex_str)  // for testing
 
       masterloop(i - 1, new_seed,  // recursion
