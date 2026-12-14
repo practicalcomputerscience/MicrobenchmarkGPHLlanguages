@@ -1,5 +1,5 @@
 /*
-random_streams_for_perf_stats.cpp
+random_bitstring_and_flexible_password_generator.cpp
 
 2026-01-15
 2026-05-24/24: refactored from char_set to pattern (for regular expressions)
