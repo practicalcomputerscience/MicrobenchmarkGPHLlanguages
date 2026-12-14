@@ -12,12 +12,13 @@ main.ml of random_bitstring_and_flexible_password_generator
 2026-05-29: refactored from char_set to pattern (for regular expressions); shortened the pw_generator loop
 2026-06-18: define print_re and alnum_re
 2026-09-16: eliminated this redundancy: if n = 0 then "0000000000000000", because n should never be 0
+2026-12-14: let pattern = if.. done as a one-liner
 
 
 build on Ubuntu 24 LTS: do this only once:
                         $ dune init proj random_bitstring_and_flexible_password_generator
                         $ cd random_bitstring_and_flexible_password_generator
-                        
+
                         do this after every source code change:
                         $ dune build --display=verbose
 
@@ -226,12 +227,16 @@ let main () =
 
   (* 2026-05-29: new solution with regular expressions; Duck.ai *)
   (* 2026-06-18 *)
+  (*
+  2026-12-14: do it shorter:
   let pattern =
     if with_special_chars then
       print_re
     else
       alnum_re
   in
+  *)
+  let pattern = if with_special_chars then print_re else alnum_re in
 
 
   let i = ref 0 in (*referenced char counter for the password *)
