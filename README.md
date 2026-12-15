@@ -254,7 +254,7 @@ With one prominent language, that is Go, I'm still not sure if this allegedly li
 
 <br/>
 
-By the way: there's some redundancy at the second question with the extra while-loop. Originally, I had a similar idea like at the first question, but I dropped it later for simplicity. I saw no need to duplicate the idea of only accepting secure answers from the user like at the first question. So, every user input different from a clear 'y' is interpreted as not to use special characters:
+By the way: there's some redundancy at the second question with the extra while-loop. Originally, I had a similar idea like at the first question, but dropped it later for simplicity. I saw no need to duplicate the idea of only accepting secure answers from the user like at the first question. So, every user input different from a clear 'y' is interpreted as not to use special characters:
 
 ```
 WITH_SPECIAL_CHARS = True
@@ -268,7 +268,7 @@ while answer is False:
         answer = True
 ```
 
-I'm not willing to change it to this:
+I'm not willing to change it to this for example:
 
 ```
 WITH_SPECIAL_CHARS = True
