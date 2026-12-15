@@ -92,6 +92,11 @@ However, the usual way is to follow official instruction from [Installing Pony](
 
 </br>
 
+By the way: expect some higher compilation times of your source code (even without the _--fat-lto_ optimization switch, which doesn't have an effect here according to my tests);
+with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_and_flexible_password_generator.pony) it's about 10 seconds.
+
+</br>
+
 ## Reading user input from the keyboard into a string in Pony
 
 tbd
