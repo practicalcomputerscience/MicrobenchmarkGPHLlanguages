@@ -369,6 +369,15 @@ var buf99: [99]u8 = undefined;
 
 If he enters 100 characters or more, the program will go into exception and terminates.
 
+At the [Pony](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Pony#pony) program,
+the AI coding agent (OpenCode) and the used model (Meta's Muse Ember 1.1) put in a second guard with _(j < upper_limit)_ to not exhaust the number of generated random numbers:   
+
+```
+tbd
+```
+
+A solution I just kept (without any further warning to the user potentially).
+
 <br/>
 
 With some language implementations, usually languages with only a small ecosystem, the random seed is just **not random enough** statistically. However, I kept it that way to not "artificially" increase the number of source lines of code in those implementations. However, with every program run _another_ random series will be produced (which can be easily checked to repeatedly ask for a password with the same structure).
