@@ -22,7 +22,7 @@ Back then, it was the only language I had to give up for maybe my own deficits.
 
 But computer programming has dramatically changed since then. AI coding agents are now all around, and some of the "Big AI" corporations allow access to their hyperscaler models even for free to some extent!
 
-From another little side-project I discovered Meta's [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier](https://research.meta.ai/blog/muse-ember-1-1),
+At another little side-project I discovered Meta's [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier](https://research.meta.ai/blog/muse-ember-1-1),
 and was impressed by its capabilities (though for a much smaller program, then in fringe language [Goose](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Goose#goose)).
 
 So, I just took the [C++ sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/C%2B%2B/random_bitstring_and_flexible_password_generator.cpp) of the microbenchmark program, and with the help of [OpenCode](https://opencode.ai/) and [OpenRouter](https://openrouter.ai/) (with an account there),
@@ -38,8 +38,7 @@ I took C++, and not the usual [Groovy sources](https://github.com/practicalcompu
 
 </br>
 
-This was my only prompt in OpenCode (v2.4.3) interactively, which I recommend for starting a project to see how it goes.
-With OpenCode being connected to Muse Ember 1.1, and the _ponyc_ compiler being installed locally to let the coding agent actually test and fix his generated source code:
+This was my only prompt in OpenCode (v2.4.3) interactively, which I recommend for starting a project to see how it goes, with OpenCode being connected to Muse Ember 1.1, and the _ponyc_ compiler being installed locally to let the coding agent actually test and fix his generated source code:
 
 > Transpile C++ program ./random_bitstring_and_flexible_password_generator.cpp into a Pony program.
 > 
