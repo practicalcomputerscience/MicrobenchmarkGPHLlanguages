@@ -7,7 +7,6 @@ Table of contents:
 - [Admiran](#admiran)
 - [Hack](#hack)
 - [Oz](#oz)
-- [Pony](#pony)
 - [Toit](#toit)
 - [Futhark](#futhark)
 - [Old computer programming languages learning new tricks](#old-computer-programming-languages-learning-new-tricks)
@@ -21,7 +20,7 @@ Table of contents:
 
 ### Admiran
 
-[Admiran](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell/Miranda/Admiran#admiran), a very young [Miranda](#miranda) derivative for compilation doesn't yet support exception handling in a user program.
+[Admiran](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell/Miranda/Admiran#admiran), a very young [Miranda](#miranda) derivative for compilation doesn't yet support exception handling in a user program as of October 2026.
 
 ### Hack
 
@@ -45,12 +44,6 @@ async function main(): Awaitable<void> {
 See from here: [Microbenchmark program in Oz - not complete](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Oz#microbenchmark-program-in-oz---not-complete):
 
 > It was not possible for me the write the complete microbenchmark program with its user interaction in a terminal, because reading user input from the keyboard into a string on the console seems to be impossible in Windows with Oz. Oz apparently was never meant to be used for this. I also haven't found any single (Linux) example in its repository, which may come close to a potential solution.
-
-### Pony
-
-With Pony (https://www.ponylang.io/) I had to give up further development because as of May 2025 I was not able to implement the user dialog as mentioned here at: [Reading user input from the keyboard into a string](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main#reading-user-input-from-the-keyboard-into-a-string).
-
-I was not able to properly read a user input as a string (in the end) from the keyboard, even with investing a decent amount of time with searching it's open source code and it's examples. It's the only language so far I had to give up for maybe my own deficits. Though, this non-glamorous task turned out - unintentionally at first - to become an excellent opportunity to learn the real nature of a (new) programming language - even in the year 2025!
 
 ### Toit
 
