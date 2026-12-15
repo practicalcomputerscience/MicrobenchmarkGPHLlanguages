@@ -49,11 +49,10 @@ See from here: [Microbenchmark program in Oz - not complete](https://github.com/
 
 https://toitlang.org/
 
-Like with Pony, the supporting company went out of active business (with Pony it already happened years ago) - though, same like Pony, it's creators still maintain the language on
-GitHub: https://github.com/toitlang/toit
+he supporting company went out of active business, though it's creators still maintain the language on GitHub: https://github.com/toitlang/toit
 
-This is a real pity from my point of view since the syntax of Toit would make a modern, up-to-date syntax for ubiquitous Python! However, with Toit as of May 2025 it's not
-possible to the access the (Linux) file system, which - unintentionally again - is just an essential part of my microbenchmark program.
+This is a real pity from my point of view since the syntax of Toit would make a modern, up-to-date syntax for ubiquitous Python! However, with Toit, as of May 2025, it's not
+possible to the access the (Linux) file system, which - unintentionally again - is just an essential part of the microbenchmark program.
 
 ### Futhark
 
