@@ -40,7 +40,7 @@ $
 
 <br/>
 
-When doing execution time measurements, I noticed a great variability between all three batches with command:
+When doing execution time measurements, I noticed a great variance between all three batches with command:
 
 ```
 $ sudo perf stat -r 20 ./random_streams_for_perf_stats_x86-64-v1
