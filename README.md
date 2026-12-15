@@ -370,10 +370,14 @@ var buf99: [99]u8 = undefined;
 If he enters 100 characters or more, the program will go into exception and terminates.
 
 At the [Pony](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Pony#pony) program,
-the AI coding agent (OpenCode) and the used model (Meta's Muse Ember 1.1) put in a second guard with _(j < upper_limit)_ to not exhaust the number of generated random numbers:   
+the AI coding agent (OpenCode) and the used model (Meta's Muse Ember 1.1) put in a second guard with _(j < upper_limit)_ to not exhaust the number of generated random numbers in array _x_:   
 
 ```
-tbd
+    while (i < n_char) and (j < upper_limit) do
+      let x_j: USize = try x(j)? else 0 end
+      ...
+      j = j + 1  // take next generated random number
+    end
 ```
 
 A solution I just kept (without any further warning to the user potentially).
