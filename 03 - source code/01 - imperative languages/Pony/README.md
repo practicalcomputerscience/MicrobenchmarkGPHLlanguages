@@ -1,5 +1,4 @@
 2026-12-15: work in progress
-
 </br>
 
 # Pony
@@ -8,7 +7,17 @@ https://www.ponylang.io/
 
 https://github.com/ponylang/ponyc
 
+---
+
+Table of contents:
+
+- [Pony, or how to master a difficult programming language in the age of _agentic coding_]()
+- [Installation tips]()
+- [Reading user input from the keyboard into a string in Pony]()
+
 </br>
+
+---
 
 ## Pony, or how to master a difficult programming language in the age of _agentic coding_
 
@@ -80,6 +89,12 @@ export PATH="$HOME/scripts/Pony/ponyc-x86-64-unknown-linux-ubuntu26.04/0.78.2-c7
 Activate the expanded configuration with _$ source ~/.bashrc_ before continuing.
 
 However, the usual way is to follow official instruction from [Installing Pony](https://github.com/ponylang/ponyc/blob/main/INSTALL.md).
+
+</br>
+
+## Reading user input from the keyboard into a string in Pony
+
+tbd
 
 </br>
 
