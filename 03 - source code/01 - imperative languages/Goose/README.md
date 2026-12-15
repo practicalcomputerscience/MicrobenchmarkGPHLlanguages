@@ -44,7 +44,13 @@ CI = [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integrati
 
 ## Installation tips
 
-I took tarball file _goose-v2026.6-linux-x64.tar.gz_ from here: https://github.com/aardappel/goose/releases, unzipped it, and expanded my _$PATH_ environment variable in config file _~/.bashrc_ to the _goose_ executable.
+I took tarball file _goose-v2026.6-linux-x64.tar.gz_ from here: https://github.com/aardappel/goose/releases, unzipped it, and expanded my _$PATH_ environment variable in config file _~/.bashrc_ to the _goose_ executable:
+
+```
+export PATH="$HOME/scripts/Goose/goose-v2026.6-linux-x64:$PATH"
+```
+
+Activate the expanded configuration with _$ source ~/.bashrc_ before continuing.
 
 </br>
 
