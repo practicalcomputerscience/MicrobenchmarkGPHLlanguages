@@ -11,9 +11,9 @@ https://github.com/ponylang/ponyc
 
 Table of contents:
 
-- [Pony, or how to master a difficult programming language in the age of _agentic coding_]()
-- [Installation tips]()
-- [Reading user input from the keyboard into a string in Pony]()
+- [Pony, or how to master a difficult programming language in the age of _agentic coding_](#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding)
+- [Installation tips](#installation-tips)
+- [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
 
 </br>
 
