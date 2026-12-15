@@ -74,9 +74,9 @@ pub fn main() !void {  // ! --> error handling: allow this function to return an
     // var bits_x   = std.array_list.Managed(u8).init(allocator);  // 2025-12-18:
     //                                                             // 3.83 milliseconds from 3 * 20 runs
     // var bits_hex = std.array_list.Managed(u8).init(allocator);  // 2025-12-18
-    // extremely high variability, for example: 0.00509 +- 0.00175 seconds time elapsed  ( +- 34.39% )
+    // extremely high variance, for example: 0.00509 +- 0.00175 seconds time elapsed  ( +- 34.39% )
     
-    var bits_x:   std.ArrayList(u8) = .empty;  // 2025-12-18: 4.00 milliseconds from 3 * 20 runs: take this version for lower variability
+    var bits_x:   std.ArrayList(u8) = .empty;  // 2025-12-18: 4.00 milliseconds from 3 * 20 runs: take this version for lower variance
     defer bits_x.deinit(allocator);            // 2025-12-18
     var bits_hex: std.ArrayList(u8) = .empty;  // 2025-12-18
     defer bits_hex.deinit(allocator);          // 2025-12-18
