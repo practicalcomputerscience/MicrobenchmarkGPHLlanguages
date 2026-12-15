@@ -70,14 +70,16 @@ Sean T. Allen, a member of the Pony core team, apparently also had his own eurek
 
 ## Installation tips
 
-tbd
+Since I have been working in a restricted environment initially (a micro-virtual machine in Windows 11, that is the [HP Wolf for AI Community Edition (Debian based)](https://www.hpwolf.com/de/wolf-for-ai-community-edition/)), I just downloaded tarball file _ponyc-x86-64-unknown-linux-ubuntu26.04.tar.gz_ from here: https://github.com/ponylang/ponyc/releases/tag/0.78.2,
+unzipped it, and expanded my _$PATH_ environment variable in config file _~/.bashrc_ to the _ponyc_ executable:
 
+```
+export PATH="$HOME/scripts/Pony/ponyc-x86-64-unknown-linux-ubuntu26.04/0.78.2-c7a0a04/bin:$PATH"
+```
 
+Activate the expanded configuration with _$ source ~/.bashrc_ before continuing.
 
-</br>
-
-
-
+However, the usual way is to follow official instruction from [Installing Pony](https://github.com/ponylang/ponyc/blob/main/INSTALL.md).
 
 </br>
 
