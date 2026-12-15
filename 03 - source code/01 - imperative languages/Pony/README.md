@@ -21,7 +21,7 @@ But computer programming has dramatically changed since then. AI coding agents a
 From another little side-project I discovered Meta's [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier](https://research.meta.ai/blog/muse-ember-1-1),
 and was impressed by its capabilities (though for a much smaller program, then in fringe language [Goose](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Goose#goose)).
 
-So, just I took the [C++ sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/C%2B%2B/random_bitstring_and_flexible_password_generator.cpp) of the microbenchmark program, and with the help of [OpenCode](https://opencode.ai/) and [OpenRouter](https://openrouter.ai/) (with an account there),
+So, I just took the [C++ sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/C%2B%2B/random_bitstring_and_flexible_password_generator.cpp) of the microbenchmark program, and with the help of [OpenCode](https://opencode.ai/) and [OpenRouter](https://openrouter.ai/) (with an account there),
 I tried my luck with Muse Ember 1.1.
 
 I took C++, and not my usual [Groovy sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Groovy/random_bitstring_and_flexible_password_generator.groovy), because of Pony's history:
@@ -31,6 +31,26 @@ I took C++, and not my usual [Groovy sources](https://github.com/practicalcomput
 > Because C. And C++ too, of course - the application level code was generally written in C++. Over and over again, programmers ran into memory errors.
 
 ..and then I thought that C++ would be a good source language here (which is probably not true).
+
+This was my only prompt in OpenCode (v2.4.3) interactively, which I recommend for starting a project to see how it goes.
+With OpenCode being connected to Muse Ember 1.1, and the _ponyc_ compiler being installed locally to let the coding agent actually test his generated source code:
+
+> Transpile C++ program ./random_bitstring_and_flexible_password_generator.cpp into a Pony program.
+> See Pony language at: https://github.com/ponylang/ponyc
+> Keep the defined constants, variables and functions of the C++ program.
+> Keep the names of constants, variables and functions of the C++ program.
+> Compile the Pony source code with: ponyc --bin-name random_bitstring_and_flexible_password_generator_pony
+> Test the compiled executable ./random_bitstring_and_flexible_password_generator_pony
+
+Muse Ember 1.1 and OpenCode have done this job in 9m 10s with 89081.4 tok/s, and in one run only.
+
+Then I did some fine-tuning, also to make the source code more idiomatic (from my point of view), though the initially built executable worked correctly if a Pony installation was present on the target system.
+
+So, at least that Pony executable is not well portable, so compile with _$ ponyc --cpu x86-64-v3_ for a wider range of modern cpu's.
+
+Using this compiler switch doesn't hurt the execution speed according to my (little) tests.
+
+tbd
 
 
 
