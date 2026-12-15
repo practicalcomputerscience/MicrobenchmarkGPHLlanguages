@@ -1,4 +1,5 @@
 2026-12-15: work in progress
+
 </br>
 
 # Pony
@@ -93,13 +94,19 @@ However, the usual way is to follow official instruction from [Installing Pony](
 </br>
 
 By the way: expect some higher compilation times of your source code (even without the _--fat-lto_ optimization switch, which doesn't have an effect here according to my tests);
-with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_and_flexible_password_generator.pony) it's about 10 seconds.
+with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_and_flexible_password_generator.pony) it's about 10 seconds on my testing system.
 
 </br>
 
 ## Reading user input from the keyboard into a string in Pony
 
 tbd
+
+</br>
+
+When doing execution time measurements, I noticed great variance between all three batches with command: _sudo perf stat -r 20 ./random_streams_for_perf_stats_
+
+Result for the mean execution time could be for example 92, 76 and 88 milliseconds.
 
 </br>
 
