@@ -28,7 +28,7 @@ and was impressed by its capabilities (though for a much smaller program, then i
 So, I just took the [C++ sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/C%2B%2B/random_bitstring_and_flexible_password_generator.cpp) of the microbenchmark program, and with the help of [OpenCode](https://opencode.ai/) and [OpenRouter](https://openrouter.ai/) (with an account there),
 I tried my luck with Muse Ember 1.1.
 
-I took C++, and not my usual [Groovy sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Groovy/random_bitstring_and_flexible_password_generator.groovy) as a source language, because of Pony's history:
+I took C++, and not the usual [Groovy sources](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Groovy/random_bitstring_and_flexible_password_generator.groovy) as a source language, because of Pony's history:
 
 [Sean: Why did that not work?](https://www.ponylang.io/blog/2017/05/an-early-history-of-pony/#sean-why-did-that-not-work)
 
@@ -42,17 +42,24 @@ This was my only prompt in OpenCode (v2.4.3) interactively, which I recommend fo
 With OpenCode being connected to Muse Ember 1.1, and the _ponyc_ compiler being installed locally to let the coding agent actually test and fix his generated source code:
 
 > Transpile C++ program ./random_bitstring_and_flexible_password_generator.cpp into a Pony program.
+> 
 > See Pony language at: https://github.com/ponylang/ponyc
+> 
 > Keep the defined constants, variables and functions of the C++ program.
+> 
 > Keep the names of constants, variables and functions of the C++ program.
+> 
 > Compile the Pony source code with: ponyc --bin-name random_bitstring_and_flexible_password_generator_pony
+> 
 > Test the compiled executable ./random_bitstring_and_flexible_password_generator_pony
+
+</br>
 
 Muse Ember 1.1 and OpenCode have done this job in 9m 10s with 89081.4 tok/s, and in one run only.
 
 Then I did some fine-tuning, also to make the source code more idiomatic (from my point of view), though the initially built executable worked correctly if a Pony installation was present on the target system.
 
-So, compile with _$ ponyc --cpu x86-64-v3_ for a wider range of modern cpu's. Using this compiler switch doesn't hurt the execution speed according to my (little) tests.
+So, compile with _$ ponyc --cpu x86-64-v3_ for a wider range of modern cpu's. Using this compiler switch doesn't hurt execution speed according to my (little) tests.
 
 </br>
 
