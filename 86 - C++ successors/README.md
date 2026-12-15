@@ -24,7 +24,7 @@ Carbon | see below
 
 So far, only Go and Rust have become big already; Mojo and Zig will probably become bigger in my opinion.
 
-And as I mentioned [before](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/01%20-%20presentation%20slides#overview-slides),
+But as I mentioned [before](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/01%20-%20presentation%20slides#overview-slides),
 "C++ will be around for still many years to come...", also thanks to its ongoing evolution.
 
 ---
