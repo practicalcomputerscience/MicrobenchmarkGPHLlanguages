@@ -75,6 +75,7 @@ Perl 5 | inbuilt function | inbuilt function | inbuilt function in both cases |
 PHP | inbuilt function | inbuilt function | inbuilt function in both cases |
 Picat | inbuilt function | inbuilt function | **user defined function** in both cases |
 Pike | inbuilt function | inbuilt function | inbuilt function in both cases |
+Pony | **user defined function** | **user defined function** | implicitly done at each user defined function |  
 PowerShell | inbuilt function | inbuilt function | inbuilt function in both cases |
 Prolog, SWI | inbuilt function | inbuilt function | inbuilt function in both cases |
 PureScript | inbuilt function | inbuilt function | **user defined function** in both cases |
