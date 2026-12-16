@@ -114,6 +114,7 @@ Mojo | VALGRIND INTERNAL ERROR: Valgrind received a signal 4 (SIGILL) - exiting 
 Nim | 1,491 bytes in 4 blocks | 1,491 bytes in 4 blocks | no | 2026-06-19
 OCaml | 6,855,510 bytes in 69 blocks | 3,619,558 bytes in 66 blocks | no | 2026-06-19
 Odin | 744 bytes in 24 blocks | 0 bytes in 0 blocks  | no |  2026-06-19
+Pony | 1,830 bytes in 5 blocks | 1,830 bytes in 5 blocks  | no | 2026-12-17
 Prolog, SWI | 20,613,996 bytes in 179,547 blocks | 15,963,877 bytes in 101,637 blocks | no | 2026-06-19
 Roc | 0 bytes in 0 blocks | -- | yes <<<<<< | 2026-06-19
 Rust | 8,648 bytes in 2 blocks | 8,648 bytes in 2 blocks | no | 2026-06-19
