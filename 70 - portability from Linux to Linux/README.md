@@ -35,6 +35,7 @@ Koka | yes, but with good portability | yes
 Nim | yes, but with good portability | yes
 OCaml | yes, but with good portability | yes
 Odin | yes, but with good portability | yes
+Pony | yes, but with good portability | yes | tbd | tbd
 Roc | no | "statically linked"
 Rust | yes, but with good portability | yes | yes, with switch _--target=x86_64-unknown-linux-musl_ | Expect 3 to 4 times higher exe speed with switch _--target=x86_64-unknown-linux-musl_ !
 Standard ML (MLton) | yes, but with good portability | yes
