@@ -130,6 +130,7 @@ programming language | LOC | comments | date
 COBOL (GnuCOBOL)  | 357 | compiled, very mature language: lots of definitions needed and overhead in place, though the later could be brought down with the help of a compilation switch (no warnings about lack of scope terminators _END-XXX_, which make up 81 lines; so, without out them the LOC would be just 276); lack of control characters in strings (using _DISPLAY " "_ instead of _\n_ for example, which make up another 6 lines) | 2026-03-29
 Inko              | 230 | compiled, very young language: lots of user-defined functions needed; also a construct is used to avoid repeated, individual access to array elements with _x.get(i).or_panic_ and _x.get(i - 1).or_panic_ | 2026-08-17
 Modula-2 (GNU)    | 230 | compiled, very mature language: some user-defined functions needed | 2026-07-18
+Pony              | 225 | compiled, young language still in the making: some user-defined functions needed | 2026-12-16
 Eiffel (Liberty)  | 220 | compiled, very mature language: some user-defined functions needed; since programs are collections of classes, this is causing some formal overhead | 2026-06-18
 Oberon (OBC)      | 217 | interpreted, very mature language: some user-defined functions needed | 2026-07-16
 Ada (GNAT)        | 215 | compiled, very mature language: lots of declarations and type definitions; still keeping the low level character copying from little strings into the big strings for performance reasons | 2026-08-17
@@ -253,6 +254,7 @@ Perl 5             | 0
 PHP                | 1 
 Picat (former B-Prolog) | 8
 Pike               | 1
+Pony               | 3
 Prolog, SWI        | 11
 PowerShell         | 0
 PureScript         | 2
