@@ -148,6 +148,7 @@ Perl 5 | yes | | OK | non-POSIX patterns: _qr/[!-~]/_, _qr/[A-Za-z0-9]/_ | | 202
 PHP | yes | | OK | non-POSIX patterns: _'/^[!-~]$/'_, _'/^[A-Za-z0-9]$/'_ | | 2026-06-16
 Picat |  |  | OK | _CharSet_ is a string of allowed characters in both cases, compiled from codepoints | | 2026-06-16
 Pike | yes |  | OK | non-POSIX patterns: _"^[!-~]$"_, _"^[A-Za-z0-9]$")_ | | 2026-06-18
+Pony | yes |  | OK | non-POSIX patterns: _"[!-~]"_, _"^[A-Za-z0-9]$")_ | | 2026-12-17
 PowerShell | yes |  | OK | non-POSIX patterns: _"^[!-~]+$"_, _"^[A-Za-z0-9]+$"_ | | 2026-05-26
 Prolog, SWI | yes |  | OK | POSIX patterns: _"[[:graph:]]"_, _"[[:alnum:]]"_ | yes | 2026-06-18
 PureScript | yes | | OK | non-POSIX patterns: "^[!-~]$", "^[A-Za-z0-9]$" | | 2026-12-03
