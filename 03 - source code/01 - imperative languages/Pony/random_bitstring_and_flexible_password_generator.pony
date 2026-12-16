@@ -38,7 +38,7 @@ use "files"
 use "random"
 use iregex = "iregex"
 
-// Synchronous stdin input (fd 0), one byte at a time, as C++'s/me getline() does.
+// Synchronous stdin input (fd 0), one byte at a time, as C++'s getline() does.
 // this is for reading user input at the terminal:
 use @read[ISize](fd: I32, buf: Pointer[U8] tag, count: USize)
 
