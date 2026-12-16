@@ -63,6 +63,7 @@ Perl 5 | This is perl 5, version 38, subversion 2 (v5.38.2) built for x86_64-lin
 PHP | PHP 8.3.6 (cli) (built: Oct 19 2026 15:16:58) (NTS); Copyright (c) The PHP Group; Zend Engine v4.3.6, Copyright (c) Zend Technologies; with Zend OPcache v8.3.6, Copyright (c), by Zend Technologies | $ php --version
 Picat | Picat version 3.9 | $ picat --version
 Pike | Pike v8.0 release 1738 Copyright © 1994-2022 Linköping University ... | $ pike -v
+Pony | 0.78.2-c7a0a04 [release]; Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64; Defaults: pic=true | ponyc --version
 PowerShell | PowerShell 7.6.2 | $ pwsh -v
 Prolog, SWI | SWI-Prolog version 9.0.4 for x86_64-linux | $ swipl --version
 PureScript | 0.15.16; 1.0.5; v24.13.0; 11.21.3 | $ purs --version; spago --version; node --version; npm --version
