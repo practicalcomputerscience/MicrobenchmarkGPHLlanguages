@@ -63,7 +63,7 @@ actor Main
     end
 
   let alnum_re: (iregex.IRegexp | None) =
-    match iregex.IRegexpCompiler.parse("[0-9A-Za-z]")
+    match iregex.IRegexpCompiler.parse("[A-Za-z0-9]")  // 2026-12-17
     | let re: iregex.IRegexp => re
     else None
     end
