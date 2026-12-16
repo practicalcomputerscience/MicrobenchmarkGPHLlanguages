@@ -75,6 +75,7 @@ Perl 5 | C for gcc or clang | see _README.linux_ in [Perl Source](https://www.cp
 PHP | the Zend engine, a virtual machine, is written in C | [PHP 7 Virtual Machine](https://www.npopov.com/2017/04/14/PHP-7-Virtual-machine.html) from 2017; sources: https://www.php.net/downloads.php
 Picat | C and C++ for gcc and g++, respectively | see _README_ from sources at page [Download](https://picat-lang.org/download.html)
 Pike | C | https://github.com/pikelang/Pike/tree/master/src
+Pony | C and C++ for the LLVM (that is the clang compiler frontend usually) back end compilation families | [Upgrading the vendored LLVM in ponyc](https://github.com/ponylang/ponyc/blob/main/.agents/skills/upgrade-llvm/SKILL.md)
 PowerShell | C# is mainly used for the command-line interface _pwsh_ ("PowerShell Core" to run PowerShell scripts in Linux); see from here: https://openhub.net/p/powershell/analyses/latest/languages_summary | see also for example [Program.cs](https://github.com/PowerShell/PowerShell/blob/master/src/powershell/Program.cs)
 Prolog, SWI | C for gcc or clang | https://github.com/SWI-Prolog/swipl-devel
 PureScript | the PureScript transpiler, to transpile PureScript into JavaScript, is written in Haskell | https://github.com/purescript/purescript
