@@ -110,4 +110,16 @@ Result for the mean execution time could be for example 92, 76 and 88 millisecon
 
 </br>
 
+### Pony is a bit on the slower side of compiled languages
+
+Pony has a bigger runtime, including garbage collection, which makes here one executable run about 76 milliseconds.
+
+See at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-design-philosophy):
+
+> Correctness comes first. Incorrectness is simply not allowed. It’s pointless to get stuff done if you can’t guarantee the result is correct.
+>
+> Performance is second. Runtime speed is more important than everything except correctness.
+
+</br>
+
 ##_end
