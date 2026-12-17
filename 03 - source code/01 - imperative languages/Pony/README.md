@@ -160,7 +160,7 @@ Without the help of AI coding, I would have never been able to find a working Po
 
 ### Pony is a bit on the slow side of compiled languages
 
-Pony has a bigger runtime, including garbage collection, which makes one run of the executable to last about 76 milliseconds on my testing system, also after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options).
+Pony has a bigger runtime, including garbage collection, which makes one run of the executable to last about 76 milliseconds on my testing system, also after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options), which didn't yield a lower execution time.
 
 See for example at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-design-philosophy):
 
@@ -168,12 +168,41 @@ See for example at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-d
 >
 > Performance is second. Runtime speed is more important than everything except correctness.
 
-tbd1: running PonyBench on a different Ubuntu 26 LTS system
+</br>
 
-- run #1: on pre-compiled ponyc
-- run #2: on own compiled ponyc with LLVM v23 <-- tbd2
+So, I compiled and ran this official Pony microbenchmarking program (on a different Ubuntu 26 LTS-system), a program which is also available in Pony's sources under name _pony_bench.pony_: https://stdlib.ponylang.io/pony_bench--index/
 
-tbd2: own compilation of ponyc from sources: https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/
+```
+$ mkdir pony_bench  # start a little Pony project here
+$ cd pony_bench
+<get source file pony_bench.pony ready in this directory>
+$ ponyc --version  # have a version check
+0.78.2-c7a0a04 [release]
+Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64
+Defaults: pic=true
+$ ponyc --cpu x86-64-v3  # build the microbenchmarking executable
+...
+$ ./pony_bench  # ..and run it
+Benchmark results will have their mean and median adjusted for overhead.
+You may disable this with --noadjust.
+
+Benchmark                                   mean            median   deviation  iterations
+Nothing                                    -1 ns              0 ns      ±1.43%     5000000
+Warning: Adjustment for overhead has resulted in negative values.
+_Fib(5)                                    22 ns             22 ns      ±0.27%     3000000
+_Fib(10)                                  301 ns            301 ns      ±0.26%      500000
+_Fib(20)                                42594 ns          42543 ns      ±0.36%        3000
+_Timer (10000 ns)                        6602 ns           6111 ns     ±18.26%       10000
+$
+```
+
+</br>
+
+Then, I tried my luck to build a Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/), an idea I got from [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
+
+> The pre-built Pony packages are quite conservative with the optimizations they apply. To get the best performance, you should build your compiler from source. By default, Pony will then take advantage of any features of your CPU like AVX/AVX2.
+
+tbd
 
 </br>
 
