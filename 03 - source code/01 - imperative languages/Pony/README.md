@@ -183,20 +183,14 @@ Defaults: pic=true
 $ ponyc --cpu x86-64-v3  # build the microbenchmarking executable
 ...
 $ ./pony_bench  # ..and run it
-Benchmark results will have their mean and median adjusted for overhead.
-You may disable this with --noadjust.
-
-Benchmark                                   mean            median   deviation  iterations
-Nothing                                    -1 ns              0 ns      ±1.43%     5000000
-Warning: Adjustment for overhead has resulted in negative values.
-_Fib(5)                                    22 ns             22 ns      ±0.27%     3000000
-_Fib(10)                                  301 ns            301 ns      ±0.26%      500000
-_Fib(20)                                42594 ns          42543 ns      ±0.36%        3000
-_Timer (10000 ns)                        6602 ns           6111 ns     ±18.26%       10000
+tbd
 $
 ```
 
 </br>
+
+> [!NOTE]
+> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with 32 GB of system memory (or more) only.
 
 Then, I tried my luck to build a Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/), an idea I got from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
 
@@ -234,13 +228,22 @@ $ ls lib/build-libs.cmake  # just check out this script to build and install the
 # 
 # my cpu has 6 performance cores; I try to use all of them to do this huge job faster
 # also here, I apply switch x86-64-v3 to make also the ponyc compiler, and not only my microbenchmark executable,
-# fast and decently portable, plus I'm using -O3 level optimizations (Google AI's ideas):
+# fast and decently portable, plus I apply -O3 level optimizations (Google AI's ideas):
 $ cmake -DJOBS=6 \
 -DCMAKE_C_FLAGS="-O3 -march=x86-64-v3" \
 -DCMAKE_CXX_FLAGS="-O3 -march=x86-64-v3" \
 -P lib/build-libs.cmake
 ...
+# configure ponyc and its runtime (libponyrt) for release and x86-64-v3 support:
+$ cmake --preset release \
+-DCMAKE_C_FLAGS="-O3 -march=x86-64-v3" \
+-DCMAKE_CXX_FLAGS="-O3 -march=x86-64-v3"
+...
+# build the compiler on 6 cores: 
+$ cmake --build --preset release -j 6
+# run the compiler, runtime, and standard library tests:
 $ 
+
 ```
 
 
