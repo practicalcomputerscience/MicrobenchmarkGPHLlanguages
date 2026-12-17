@@ -233,7 +233,7 @@ $ git clone https://github.com/ponylang/ponyc.git
 $ cd ponyc
 $ ls lib/build-libs.cmake  # just check out this script to build and install the vendored LLVM and support libraries
 # 
-# my cpu has 8 performance cores; I try to use all of them to do this huge job faster
+# my cpu has 8 performance cores; I try to use all of these to do this huge job faster
 # also here, I apply switch x86-64-v3 to make also the ponyc compiler, and not only my microbenchmark executable,
 # fast and decently portable, plus I apply -O3 level optimizations (Google AI's ideas):
 $ cmake -DJOBS=8 \
@@ -246,18 +246,14 @@ $ cmake --preset release \
 -DCMAKE_C_FLAGS="-O3 -march=x86-64-v3" \
 -DCMAKE_CXX_FLAGS="-O3 -march=x86-64-v3"
 ...
-# build the compiler on 6 cores: 
-$ cmake --build --preset release -j 6
-# run the compiler, runtime, and standard library tests:
-$ 
-
+# build the compiler on 8 (performance) cores (hopefully): 
+$ cmake --build --preset release -j 8
+...
+# run the compiler, runtime, and standard library tests (25 tests):
+$ ctest --preset release -L ci-core --output-on-failure
+tbd
+$
 ```
-
-
-
-
-
-
 
 tbd
 
