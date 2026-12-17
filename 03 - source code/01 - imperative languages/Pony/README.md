@@ -15,7 +15,7 @@ Table of contents:
 - [Pony, or how to master a difficult programming language in the age of _agentic coding_](#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding)
 - [Installation tips](#installation-tips)
 - [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
-- [Pony is a bit on the slow side of compiled languages](#pony-is-a-bit-on-the-slow-side-of-compiled-languages)
+- [Pony is a bit on the slow side of compiled languages (out-of-the-box)](#pony-is-a-bit-on-the-slow-side-of-compiled-languages-out-of-the-box)
 - [Building a better Pony compiler for your target system for potentially much faster executables](#building-a-better-pony-compiler-for-your-target-system-for-potentially-much-faster-executables)
 - [The development of Pony has been influenced by Rust](#the-development-of-pony-has-been-influenced-by-rust)
 
