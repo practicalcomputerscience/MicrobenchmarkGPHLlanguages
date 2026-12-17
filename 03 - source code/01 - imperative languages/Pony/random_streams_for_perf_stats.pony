@@ -26,7 +26,7 @@ Some original notes of from Muse Ember 1.1 in the header comment block left by m
 $ ponyc --version
 0.78.2-c7a0a04 [release]
 Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64
-Defaults: pic=true
+Defaults: pic=true  # ..means that ponyc compiles programs into Position Independent Code (PIC) by default
 $
 
 
