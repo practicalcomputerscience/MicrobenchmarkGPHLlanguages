@@ -2,6 +2,9 @@
 random_bitstring_and_flexible_password_generator.pony
 
 2026-12-15
+2026-12-17: additional output flushing is needed here (but not in random_streams_for_perf_stats.pony)
+            user defined function read_line_as_string() refactored by Google AI.
+
 
 build on Ubuntu 24 LTS: $ make a dedicated project directory and save this source code file there:
                         $ mkdir ./random_bitstring_and_flexible_password_generator
@@ -30,6 +33,7 @@ Most of this program has been originally transpiled from the
 C++ version random_bitstring_and_flexible_password_generator.cpp,
 here with Muse Ember 1.1 ("free") and OpenRouter and OpenCode (v2.4.3), and the ponyc compiler installed locally;
 specifically, the very hard part to read user input from the keyboard into a string at a terminal.
+User defined function read_line_as_string() is later been simplified by Google AI.
 
 */
 
@@ -147,7 +151,7 @@ actor Main
     while not answer do
       n_char = 12
       env.out.write("\nPassword of " + n_char.string() + " printable chars OK? 'y' or another integer number >= 8: ")
-      // env.out.flush()  // redundant, because the user anyway presses [ENTER]
+      env.out.flush()  // this flushing is absolutely needed here!
       var answer_str: String val = read_line_as_string()  // safe stdin, like getline in C++ in its own user defined function
       // env.out.print("answer_str=" + answer_str)  // for testing
 
@@ -197,6 +201,7 @@ actor Main
     answer = false
     while not answer do
       env.out.write("\nDo you want me to use special characters like .;,+*... ? 'y' or 'n': ")
+      env.out.flush()  // this flushing is absolutely needed here!
       var answer_str: String val = read_line_as_string()
 
       if answer_str == "y" then
@@ -319,54 +324,90 @@ actor Main
     recover val bits_hex_str.clone() end
 
 
-  fun box read_line_as_string(): String val =>
-    """
-    Read one line from stdin (fd 0), without the trailing newline, mirroring C++'s std::getline(std::cin, answer_str).
-    A trailing carriage return is also dropped.
-    me: this is not needed here:
-    On end-of-file before any character was read, return "y" so that the default answers are accepted
-    instead of spinning forever on EOF the way the C++ program would.
-    """
-    let line: String iso   = recover String end
-    var buf: Array[U8] iso = recover Array[U8].init(0, 1) end
-    var saw_newline: Bool  = false
-    var saw_eof: Bool      = false
+    //  fun box read_line_as_string(): String val =>
+    //    """
+    //    Read one line from stdin (fd 0), without the trailing newline, mirroring C++'s std::getline(std::cin, answer_str).
+    //    A trailing carriage return is also dropped.
+    //    me: this is not needed here:
+    //    On end-of-file before any character was read, return "y" so that the default answers are accepted
+    //    instead of spinning forever on EOF the way the C++ program would.
+    //    """
+    //    let line: String iso   = recover String end
+    //    var buf: Array[U8] iso = recover Array[U8].init(0, 1) end
+    //    var saw_newline: Bool  = false
+    //    var saw_eof: Bool      = false
+    //
+    //    while true do
+    //      let n: ISize = @read(0, buf.cpointer(), 1)
+    //      if n <= 0 then
+    //        saw_eof = true
+    //        break
+    //      end
+    //
+    //      try
+    //        let b: U8 = buf(0)?
+    //        if b == '\n' then
+    //          saw_newline = true
+    //          break
+    //        end
+    //        line.push(b)
+    //      else
+    //        saw_eof = true
+    //        break
+    //      end
+    //    end
+    //
+    //    if line.size() > 0 then
+    //      try
+    //        if line(line.size() - 1)? == '\r' then
+    //          line.pop()?
+    //          None
+    //        end
+    //      end
+    //    end
 
-    while true do
-      let n: ISize = @read(0, buf.cpointer(), 1)
-      if n <= 0 then
-        saw_eof = true
-        break
-      end
+    //   // me: this extra safeguard is not needed here:
+    //   // if saw_eof and (not saw_newline) and (line.size() == 0) then
+    //   //   return "y"
+    //   // end
 
-      try
-        let b: U8 = buf(0)?
-        if b == '\n' then
-          saw_newline = true
-          break
+    //   // recover val line.clone() end  // Google AI: this is redundant
+
+
+    // 2026-12-17: refactored by Google AI: 2 lines of source code shorter:
+    fun box read_line_as_string(): String val =>
+      """
+      Read one line from stdin (fd 0), without the trailing newline or carriage return.
+      """
+      recover val
+        let line = String(99)  // 99 instead of 64 (Google) like in the other restricted implementations
+        let buf = Array[U8].init(0, 1)
+
+        while true do
+          let n = @read(0, buf.cpointer(), 1)
+          if n <= 0 then
+            break
+          end
+
+          try
+            let b = buf(0)?
+            if b == '\n' then
+              break
+            end
+            line.push(b)
+          else
+            break
+          end
         end
-        line.push(b)
-      else
-        saw_eof = true
-        break
-      end
-    end
 
-    if line.size() > 0 then
-      try
-        if line(line.size() - 1)? == '\r' then
-          line.pop()?
-          None
+        try
+          if (line.size() > 0) and (line(line.size() - 1)? == '\r') then
+            line.pop()?
+          end
         end
+
+        line
       end
-    end
-
-    // me: this extra safeguard is not needed here:
-    // if saw_eof and (not saw_newline) and (line.size() == 0) then
-    //   return "y"
-    // end
-
-    recover val line.clone() end
 
   // end of user defined functions
   //
