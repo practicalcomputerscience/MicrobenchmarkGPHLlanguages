@@ -202,6 +202,8 @@ Then, I tried my luck to build a Pony compiler version with [Building ponyc from
 
 > The pre-built Pony packages are quite conservative with the optimizations they apply. To get the best performance, you should build your compiler from source. By default, Pony will then take advantage of any features of your CPU like AVX/AVX2.
 
+Also have a view into the GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
+
 tbd
 
 </br>
