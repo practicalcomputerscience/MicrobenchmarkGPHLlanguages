@@ -160,7 +160,7 @@ Without the help of AI coding, I would have never been able to find a working Po
 
 ### Pony is a bit on the slow side of compiled languages
 
-Pony has a bigger runtime, including garbage collection, which makes one run of the executable to last about 76 milliseconds on my testing system, also after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options), which didn't yield a lower execution time.
+Pony has a bigger runtime, including garbage collection, which makes one run of the microbenchmark executable to last about 76 milliseconds on my testing system, also after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options), which didn't yield a lower execution time.
 
 See for example at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-design-philosophy):
 
