@@ -230,8 +230,8 @@ Then I continued with downloading the _ponyc_ compiler sources of about 94 MB (a
 ```
 $ git clone https://github.com/ponylang/ponyc.git
 ...
-$ ls lib/build-libs.cmake  # just check out this cmake script to build and install the vendored LLVM and support libraries
-$ cmake -DJOBS=6 -P lib/build-libs.cmake  # my cpu has 6 cores, so I build LLVM with all 6 of them to make this huge job run faster
+$ ls lib/build-libs.cmake  # just check out this script to build & install the vendored LLVM & support libraries
+$ cmake -DJOBS=6 -P lib/build-libs.cmake  # my cpu has 6 cores; I use them all to do this huge job faster
 ...
 $
 ```
