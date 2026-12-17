@@ -249,8 +249,9 @@ $ cmake --preset release \
 # build the compiler on 8 (performance) cores (hopefully): 
 $ cmake --build --preset release -j 8
 ...
-# run the compiler, runtime, and standard library tests (25 tests)
-# this will take a long time, but I think it's needed to make sure that the compiler will really work:
+# run the compiler, runtime, and standard library tests
+# this will take some time (over 20 minutes on my Intel 270K PLUS/32 GB system),
+# but I think it's needed to make sure that the compiler will really work:
 $ ctest --preset release -L ci-core --output-on-failure
 Test project /home/booser/scripts/Pony/ponyc/build/build_release
       Start  1: check-version
@@ -259,7 +260,23 @@ Test project /home/booser/scripts/Pony/ponyc/build/build_release
  2/25 Test  #2: libponyrt.tests .............................   Passed    5.78 sec
       Start  3: libponyc.tests
 ...
+25/25 Test #42: tracing-tests ...............................   Passed   11.25 sec
 
+100% tests passed, 0 tests failed out of 25
+
+Label Time Summary:
+ci-core     = 1381.58 sec*proc (25 tests)
+frontend    = 307.22 sec*proc (1 test)
+tracing     =  11.25 sec*proc (1 test)
+
+Total Test time (real) = 1381.60 sec
+$
+$ sudo cmake --install build/build_release  # install ponyc system-wide; mask any other ponyc version!!
+...
+$ ponyc --version  # make the version test again:
+0.78.2-c7a0a04 [release]
+Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64
+Defaults: pic=true
 $
 ```
 
