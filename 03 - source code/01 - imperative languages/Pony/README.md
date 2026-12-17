@@ -204,6 +204,44 @@ Then, I tried my luck to build a Pony compiler version with [Building ponyc from
 
 Also have a view into the GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
 
+I installed the clang compiler as the default package of Ubuntu 26.04.1 LTS:
+
+```
+$ sudo apt install clang
+...
+$ clang --version
+Ubuntu clang version 21.1.8 (6ubuntu1)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-21/bin
+$ cmake --version
+cmake version 4.2.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+$ python3 --version
+Python 3.14.4
+$ git --version  # have git ready to apply Pony’s LLVM patches
+git version 2.53.0
+$ 
+```
+
+Then I continued with downloading the _ponyc_ compiler sources of about 94 MB (as of 2026-12-17) into subdirectory _./ponyc_:
+
+```
+$ git clone https://github.com/ponylang/ponyc.git
+...
+$ ls lib/build-libs.cmake  # just check out this cmake script to build and install the vendored LLVM and support libraries
+$ cmake -DJOBS=6 -P lib/build-libs.cmake  # my cpu has 6 cores, so I build LLVM with all 6 of them to make this huge job run faster
+...
+$
+```
+
+
+
+
+
+
+
 tbd
 
 </br>
