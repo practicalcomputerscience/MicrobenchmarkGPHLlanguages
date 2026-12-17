@@ -183,7 +183,15 @@ Defaults: pic=true
 $ ponyc --cpu x86-64-v3  # build the microbenchmarking executable
 ...
 $ ./pony_bench  # ..and run it
-tbd
+Benchmark results will have their mean and median adjusted for overhead.
+You may disable this with --noadjust.
+
+Benchmark                                   mean            median   deviation  iterations
+Nothing                                     1 ns              1 ns      ±1.20%     5000000
+_Fib(5)                                    19 ns             19 ns      ±0.27%     3000000
+_Fib(10)                                  252 ns            252 ns      ±0.40%      500000
+_Fib(20)                                35538 ns          35522 ns      ±0.12%        5000
+_Timer (10000 ns)                        8189 ns           7712 ns     ±17.86%       10000
 $
 ```
 
@@ -198,22 +206,22 @@ Then, I tried my luck to build a Pony compiler version with [Building ponyc from
 
 Also have a view into the GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
 
-I installed the clang compiler as the default package of Ubuntu 26.04.1 LTS:
+I installed the clang compiler as the default package of Ubuntu 26 LTS:
 
 ```
 $ sudo apt install clang
 ...
 $ clang --version
-Ubuntu clang version 21.1.8 (6ubuntu1)
+Ubuntu clang version 23.0.0 (++20260707081847+70646dd3eda3-1~exp1~20260707082012.1709)
 Target: x86_64-pc-linux-gnu
 Thread model: posix
-InstalledDir: /usr/lib/llvm-21/bin
+InstalledDir: /usr/lib/llvm-23/bin
 $ cmake --version
 cmake version 4.2.3
 
 CMake suite maintained and supported by Kitware (kitware.com/cmake).
 $ python3 --version
-Python 3.14.4
+Python 3.12.3
 $ git --version  # have git ready to apply Pony’s LLVM patches
 git version 2.53.0
 $ 
