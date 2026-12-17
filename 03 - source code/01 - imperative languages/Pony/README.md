@@ -27,7 +27,7 @@ Table of contents:
 ## Pony, or how to master a difficult programming language in the age of _agentic coding_
 
 At first, that was in May 2025, I had to give up further development of the microbenchmark program in Pony,
-because I was not able to implement the user dialog as mentioned here: [Reading user input from the keyboard into a string.](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main#reading-user-input-from-the-keyboard-into-a-string)
+because I was not able to implement the user dialog at the terminal (console) as mentioned here: [Reading user input from the keyboard into a string.](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main#reading-user-input-from-the-keyboard-into-a-string)
 
 I was not able to properly read a user input as a string (in the end) from the keyboard, even after having invested a decent amount of time with searching it's open source code and it's examples.
 Back then, it was the only language I had to give up for maybe my own deficits.
