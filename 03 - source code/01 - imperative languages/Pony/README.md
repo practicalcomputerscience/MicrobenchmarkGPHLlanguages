@@ -16,7 +16,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
 - [Pony is a bit on the slow side of compiled languages](#pony-is-a-bit-on-the-slow-side-of-compiled-languages)
-- [Building a better Pony compiler for your target system for potentially much faster executables](#tbd)
+- [Building a better Pony compiler for your target system for potentially much faster executables](#building-a-better-pony-compiler-for-your-target-system-for-potentially-much-faster-executables)
 - [The development of Pony has been influenced by Rust](#the-development-of-pony-has-been-influenced-by-rust)
 
 </br>
@@ -101,7 +101,7 @@ with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_
 
 </br>
 
-Also beware of chapter [Building a better Pony compiler for your target system for potentially much faster executables](tbd) below.
+Also beware of chapter [Building a better Pony compiler for your target system for potentially much faster executables](#building-a-better-pony-compiler-for-your-target-system-for-potentially-much-faster-executables) below.
 
 </br>
 
@@ -183,7 +183,7 @@ $ ponyc --version  # have a version check
 0.78.2-c7a0a04 [release]
 Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64
 Defaults: pic=true
-$ ponyc --cpu x86-64-v3  # build the microbenchmarking executable
+$ ponyc --cpu x86-64-v3  # build the official microbenchmarking executable
 ...
 $ ./pony_bench  # ..and run it
 Benchmark results will have their mean and median adjusted for overhead.
