@@ -190,7 +190,7 @@ $
 </br>
 
 > [!NOTE]
-> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with 32 GB of system memory (or more) only.
+> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with 32 GB of system memory (or more).
 
 Then, I tried my luck to build a Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/), an idea I got from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
 
