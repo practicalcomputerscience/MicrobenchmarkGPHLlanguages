@@ -164,8 +164,8 @@ actor Main
         // C++: strtol(answer_str.c_str(), &endptr, 10), with endptr reported as the number of characters consumed.
         // strtol first skips leading whitespace and an optional '+'; do the same.
         // me: this is redundant; there's no specific need to replicate
-        // C++'s strtol() (Interprets an integer value in a byte string pointed to by str) function here.
-        // White char's are anyway not accepted below:
+        //     C++'s strtol() (Interprets an integer value in a byte string pointed to by str) function here.
+        //     White char's are anyway not accepted below:
         while answer_str.size() > 0 do
           let first_char: U8 = try answer_str(0)? else U8(0) end
           if (first_char == ' ') or (first_char == '\t') then
@@ -335,10 +335,10 @@ actor Main
     """
     Read one line from stdin (fd 0), without the trailing newline, mirroring C++'s std::getline(std::cin, answer_str).
     A trailing carriage return is also dropped.
-    me: this is not needed here:
-    On end-of-file before any character was read, return "y" so that the default answers are accepted
-    instead of spinning forever on EOF the way the C++ program would.
     """
+    // me: this is not needed here:
+    //     On end-of-file before any character was read, return "y" so that the default answers are accepted
+    //     instead of spinning forever on EOF the way the C++ program would.
     let line: String iso   = recover String end
     var buf: Array[U8] iso = recover Array[U8].init(0, 1) end
     var saw_newline: Bool  = false
