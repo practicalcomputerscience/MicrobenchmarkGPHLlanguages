@@ -112,13 +112,23 @@ Result for the mean execution time could be for example 92, 76 and 88 millisecon
 
 ### Pony is a bit on the slower side of compiled languages
 
-Pony has a bigger runtime, including garbage collection, which makes here one executable run about 76 milliseconds.
+Pony has a bigger runtime, including garbage collection, which makes one executable run to last about 76 milliseconds, even after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options).
 
-See at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-design-philosophy):
+See for example at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-design-philosophy):
 
 > Correctness comes first. Incorrectness is simply not allowed. It’s pointless to get stuff done if you can’t guarantee the result is correct.
 >
 > Performance is second. Runtime speed is more important than everything except correctness.
+
+</br>
+
+### The development of Pony has been influence by Rust
+
+There are a couple of references to [Rust](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Rust#rust) in Pony's official documentation:
+
+> Occasionally, someone looking at Pony for the first time will be coming from a Rust background and wonder how the two languages compare. Thankfully, we have a few existing resources!
+
+from [Community Resource Highlight](https://www.ponylang.io/blog/2023/12/last-week-in-pony---december-17-2023/?h=rust#community-resource-highlight), December 17, 2023
 
 </br>
 
