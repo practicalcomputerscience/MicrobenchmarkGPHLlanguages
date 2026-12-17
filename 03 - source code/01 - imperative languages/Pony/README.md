@@ -234,7 +234,7 @@ $ ls lib/build-libs.cmake  # just check out this script to build and install the
 # 
 # my cpu has 6 performance cores; I try to use all of them to do this huge job faster
 # also here, I apply switch x86-64-v3 to make also the ponyc compiler, and not only my microbenchmark executable,
-# fast and decently portable, plus I'm using -O3 level optimizations (Google's AI ideas):
+# fast and decently portable, plus I'm using -O3 level optimizations (Google AI's ideas):
 $ cmake -DJOBS=6 \
 -DCMAKE_C_FLAGS="-O3 -march=x86-64-v3" \
 -DCMAKE_CXX_FLAGS="-O3 -march=x86-64-v3" \
