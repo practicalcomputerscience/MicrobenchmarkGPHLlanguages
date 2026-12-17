@@ -249,8 +249,9 @@ $ cmake --preset release \
 # build the compiler on 8 (performance) cores (hopefully): 
 $ cmake --build --preset release -j 8
 ...
-# run the compiler, runtime, and standard library tests (25 tests): this will take a long time!
-$ time ctest --preset release -L ci-core --output-on-failure
+# run the compiler, runtime, and standard library tests (25 tests)
+# this will take a long time, but I think it's needed to make sure that the compiler will really work:
+$ ctest --preset release -L ci-core --output-on-failure
 Test project /home/booser/scripts/Pony/ponyc/build/build_release
       Start  1: check-version
  1/25 Test  #1: check-version ...............................   Passed    0.00 sec
