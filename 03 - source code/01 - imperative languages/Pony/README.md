@@ -17,6 +17,8 @@ Table of contents:
 - [Pony, or how to master a difficult programming language in the age of _agentic coding_](#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding)
 - [Installation tips](#installation-tips)
 - [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
+- [Pony is a bit on the slow side of compiled languages](#pony-is-a-bit-on-the-slower-side-of-compiled-languages)
+- [The development of Pony has been influenced by Rust](#the-development-of-pony-has-been-influenced-by-rust)
 
 </br>
 
@@ -66,9 +68,9 @@ This was my only prompt in OpenCode (v2.4.3) interactively, which I recommend fo
 
 Muse Ember 1.1 and OpenCode have done this job in 9m 10s with 89081.4 tok/s, and in one run only.
 
-Then I did some fine-tuning, also to make the source code more idiomatic (from my point of view), though the initially built executable worked correctly if a Pony installation was present on the target system.
+Then I did some fine-tuning, also to make the source code more idiomatic (from my point of view), though the initially built executable worked correctly if compiled for good portability with this compiler switch: _$ ponyc --cpu x86-64-v3_
 
-So, compile with _$ ponyc --cpu x86-64-v3_ for a wider range of modern cpu's. Using this compiler switch doesn't hurt execution speed according to my (little) tests.
+Using this switch doesn't hurt execution speed according to my (little) tests.
 
 </br>
 
@@ -102,19 +104,63 @@ with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_
 
 ## Reading user input from the keyboard into a string in Pony
 
-tbd
+As as 2026-12-17, this is the final version of a re-usable **user defined function** to read user input at the terminal until he presses the [ENTER] key into a string for further processing. This function is called two times from the (one) _env_ Environment.
+
+Later, Google AI did some modest simplification of an already simplified version of mine, based on OpenCodes's and Meta's Muse Ember 1.1 original version (which works fine!), and which I retained in a [block comment](./random_bitstring_and_flexible_password_generator.pony):
+
+```
+  fun box read_line_as_string(): String val =>
+    """
+    Read one line from stdin (fd 0), without the trailing newline or carriage return.
+    """
+    recover val
+      let line = String(99)  // 99 instead of 64 (Google) like in the other restricted implementations
+      let buf = Array[U8].init(0, 1)
+
+      while true do
+        let n = @read(0, buf.cpointer(), 1)
+        if n <= 0 then
+          break
+        end
+
+        try
+          let b = buf(0)?
+          if b == '\n' then
+            break
+          end
+          line.push(b)
+        else
+          break
+        end
+      end
+
+      try
+        if (line.size() > 0) and (line(line.size() - 1)? == '\r') then
+          line.pop()?
+        end
+      end
+
+      line
+    end
+```
+
+Calling this function looks like this for example:
+
+```
+      env.out.write("\nPassword of " + n_char.string() + " printable chars OK? 'y' or another integer number >= 8: ")
+      env.out.flush()  // this flushing is absolutely needed here!
+      var answer_str: String val = read_line_as_string()  // safe stdin, like getline in C++ in its own user defined function
+```
 
 </br>
 
-When doing execution time measurements, I noticed great variance between all three batches with command: _sudo perf stat -r 20 ./random_streams_for_perf_stats_
-
-Result for the mean execution time could be for example 92, 76 and 88 milliseconds.
+Without the help of AI coding, I would have never been able to find a working Pony implementation of the microbenchmark program!
 
 </br>
 
-### Pony is a bit on the slower side of compiled languages
+### Pony is a bit on the slow side of compiled languages
 
-Pony has a bigger runtime, including garbage collection, which makes one executable run to last about 76 milliseconds, even after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options).
+Pony has a bigger runtime, including garbage collection, which makes one run of the executable to last about 76 milliseconds on the testing system, even after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options).
 
 See for example at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-design-philosophy):
 
@@ -122,9 +168,16 @@ See for example at [Pony’s Design Philosophy](https://www.ponylang.io/#ponys-d
 >
 > Performance is second. Runtime speed is more important than everything except correctness.
 
+tbd1: running PonyBench
+
+- on pre-compiled ponyc
+- on own compiled ponyc with LLVM v23 
+
+tbd2: own compilation of ponyc from sources: https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/
+
 </br>
 
-### The development of Pony has been influence by Rust
+### The development of Pony has been influenced by Rust
 
 There are a couple of references to [Rust](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Rust#rust) in Pony's official documentation:
 
