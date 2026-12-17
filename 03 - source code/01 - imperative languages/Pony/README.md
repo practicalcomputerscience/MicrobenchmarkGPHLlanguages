@@ -294,7 +294,7 @@ Defaults: pic=true
 $ 
 ```
 
-My own microbenchmark from the precompiled ponyc version (on the 270K PLUS development system with Ubuntu 26 LTS):
+My own microbenchmark, **built with the precompiled ponyc** version (on the 270K PLUS development system with Ubuntu 26 LTS):
 
 ```
 $ time ./random_streams_for_perf_stats 
