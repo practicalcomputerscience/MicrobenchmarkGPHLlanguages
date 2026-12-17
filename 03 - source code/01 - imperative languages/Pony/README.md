@@ -16,6 +16,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
 - [Pony is a bit on the slow side of compiled languages](#pony-is-a-bit-on-the-slow-side-of-compiled-languages)
+- [Building a better Pony compiler for your target system for potentially much faster executables](#tbd)
 - [The development of Pony has been influenced by Rust](#the-development-of-pony-has-been-influenced-by-rust)
 
 </br>
@@ -95,8 +96,12 @@ However, the usual way is to follow official instruction from [Installing Pony](
 
 </br>
 
-By the way: expect some higher compilation times of your source code (even without the _--fat-lto_ optimization switch, which doesn't have an effect here according to my tests);
+By the way: expect some higher compilation times (C++ based!) of your source code (even without the _--fat-lto_ optimization switch, which doesn't have an effect here according to my tests);
 with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_and_flexible_password_generator.pony) it's about 10 seconds on my testing system.
+
+</br>
+
+Also beware of chapter [Building a better Pony compiler for your target system for potentially much faster executables](tbd) below.
 
 </br>
 
@@ -156,7 +161,7 @@ Without the help of AI coding, I would have never been able to find a working Po
 
 </br>
 
-### Pony is a bit on the slow side of compiled languages
+### Pony is a bit on the slow side of compiled languages (out-of-the-box)
 
 Pony has a bigger runtime, including garbage collection, which makes one run of the microbenchmark executable to last about 76 milliseconds on my testing system, also after some experimentation, including playing with [Runtime Options](https://www.ponylang.io/use/compiler/runtime-options/?h=runtime#runtime-options), which didn't yield a lower execution time.
 
@@ -195,14 +200,17 @@ $
 
 </br>
 
-> [!NOTE]
-> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with 32 GB of system memory (or more).
+### Building a better Pony compiler for your target system for potentially much faster executables
 
-Then, I tried my luck to build a Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/), an idea I got from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
+> [!NOTE]
+> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with 32 GB of system memory.
+
+Since Pony is advertised tbd,
+I tried my luck to build a Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/), an idea I got from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
 
 > The pre-built Pony packages are quite conservative with the optimizations they apply. To get the best performance, you should build your compiler from source. By default, Pony will then take advantage of any features of your CPU like AVX/AVX2.
 
-Also have a view into the GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
+You may also have a view into this GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
 
 I installed the clang compiler as the default package of Ubuntu 26 LTS:
 
@@ -230,8 +238,8 @@ Then I continued with downloading the _ponyc_ compiler sources of about 94 MB (a
 ```
 $ git clone https://github.com/ponylang/ponyc.git
 ...
-$ cd ponyc
-$ ls lib/build-libs.cmake  # just check out this script to build and install the vendored LLVM and support libraries
+$ cd ponyc  # change into the downloaded sources
+$ ls lib/build-libs.cmake  # just check out this script, a script to build and install the vendored LLVM and support libraries
 # 
 # my cpu has 8 performance cores; I try to use all of these to do this big job fast
 # I apply switch x86-64-v3 to make also the ponyc compiler, and not only my microbenchmark executable,
@@ -271,16 +279,73 @@ tracing     =  11.25 sec*proc (1 test)
 
 Total Test time (real) = 1381.60 sec
 $
-$ sudo cmake --install build/build_release  # install ponyc system-wide; mask any other ponyc version!!
+$ sudo cmake --install build/build_release  # install ponyc system-wide
 ...
-$ ponyc --version  # make the version test again:
-0.78.2-c7a0a04 [release]
-Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64
+$
+<close this terminal and re-open a new one to make sure that only the new ponyc version is active from now on!>
+$ which ponyc
+/usr/local/bin/ponyc  # this is the new DIY version
+$ ponyc --version
+0.78.2-0c9724df1 [release]  # this is a different ponyc version!
+Compiled with: LLVM 23.1.7 -- Clang-23.0.0-x86_64
 Defaults: pic=true
+$ 
+```
+
+My own microbenchmark from the precompiled ponyc version (on the 270K PLUS system with Ubuntu 26 LTS):
+
+```
+$ time ./random_streams_for_perf_stats 
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+real	0m0.073s
+user	0m0.030s
+sys	0m0.008s
 $
 ```
 
-tbd
+Now, the same for my microbenchmark executable built with the Do-It-Yourself (DIY) ponyc version (on the same system; I do this now naively!):
+
+```
+$ time ./random_streams_for_perf_stats_DIY 
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+real	0m0.015s
+user	0m0.028s
+sys	0m0.009s
+$
+```
+
+Bingo!
+
+Now the same for official microbenchmark program _pony_bench.pony_ with the DIY-ponyc compiler:
+
+```
+$ ./pony_bench_DIY
+Benchmark results will have their mean and median adjusted for overhead.
+You may disable this with --noadjust.
+
+Benchmark                                   mean            median   deviation  iterations
+Nothing                                    -1 ns             -1 ns      ±0.36%     5000000
+Warning: Adjustment for overhead has resulted in negative values.
+_Fib(5)                                    18 ns             18 ns      ±0.19%     3000000
+_Fib(10)                                  254 ns            256 ns      ±1.66%      500000
+_Fib(20)                                35504 ns          35496 ns      ±0.07%        5000
+_Timer (10000 ns)                        4791 ns           4883 ns      ±7.38%       30000
+$
+```
+
+The only visible effect here is that the __Timer (10000 ns)_ time has been cut from 8189 nanoseconds to 4791 nanoseconds (for mean), so by around -41%.
+
+Portability on my usual testing system? tbd
+
+For my own microbenchmark, the effect of a more system targeted Pony compiler version is substantial with a reduction of execution time by roughly tbd% on my usual testing system (so not only on this development system).
 
 </br>
 
