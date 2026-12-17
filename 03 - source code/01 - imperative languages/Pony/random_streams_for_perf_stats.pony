@@ -58,17 +58,19 @@ actor Main
   new create(env: Env) =>
     var main_return_val: I32 = 0
 
-    var x: Array[USize] iso = recover Array[USize].init(0, upper_limit) end
+    // var x: Array[USize] iso = recover Array[USize].init(0, upper_limit) end
+    // 2026-12-17: same like bits_x + bits_hex
+    var x: Array[USize] ref = Array[USize].init(0, upper_limit)
 
     let rand = Rand()
     try x(0)? = rand.int[USize](m - 1) + 1 end  // int: a random integer in [0, n)
     // https://stdlib.ponylang.io/src/random/random/#L-0-143
 
-    var bits_x: String iso = recover String(m1) end
+    var bits_x: String ref = String(m1)  // Google AI from: var bits_x: String iso = recover String(m1) end
     var bits_x_str: String val = ""
     var byte_nbr: USize = 0
 
-    var bits_hex: String iso = recover String(k250) end
+    var bits_hex: String ref = String(k250)  // Google AI
     var bits_hex_str: String val = ""
 
     env.out.print("\ngenerating a random bit stream...")
