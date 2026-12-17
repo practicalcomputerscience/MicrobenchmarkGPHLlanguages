@@ -212,6 +212,8 @@ I tried my luck to build a Pony compiler version with [Building ponyc from Sourc
 
 You may also have a view into this GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
 
+</br>
+
 I installed the clang compiler as the default package of Ubuntu 26 LTS:
 
 ```
@@ -261,7 +263,7 @@ $ cmake --build --preset release -j 8
 # this will take some time (over 20 minutes on my Intel 270K PLUS/32 GB system),
 # but I think it's needed to make sure that the compiler will really work:
 $ ctest --preset release -L ci-core --output-on-failure
-Test project /home/booser/scripts/Pony/ponyc/build/build_release
+Test project ~/scripts/Pony/ponyc/build/build_release
       Start  1: check-version
  1/25 Test  #1: check-version ...............................   Passed    0.00 sec
       Start  2: libponyrt.tests
