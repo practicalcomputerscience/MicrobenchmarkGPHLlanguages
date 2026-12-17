@@ -232,12 +232,13 @@ Then I continued with downloading the _ponyc_ compiler sources of about 94 MB (a
 ```
 $ git clone https://github.com/ponylang/ponyc.git
 ...
+$ cd ponyc
 $ ls lib/build-libs.cmake  # just check out this script to build and install the vendored LLVM and support libraries
 # 
-# my cpu has 6 performance cores; I try to use all of them to do this huge job faster
+# my cpu has 8 performance cores; I try to use all of them to do this huge job faster
 # also here, I apply switch x86-64-v3 to make also the ponyc compiler, and not only my microbenchmark executable,
 # fast and decently portable, plus I apply -O3 level optimizations (Google AI's ideas):
-$ cmake -DJOBS=6 \
+$ cmake -DJOBS=8 \
 -DCMAKE_C_FLAGS="-O3 -march=x86-64-v3" \
 -DCMAKE_CXX_FLAGS="-O3 -march=x86-64-v3" \
 -P lib/build-libs.cmake
