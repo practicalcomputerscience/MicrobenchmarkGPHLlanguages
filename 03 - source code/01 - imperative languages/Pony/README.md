@@ -395,7 +395,7 @@ $
 
 </br>
 
-So, how much faster is my own microbenchmark executable now, compiled with the DIY ponyc compiler version? It performs like this now: 
+So, how much faster is my own microbenchmark executable, compiled with the DIY ponyc compiler version? It performs like this now: 
 
 ```
 $ sudo perf stat -r 20 ./random_streams_for_perf_stats
