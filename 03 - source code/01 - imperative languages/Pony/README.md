@@ -307,7 +307,7 @@ sys	0m0.008s
 $
 ```
 
-Now, the same run for my own microbenchmark executable built with the Do-It-Yourself (DIY) ponyc version (on the same system; I do this now naively!):
+Here's the same run of my own microbenchmark executable built with the Do-It-Yourself (DIY) ponyc version (on the same Linux system; I do this now naively!):
 
 ```
 $ time ./random_streams_for_perf_stats_DIY 
@@ -341,7 +341,7 @@ _Timer (10000 ns)                        4791 ns           4883 ns      ±7.38% 
 $
 ```
 
-The only visible effect to me is that the __Timer (10000 ns)_ time has been cut from 8189 nanoseconds to 4791 nanoseconds (for mean), so by around -41%.
+Here, the only visible effect to me is that the __Timer (10000 ns)_ time has been cut from 8189 nanoseconds to 4791 nanoseconds (for mean), so by around -41%.
 
 </br>
 
