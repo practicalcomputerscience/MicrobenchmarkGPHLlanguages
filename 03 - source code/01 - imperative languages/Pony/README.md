@@ -98,7 +98,7 @@ with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_
 
 </br>
 
-Also beware of chapter [Building a better Pony compiler for your target system for potentially much faster executables](#building-a-better-pony-compiler-for-your-target-system-for-potentially-much-faster-executables) below.
+Also beware of chapter [Building a better Pony compiler for potentially much faster executables](#building-a-better-pony-compiler-for-potentially-much-faster-executables) below.
 
 </br>
 
