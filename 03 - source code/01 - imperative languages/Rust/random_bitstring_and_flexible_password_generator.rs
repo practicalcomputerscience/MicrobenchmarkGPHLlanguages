@@ -3,10 +3,16 @@
 // 2025-05-07/08/17/19/22/31, 2025-07-19, 2025-12-13: see below
 // 2026-06-14: refactored from char_set to pattern (for regular expressions)
 // 2026-06-18: define print_re and alnum_re, use a one-liner with_special_chars to set pattern
+// 2026-12-18: this header comment block refined
 //
 //
-// make on Ubuntu 24 LTS: ../Rust$ cargo new random_bitstring_and_flexible_password_generator
+// make on Ubuntu 24 LTS: make this only once:
+//                        ../Rust$ cargo new random_bitstring_and_flexible_password_generator
 //                        ../Rust$ cd random_bitstring_and_flexible_password_generator
+//
+//                        copy random_streams_for_perf_stats.rs as main.rs into subdir ./random_streams_for_perf_stats/src
+//
+//                        make this after every source code change:
 //                        ../Rust$ cargo build
 // run on Ubuntu 24 LTS:  ../Rust$ ./target/debug/random_bitstring_and_flexible_password_generator
 //
@@ -19,8 +25,8 @@
 // [dependencies] --> add in the Cargo.toml:
 //    rand = "0.9.1"
 //    rand_chacha = "0.9.0"
-//    radix_fmt = "1"
-//    string-builder = "0.2.0"
+//    radix_fmt = "1"           # not needed in rustc 1.100.1 (20ddd0171 2026-11-25)
+//    string-builder = "0.2.0"  # not needed in rustc 1.100.1 (20ddd0171 2026-11-25)
 //    regex = "1.12.4"
 //
 //

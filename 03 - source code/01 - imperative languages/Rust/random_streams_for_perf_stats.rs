@@ -1,9 +1,17 @@
 // random_streams_for_perf_stats.rs
 //
-// 2025-05-31, 2025-12-13: see below
+// 2025-05-31
+// 2025-12-13: see below
+// 2026-12-18: this header comment block refined
 //
-// make on Ubuntu 24 LTS: ../Rust$ cargo new random_streams_for_perf_stats
+//
+// make on Ubuntu 24 LTS: make this only once:
+//                        ../Rust$ cargo new random_streams_for_perf_stats
 //                        ../Rust$ cd random_streams_for_perf_stats
+//
+//                        copy random_streams_for_perf_stats.rs as main.rs into subdir ./random_streams_for_perf_stats/src
+//
+//                        make this after every source code change:
 //                        ../Rust$ cargo build
 // run on Ubuntu 24 LTS:  ../Rust$ ./target/debug/random_streams_for_perf_stats
 //
@@ -13,10 +21,10 @@
 //                                                             $ sudo perf stat -r 20 ./target/release/random_streams_for_perf_stats
 //
 //
-// [dependencies] --> add:
+// [dependencies] --> add in the Cargo.toml:
 //    rand = "0.9.1"
 //    rand_chacha = "0.9.0"
-//    radix_fmt = "1"
+//    radix_fmt = "1"        # not needed in rustc 1.100.1 (20ddd0171 2026-11-25)
 //
 // $ rustc -V -v
 // rustc 1.92.0 (ded5c06cf 2025-12-08)
