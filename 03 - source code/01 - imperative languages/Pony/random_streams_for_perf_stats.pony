@@ -13,7 +13,7 @@ build on Ubuntu 24 LTS: make a dedicated project directory and save this source 
                         $ ponyc --cpu x86-64-v3  # compile with this switch for better portability
 
 run on Ubuntu 24 LTS:   $ ./random_streams_for_perf_stats
-                        ($ time ./random_streams_for_perf_stats => real	0m0.072s  # precompiled ponyc v.0.78.2)
+                        ($ time ./random_streams_for_perf_stats => real	0m0.072s  # precompiled ponyc v.0.78.2
                         $ time ./random_streams_for_perf_stats => real	0m0.015s  # Do-It-Yourself ponyc v.0.78.2
 
 
