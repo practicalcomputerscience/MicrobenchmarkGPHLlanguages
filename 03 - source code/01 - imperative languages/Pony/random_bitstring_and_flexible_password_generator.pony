@@ -4,8 +4,11 @@ random_bitstring_and_flexible_password_generator.pony
 2026-12-15
 2026-12-17: additional output flushing is needed here (but not in random_streams_for_perf_stats.pony)
             user defined function read_line_as_string() refactored by Google AI.
-2026-12-18: compiled with faster, Do-It-Yourself (DIY) ponyc version (no source code change)
-            another env.out.flush() added for better portability
+2026-12-18: - compiled with faster, Do-It-Yourself (DIY) ponyc version
+            - another env.out.flush() added for better portability
+            - just calling Rand() gets you always the same random seed of: x: U64 = 5489, y: U64 = 0
+              at https://github.com/ponylang/ponyc/blob/main/packages/random/xoroshiro.pony#L22 !!
+              So, I use Pony's advice to seed it with Time.now()
 
 
 build on Ubuntu 24 LTS: $ make a dedicated project directory and save this source code file there:
@@ -42,6 +45,8 @@ User defined function read_line_as_string() has been later been simplified by Go
 use "files"
 use "random"
 use iregex = "iregex"
+use "time"  // 2026-12-18: using Time.now() as a seed for the default PRNG:
+            //             https://github.com/ponylang/ponyc/blob/main/packages/random/random.pony#L12
 
 // Synchronous stdin input (fd 0), one byte at a time, as C++'s getline() does.
 // this is for reading user input at the terminal:
@@ -82,7 +87,8 @@ actor Main
     // iso:     reference capability – read and write uniqueness
     // recover: removes the reference capability of a variable
 
-    let rand = Rand()
+    (let sec, let nsec) = Time.now()        // 2026-12-18
+    let rand = Rand(sec.u64(), nsec.u64())  // 2026-12-18
     try x(0)? = rand.int[USize](m - 1) + 1 end  // int: a random integer in [0, n)
     // https://stdlib.ponylang.io/src/random/random/#L-0-143
 

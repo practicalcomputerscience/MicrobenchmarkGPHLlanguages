@@ -2,8 +2,11 @@
 random_streams_for_perf_stats.pony
 
 2026-12-14
-2026-12-18: compiled with faster, Do-It-Yourself (DIY) ponyc version (no source code change)
-            another env.out.flush() added for better portability
+2026-12-18: - compiled with faster, Do-It-Yourself (DIY) ponyc version
+            - another env.out.flush() added for better portability
+            - just calling Rand() gets you always the same random seed of: x: U64 = 5489, y: U64 = 0
+              at https://github.com/ponylang/ponyc/blob/main/packages/random/xoroshiro.pony#L22 !!
+              So, I use Pony's advice to seed it with Time.now()
 
 
 build on Ubuntu 24 LTS: make a dedicated project directory and save this source code file there:
@@ -40,7 +43,8 @@ specifically, the very hard part to read user input from the keyboard into a str
 
 use "files"
 use "random"
-
+use "time"  // 2026-12-18: using Time.now() as a seed for the default PRNG:
+            //             https://github.com/ponylang/ponyc/blob/main/packages/random/random.pony#L12 
 
 actor Main
   let upper_limit: USize = 62501  // for exactly 1M binary digits; let means the variable can only be assigned once.
@@ -62,7 +66,8 @@ actor Main
     // 2026-12-17: same like bits_x + bits_hex
     var x: Array[USize] ref = Array[USize].init(0, upper_limit)
 
-    let rand = Rand()
+    (let sec, let nsec) = Time.now()        // 2026-12-18
+    let rand = Rand(sec.u64(), nsec.u64())  // 2026-12-18
     try x(0)? = rand.int[USize](m - 1) + 1 end  // int: a random integer in [0, n)
     // https://stdlib.ponylang.io/src/random/random/#L-0-143
 
