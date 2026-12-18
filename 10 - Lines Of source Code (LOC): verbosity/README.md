@@ -131,8 +131,8 @@ COBOL (GnuCOBOL)  | 357 | compiled, very mature language: lots of definitions ne
 Inko              | 230 | compiled, very young language: lots of user-defined functions needed; also a construct is used to avoid repeated, individual access to array elements with _x.get(i).or_panic_ and _x.get(i - 1).or_panic_ | 2026-08-17
 Modula-2 (GNU)    | 230 | compiled, very mature language: some user-defined functions needed | 2026-07-18
 Eiffel (Liberty)  | 220 | compiled, very mature language: some user-defined functions needed; since programs are collections of classes, this is causing some formal overhead | 2026-06-18
+Pony              | 218 | compiled, young language which is still in the making: some user-defined functions needed | 2026-12-18
 Oberon (OBC)      | 217 | interpreted, very mature language: some user-defined functions needed | 2026-07-16
-Pony              | 217 | compiled, young language which is still in the making: some user-defined functions needed | 2026-12-18
 Ada (GNAT)        | 215 | compiled, very mature language: lots of declarations and type definitions; still keeping the low level character copying from little strings into the big strings for performance reasons | 2026-08-17
 Forth (Gforth)    | 214 | interpreted, very mature language: lots of user-defined functions needed | 2026-07-09
 Mercury           | 208 | compiled, mature language: lots of user-defined functions needed | 2026-10-08
