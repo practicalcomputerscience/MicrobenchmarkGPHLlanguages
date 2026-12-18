@@ -6,6 +6,8 @@ https://github.com/ponylang/ponyc
 
 Wikipedia: https://en.wikipedia.org/wiki/Pony_(programming_language)
 
+Original [language presentation](https://www.doc.ic.ac.uk/~scd/Pony-WG2.16.pdf) (PDF) from 2015.
+
 ---
 
 Table of contents:
