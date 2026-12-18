@@ -3,7 +3,7 @@ random_streams_for_perf_stats.pony
 
 2026-12-14
 2026-12-18: compiled with faster, Do-It-Yourself (DIY) ponyc version (no source code change)
-            another env.out.flush() for better portability
+            another env.out.flush() added for better portability
 
 
 build on Ubuntu 24 LTS: make a dedicated project directory and save this source code file there:
