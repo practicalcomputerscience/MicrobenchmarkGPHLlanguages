@@ -1,7 +1,3 @@
-2026-12-15: work in progress
-
-</br>
-
 # Pony
 
 https://www.ponylang.io/
@@ -17,6 +13,7 @@ Table of contents:
 - [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
 - [Pony is a bit on the slow side of compiled languages (out-of-the-box)](#pony-is-a-bit-on-the-slow-side-of-compiled-languages-out-of-the-box)
 - [Building a better Pony compiler for your target system for potentially much faster executables](#building-a-better-pony-compiler-for-your-target-system-for-potentially-much-faster-executables)
+- [Using a Do-It-Yourself (DIY) ponyc version on a different target system](#tbd)
 - [The development of Pony has been influenced by Rust](#the-development-of-pony-has-been-influenced-by-rust)
 
 </br>
@@ -261,7 +258,7 @@ $ cmake --build --preset release -j 8
 ...
 # run the compiler, runtime, and standard library tests
 # this will take some time (over 20 minutes on my Intel 270K PLUS/32 GB system),
-# but I think it's needed to make sure that the compiler will really work:
+# but I think it's beneficial to make sure that the compiler will really work:
 $ ctest --preset release -L ci-core --output-on-failure
 Test project ~/scripts/Pony/ponyc/build/build_release
       Start  1: check-version
@@ -280,7 +277,6 @@ frontend    = 307.22 sec*proc (1 test)
 tracing     =  11.25 sec*proc (1 test)
 
 Total Test time (real) = 1381.60 sec
-$
 $ sudo cmake --install build/build_release  # install ponyc system-wide
 ...
 $
@@ -346,9 +342,88 @@ $
 
 The only visible effect here is that the __Timer (10000 ns)_ time has been cut from 8189 nanoseconds to 4791 nanoseconds (for mean), so by around -41%.
 
-Portability on my usual testing system? tbd
+</br>
 
-For my own microbenchmark, the effect of a more system targeted Pony compiler version is substantial with a reduction of execution time by roughly tbd% on my usual testing system (so not only on this development system).
+### Using a Do-It-Yourself (DIY) ponyc version on a different target system
+
+This question naturally comes up now:
+
+- what about using the just built DIY ponyc version on a different target system?
+
+It should be possible when copying from one (modern) Linux system to another. Do this:
+
+- on the source machine, that is the development machine with just the compiled sources, compress the complete development subdirectory _./ponyc_
+- I just did this manually with the GUI and got a zip file named _ponyc.zip_ with a size of 3.1 GB
+- after some experimentation, I noticed that an installation on a different target system needs resources from different places of the original directory tree; so, I guess this is just the simplest way of copying and installation
+- copy _ponyc.zip_ to the target machine (here my usual testing system), and there **replicate** the directory structure of the source machine. With me, it's the same target root directory: _$HOME/scripts/Pony/_
+- there, unzip _ponyc.zip_ and change into newly created directory _$HOME/scripts/Pony/ponyc_ (or whatever your directory tree looks like..)
+- from there, you could also run the (core) tests again to make sure that the DIY ponyc version also works there as expected:
+
+```
+$ ctest --preset release -L ci-core --output-on-failure
+...
+25/25 Test #42: tracing-tests ...............................   Passed   15.02 sec
+
+100% tests passed, 0 tests failed out of 25
+
+Label Time Summary:
+ci-core     = 1830.55 sec*proc (25 tests)
+frontend    = 411.72 sec*proc (1 test)
+tracing     =  15.02 sec*proc (1 test)
+
+Total Test time (real) = 1830.56 sec
+$
+```
+
+Everything should now be ready for a system-wide installation (as the easiest way). Just repeat the instructions as given above:
+
+```
+$ sudo cmake --install build/build_release  # install ponyc system-wide
+...
+$
+<in the ~/.bashrc file, retire the old ponyc path>
+<close this terminal and re-open a new one to make sure that only the new, system-wide ponyc version is active from now on!>
+$ which ponyc
+/usr/local/bin/ponyc  # this is the new DIY version
+$ ponyc --version
+0.78.2-0c9724df1 [release]  # this is the right ponyc version
+Compiled with: LLVM 23.1.7 -- Clang-23.0.0-x86_64
+Defaults: pic=true
+$ 
+```
+
+</br>
+
+So, how much faster is my own microbenchmark executable now, compiled with the DIY ponyc compiler version? It performs like this now: 
+
+```
+$ sudo perf stat -r 20 ./random_streams_for_perf_stats
+...
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+ Performance counter stats for './random_streams_for_perf_stats' (20 runs):
+
+                82      context-switches                 #   3828.1 cs/sec  cs_per_second       ( +-  4.39% )
+                 3      cpu-migrations                   #    140.1 migrations/sec  migrations_per_second  ( +- 28.73% )
+             4,013      page-faults                      # 187342.9 faults/sec  page_faults_per_second  ( +-  0.01% )
+             21.42 msec task-clock                       #      1.4 CPUs  CPUs_utilized         ( +-  3.74% )
+            53,887      branch-misses                    #      0.1 %  branch_miss_rate         ( +-  3.99% )  (70.81%)
+        39,474,819      branches                         #   1842.8 M/sec  branch_frequency     ( +-  5.09% )  (89.95%)
+        95,408,004      cpu-cycles                       #      4.5 GHz  cycles_frequency       ( +-  3.81% )  (86.77%)
+       203,086,277      instructions                     #      2.1 instructions  insn_per_cycle  ( +-  4.04% )  (91.19%)
+                        TopdownL1                        #     13.8 %  tma_backend_bound      
+                                                         #      9.3 %  tma_bad_speculation      ( +-  0.84% )  (88.19%)
+                                                         #     29.3 %  tma_frontend_bound       ( +-  6.36% )  (91.31%)
+                                                         #     47.6 %  tma_retiring             ( +-  4.01% )  (96.65%)
+
+       0.014817600 +- 0.000192415 seconds time elapsed  ( +-  1.30% )
+
+$
+```
+
+A new execution time of about 14.8 milliseconds (best out of three batches) means a reduction of about -80%!
 
 </br>
 
