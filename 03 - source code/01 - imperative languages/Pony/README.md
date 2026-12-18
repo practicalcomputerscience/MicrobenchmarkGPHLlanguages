@@ -324,7 +324,7 @@ $
 
 Bingo!
 
-Now a test run of the official microbenchmark program _pony_bench.pony_ built with the DIY-ponyc compiler:
+Now a test run of the official microbenchmark program _pony_bench.pony_, built with the DIY ponyc compiler:
 
 ```
 $ ./pony_bench_DIY
@@ -351,14 +351,14 @@ This question naturally comes up now:
 
 - what about using the just built DIY ponyc version on a different target system?
 
-It should be possible when copying from one (modern) Linux system to another. Do this:
+It should be possible when copying a DIY ponyc compiler version from one (modern) Linux system to another. Do this:
 
-- on the source machine, that is the development machine with just the compiled sources, compress the complete development subdirectory _./ponyc_
-- I just did this manually with the GUI and got a zip file named _ponyc.zip_ with a size of 3.1 GB
-- after some experimentation, I noticed that an installation on a different target system needs resources from different places of the original directory tree; so, I guess this is just the simplest way of copying and installation
-- copy _ponyc.zip_ to the target machine (here my usual testing system), and there **replicate** the directory structure of the source machine. With me, it's the same target root directory: _$HOME/scripts/Pony/_
+- on the source machine, that is the development machine with the DIY compiled sources, compress the complete development subdirectory _./ponyc_
+- I did this manually with the GUI and got a zip file named _ponyc.zip_ with a size of 3.1 GB
+- after some experimentation, I noticed that an installation on a different target system needs resources from different locations of the original directory tree; so, I guess this is just the simplest way of copying and installation
+- copy _ponyc.zip_ to the target machine (here my usual testing system), and there **replicate** the directory structure of the source machine; with me, it's the same target root directory: _$HOME/scripts/Pony/_
 - there, unzip _ponyc.zip_ and change into newly created directory _$HOME/scripts/Pony/ponyc_ (or whatever your directory tree looks like..)
-- from there, you could also run the (core) tests again to make sure that the DIY ponyc version also works there as expected:
+- from there, you could also run the (core) tests again to make sure that the DIY ponyc version also works on the new target system as expected:
 
 ```
 $ ctest --preset release -L ci-core --output-on-failure
