@@ -4,6 +4,8 @@ https://www.ponylang.io/ (*)
 
 https://github.com/ponylang/ponyc
 
+Wikipedia: https://en.wikipedia.org/wiki/Pony_(programming_language)
+
 ---
 
 Table of contents:
