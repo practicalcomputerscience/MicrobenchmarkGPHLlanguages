@@ -4,7 +4,7 @@ https://www.rust-lang.org/
 
 <br/>
 
-I installed and shortly tested Rust in Ubuntu 24 LTS like this:
+I installed and shortly tested the Rust compiler version in Ubuntu 24 LTS like this:
 
 ```
 $ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
