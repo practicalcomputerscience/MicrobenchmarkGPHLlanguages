@@ -6,15 +6,15 @@ https://www.rust-lang.org/
 
 Table of contents:
 
-- [Installation tips](#)
-- [Static linking in Rust](#)
-- [Criticism of Rust](#)
-- [Praise for Rust](#)
-- [Kani for program verification](#)
+- [Installation tips](#installation-tips)
+- [Static linking in Rust](#static-linking-in-rust)
+- [Criticism of Rust](#criticism-of-rust)
+- [Praise for Rust](#praise-for-rust)
+- [Kani for program verification](#kani-for-program-verification)
 
 <br/>
 
---
+---
 
 ## Installation tips
 
@@ -132,11 +132,11 @@ CBMC 6.11.0
 $
 ```
 
-Let's see naively how the "speed part" of the microbenchmark program is doing (with Kani default settings and on another system with version rustc 1.100.1 (20ddd0171 2026-11-25) already):
+Let's see naively how the "speed part" of the microbenchmark program is doing (with Kani default settings, and running on another system with newer version rustc 1.100.1 (20ddd0171 2026-11-25)):
 
 ```
-$ cd ./random_streams_for_perf_stats/src
-$ cargo kani  # run kani on the project, not the single source code file main.rs: https://model-checking.github.io/kani/usage.html
+$ cd ./random_streams_for_perf_stats  # run kani on the project, ..
+$ cargo kani  # ..not the single source code file main.rs: https://model-checking.github.io/kani/usage.html
 Kani Rust Verifier 0.68.0 (cargo plugin)
 CBMC 6.11.0
    Compiling libc v0.2.191
