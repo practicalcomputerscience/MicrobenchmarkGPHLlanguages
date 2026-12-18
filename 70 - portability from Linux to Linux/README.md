@@ -6,6 +6,13 @@ You can have a view on the dependencies of a Linux executable with the [ldd](htt
 
 <br/>
 
+> [!TIP]
+> Right from start of this project, I should have given the portability question of generated executables a much higher priority than I actually did.
+
+With some language implementations, I was (much) later practically forced to change working source code, or at least compilation switches, to provide better portability from my development and testing system to another (modern) Linux system.
+
+<br/>
+
 Read this language list correctly:
 
 - all programs compiled and linked from these languages have a decent chance to run "out-of-the-box" on another, arbitrary ("basic") Linux machine, that is the target system, with maybe only some few, installations of basic components, or with the help of some static linking at the source system, sometimes as partly static linking:
