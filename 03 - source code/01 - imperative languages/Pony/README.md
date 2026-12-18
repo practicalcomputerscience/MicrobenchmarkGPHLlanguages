@@ -292,7 +292,7 @@ Defaults: pic=true
 $ 
 ```
 
-My own microbenchmark, **built with the precompiled ponyc** version (on the 270K PLUS development system with Ubuntu 26 LTS):
+My own microbenchmark, built with the precompiled ponyc version (on the 270K PLUS cpu development system with Ubuntu 26 LTS), runs like this:
 
 ```
 $ time ./random_streams_for_perf_stats 
@@ -307,7 +307,7 @@ sys	0m0.008s
 $
 ```
 
-Now, the same for my microbenchmark executable built with the Do-It-Yourself (DIY) ponyc version (on the same system; I do this now naively!):
+Now, the same run for the executable built with the Do-It-Yourself (DIY) ponyc version (on the same system; I do this now naively!):
 
 ```
 $ time ./random_streams_for_perf_stats_DIY 
@@ -324,7 +324,7 @@ $
 
 Bingo!
 
-Now the same for official microbenchmark program _pony_bench.pony_ with the DIY-ponyc compiler:
+Now a test run of the official microbenchmark program _pony_bench.pony_ built with the DIY-ponyc compiler:
 
 ```
 $ ./pony_bench_DIY
@@ -341,7 +341,7 @@ _Timer (10000 ns)                        4791 ns           4883 ns      ±7.38% 
 $
 ```
 
-The only visible effect here is that the __Timer (10000 ns)_ time has been cut from 8189 nanoseconds to 4791 nanoseconds (for mean), so by around -41%.
+The only visible effect to me is that the __Timer (10000 ns)_ time has been cut from 8189 nanoseconds to 4791 nanoseconds (for mean), so by around -41%.
 
 </br>
 
