@@ -3,6 +3,7 @@ random_streams_for_perf_stats.pony
 
 2026-12-14
 2026-12-18: compiled with faster, Do-It-Yourself (DIY) ponyc version (no source code change)
+            another env.out.flush() for better portability
 
 
 build on Ubuntu 24 LTS: make a dedicated project directory and save this source code file there:
@@ -74,7 +75,7 @@ actor Main
 
     env.out.print("\ngenerating a random bit stream...")
     // env.out.print() automatically appends a newline to the end of a string,
-    // which triggers an immediate flush in most terminal environments.
+    // which should trigger an immediate flush in most terminal environments.
 
     var i: USize = 1
     while i < upper_limit do
@@ -97,6 +98,8 @@ actor Main
 
       i = i + 1
     end
+
+    env.out.flush()  // 2026-12-18: this flushing is absolutely needed here!
 
 
     // Write bit stream to disk:
