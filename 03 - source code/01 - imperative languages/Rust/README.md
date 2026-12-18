@@ -7,9 +7,9 @@ https://www.rust-lang.org/
 I installed and shortly tested the Rust compiler version in Ubuntu 24 LTS like this:
 
 ```
-$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+$ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh  # download the Rust installer
 ...
-$ source "$HOME/.cargo/env"
+$ source "$HOME/.cargo/env"  # activate the Rust environment in the current shell
 $ rustc --version
 rustc 1.92.0 (ded5c06cf 2025-12-08)
 $
