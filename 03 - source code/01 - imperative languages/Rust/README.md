@@ -2,7 +2,21 @@
 
 https://www.rust-lang.org/
 
+---
+
+Table of contents:
+
+- [Installation tips](#)
+- [Static linking in Rust](#)
+- [Criticism of Rust](#)
+- [Praise for Rust](#)
+- [Kani for program verification](#)
+
 <br/>
+
+--
+
+## Installation tips
 
 I installed and shortly tested the Rust compiler version in Ubuntu 24 LTS like this:
 
@@ -98,6 +112,61 @@ https://bun.com/blog/bun-in-rust
 > A large percentage of bugs from that list are use-after-free, double-free, and "forgot to free" in an error path. In safe Rust, these are compiler errors and RAII-like automatic cleanup with _Drop_.
 
 RAII = Resource Acquisition Is Initialization
+
+<br/>
+
+## Kani for program verification
+
+Add-on, 2026-12-18
+
+Similar to good old [Spark](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Ada#spark-for-deductive-formal-program-verification), also Rust has now a tool for program verification: [The Kani Rust Verifier](https://model-checking.github.io/kani/getting-started.html)
+
+```
+$ cargo install --locked kani-verifier
+...
+$ cargo kani setup
+...
+$ kani --version
+Kani Rust Verifier 0.68.0 (standalone)
+CBMC 6.11.0
+$
+```
+
+Let's see naively how the "speed part" of the microbenchmark program is doing (with Kani default settings and on another system with version rustc 1.100.1 (20ddd0171 2026-11-25) already):
+
+```
+$ cd ./random_streams_for_perf_stats/src
+$ cargo kani  # run kani on the project, not the single source code file main.rs: https://model-checking.github.io/kani/usage.html
+Kani Rust Verifier 0.68.0 (cargo plugin)
+CBMC 6.11.0
+   Compiling libc v0.2.191
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.3.4
+   Compiling cfg-if v1.0.5
+warning: use of an unstable feature
+...
+Manual Harness Summary:
+No proof harnesses (functions with #[kani::proof]) were found to verify.
+$
+```
+
+The last line indicates that cargo compiled my project, but Kani did not verify anything, because my source code lacks things like these as shown in the official example:
+
+```
+// File: test.rs
+#[kani::proof]
+fn main() {
+    assert!(1 == 2);
+}
+```
+
+Actually, this is the end of this excursion, because working on source code file [random_streams_for_perf_stats.rs](./random_streams_for_perf_stats.rs) in a meaningful way would obviously mean to re-write it, something I won't do here.
+
+So, it's a similar situation as with Ada and Spark:
+
+> Since SPARK has additional aspects and does not support all Ada features, it's probably best practice to start a new project in SPARK, and not Ada, if using SPARK is anyway the final goal.
+
+from [SPARK: No Dynamic Checks or Defensive Code](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Ada#spark-no-dynamic-checks-or-defensive-code).
 
 <br/>
 
