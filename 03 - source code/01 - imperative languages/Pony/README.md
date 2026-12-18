@@ -307,7 +307,7 @@ sys	0m0.008s
 $
 ```
 
-Now, the same run for the executable built with the Do-It-Yourself (DIY) ponyc version (on the same system; I do this now naively!):
+Now, the same run for my own microbenchmark executable built with the Do-It-Yourself (DIY) ponyc version (on the same system; I do this now naively!):
 
 ```
 $ time ./random_streams_for_perf_stats_DIY 
