@@ -4,6 +4,7 @@ random_bitstring_and_flexible_password_generator.pony
 2026-12-15
 2026-12-17: additional output flushing is needed here (but not in random_streams_for_perf_stats.pony)
             user defined function read_line_as_string() refactored by Google AI.
+2026-12-18: compiled with faster, Do-It-Yourself (DIY) ponyc version (no source code change)
 
 
 build on Ubuntu 24 LTS: $ make a dedicated project directory and save this source code file there:
@@ -11,8 +12,7 @@ build on Ubuntu 24 LTS: $ make a dedicated project directory and save this sourc
                         $ cd ./random_bitstring_and_flexible_password_generator
 
                         do this after every source code change:
-                        $ ponyc --cpu x86-64-v3
-                        # compile with this switch for better portability; no slower executable!
+                        $ ponyc --cpu x86-64-v3  # compile with this switch for better portability
 
 run on Ubuntu 24 LTS:   $ ./random_bitstring_and_flexible_password_generator
 
@@ -22,10 +22,10 @@ Some originally notes left from Muse Ember 1.1:
   variable/field names with a lower-case letter.
 
 
-$ ponyc --version
-0.78.2-c7a0a04 [release]
-Compiled with: LLVM 23.1.3 -- Clang-21.1.8-x86_64
-Defaults: pic=true  # ..means that ponyc compiles programs into Position Independent Code (PIC) by default
+$ ponyc --version  # Do-It-Yourself (DIY) ponyc version, system-wide installation
+0.78.2-0c9724df1 [release]
+Compiled with: LLVM 23.1.7 -- Clang-23.0.0-x86_64
+Defaults: pic=true  # this means that ponyc compiles programs into Position Independent Code (PIC) by default
 $
 
 
