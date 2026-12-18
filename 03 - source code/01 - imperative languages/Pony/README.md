@@ -284,7 +284,8 @@ $
 $ sudo cmake --install build/build_release  # install ponyc system-wide
 ...
 $
-<close this terminal and re-open a new one to make sure that only the new ponyc version is active from now on!>
+<in the ~/.bashrc file, retire the old ponyc path>
+<close this terminal and re-open a new one to make sure that only the new, system-wide ponyc version is active from now on!>
 $ which ponyc
 /usr/local/bin/ponyc  # this is the new DIY version
 $ ponyc --version
