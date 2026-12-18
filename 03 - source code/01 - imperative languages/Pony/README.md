@@ -89,12 +89,12 @@ export PATH="$HOME/scripts/Pony/ponyc-x86-64-unknown-linux-ubuntu26.04/0.78.2-c7
 
 Activate the expanded configuration with _$ source ~/.bashrc_ before continuing.
 
-However, the usual way is to follow official instruction from [Installing Pony](https://github.com/ponylang/ponyc/blob/main/INSTALL.md).
+However, the usual way is to follow official instructions from [Installing Pony](https://github.com/ponylang/ponyc/blob/main/INSTALL.md).
 
 </br>
 
-By the way: expect some higher compilation times (C++ based!) of your source code (even without the _--fat-lto_ optimization switch, which doesn't have an effect here according to my tests);
-with [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_and_flexible_password_generator.pony) it's about 10 seconds on my testing system.
+By the way: expect some higher compilation times (Pony is C++ based!) of your source code (even without the _--fat-lto_ optimization switch, which doesn't have an effect here according to my tests);
+with program [random_bitstring_and_flexible_password_generator.pony](./random_bitstring_and_flexible_password_generator.pony) it's about 10 seconds on my testing system.
 
 </br>
 
@@ -202,7 +202,7 @@ $
 > [!NOTE]
 > Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with at least 32 GB of system memory.
 
-Since Pony is advertised as a "high-performance programming language" (*), and 76 milliseconds looks anyway a bit lame for a compiled, imperative language (also garbage collected Go needs about 14.2 milliseconds as of May 2026), I tried my luck to build my own Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/).
+Since Pony is advertised as a "high-performance programming language" (*), and 76 milliseconds looks anyway a bit lame for a compiled, imperative language (also garbage collected Go needs about 14.2 milliseconds as of May 2026), I tried my luck with building my own Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/).
 
 I got this idea from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
 
@@ -307,7 +307,7 @@ sys	0m0.008s
 $
 ```
 
-Here's the same run of my own microbenchmark executable built with the Do-It-Yourself (DIY) ponyc version (on the same Linux system; I do this now naively!):
+Here's the same run, but the executable being built with my Do-It-Yourself (DIY) ponyc version (on the same Linux system of course; I do this now naively):
 
 ```
 $ time ./random_streams_for_perf_stats_DIY 
