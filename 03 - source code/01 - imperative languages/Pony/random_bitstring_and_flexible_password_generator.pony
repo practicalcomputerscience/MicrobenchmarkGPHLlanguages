@@ -5,7 +5,7 @@ random_bitstring_and_flexible_password_generator.pony
 2026-12-17: additional output flushing is needed here (but not in random_streams_for_perf_stats.pony)
             user defined function read_line_as_string() refactored by Google AI.
 2026-12-18: compiled with faster, Do-It-Yourself (DIY) ponyc version (no source code change)
-            another env.out.flush() for better portability
+            another env.out.flush() added for better portability
 
 
 build on Ubuntu 24 LTS: $ make a dedicated project directory and save this source code file there:
