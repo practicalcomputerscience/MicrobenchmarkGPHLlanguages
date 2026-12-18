@@ -1,6 +1,6 @@
 # Pony
 
-https://www.ponylang.io/
+https://www.ponylang.io/ (*)
 
 https://github.com/ponylang/ponyc
 
@@ -12,8 +12,8 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [Reading user input from the keyboard into a string in Pony](#reading-user-input-from-the-keyboard-into-a-string-in-pony)
 - [Pony is a bit on the slow side of compiled languages (out-of-the-box)](#pony-is-a-bit-on-the-slow-side-of-compiled-languages-out-of-the-box)
-- [Building a better Pony compiler for your target system for potentially much faster executables](#building-a-better-pony-compiler-for-your-target-system-for-potentially-much-faster-executables)
-- [Using a Do-It-Yourself (DIY) ponyc version on a different target system](#tbd)
+- [Building a better Pony compiler for potentially much faster executables](#building-a-better-pony-compiler-for-potentially-much-faster-executables)
+- [Using a Do-It-Yourself (DIY) ponyc version on a different target system](#using-a-do-it-yourself-diy-ponyc-version-on-a-different-target-system)
 - [The development of Pony has been influenced by Rust](#the-development-of-pony-has-been-influenced-by-rust)
 
 </br>
@@ -197,21 +197,22 @@ $
 
 </br>
 
-### Building a better Pony compiler for your target system for potentially much faster executables
+### Building a better Pony compiler for potentially much faster executables
 
 > [!NOTE]
-> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with 32 GB of system memory.
+> Building the ponyc compiler from its sources is a demanding and memory hungry endeaver. I recommend to do this only on a (modern) (Linux) system with at least 32 GB of system memory.
 
-Since Pony is advertised tbd,
-I tried my luck to build a Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/), an idea I got from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
+Since Pony is advertised as a "high-performance programming language" (*), and 76 milliseconds looks anyway a bit lame for a compiled, imperative language (also garbage collected Go needs about 14.2 milliseconds as of May 2026), I tried my luck to build my own Pony compiler version with [Building ponyc from Source](https://www.ponylang.io/contribute/compiler/building-ponyc-from-source/).
+
+I got this idea from here: [Build from source](https://www.ponylang.io/use/performance/pony-performance-cheat-sheet/#build-from-source):
 
 > The pre-built Pony packages are quite conservative with the optimizations they apply. To get the best performance, you should build your compiler from source. By default, Pony will then take advantage of any features of your CPU like AVX/AVX2.
 
-You may also have a view into this GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
+You may also have a view into GitHub page [Building ponyc from source](https://github.com/ponylang/ponyc/blob/main/BUILD.md).
 
 </br>
 
-I installed the clang compiler as the default package of Ubuntu 26 LTS:
+I installed the clang compiler as the default package of Ubuntu 26 LTS on my other development system:
 
 ```
 $ sudo apt install clang
