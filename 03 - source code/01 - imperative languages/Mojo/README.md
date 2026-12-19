@@ -39,9 +39,9 @@ MLIR = [Multi-Level Intermediate Representation Overview](https://mlir.llvm.org/
 
 #### Error handling when writing to files
 
-With version 1.0.0b2, the following behavior can no longer be observed by me, or put differently: Mojo v.1.0.0 is now behaving like other programming languages. A code change here was not needed:
+With version 1.0.0b2, the following behavior can no longer be observed by me, or stated differently: Mojo v.1.0.0 is now behaving like other programming languages. A code change here was not needed:
 
-The _write_ function of Mojo, when writing to files, works differently as far as I can tell from testing other programming languages so far:
+- the _write_ function of Mojo, when writing to files, works differently as far as I can tell from testing other programming languages so far:
 
 ```
     try:
