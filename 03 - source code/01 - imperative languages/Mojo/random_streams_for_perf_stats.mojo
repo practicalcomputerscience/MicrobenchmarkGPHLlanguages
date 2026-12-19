@@ -5,14 +5,14 @@
 # 2026-12-19: refactored for Mojo v.1.3.0
 #
 #
-# build on Ubuntu 24 LTS: make this only once:
+# build on Ubuntu 24 LTS: do this only once:
 #                         # make a Mojo project in a virtual Pixi environment:
 #                         $ pixi init password_encryption -c https://conda.modular.com/max/ -c conda-forge
 #                         $ cd password_encryption
 #                         $ pixi add mojo  # install the Mojo package if not done yet
 #                         $ pixi shell  # change into a Pixi shell
 #
-#                         make this after every source code change inside the Pixi shell:
+#                         do this after every source code change inside the Pixi shell:
 #                         $ mojo build --mcpu=x86-64-v3 random_streams_for_perf_stats.mojo
 #                         # switch --mcpu=x86-64-v3 is for good portability
 #                         $ exit  # leave the Pixi shell after project work
