@@ -18,7 +18,8 @@
 #                         $ pixi shell  # change into a Pixi shell
 #
 #                         make this after every source code change inside the Pixi shell:
-#                         $ mojo build random_bitstring_and_flexible_password_generator.mojo
+#                         $ mojo build --mcpu=x86-64-v3 random_bitstring_and_flexible_password_generator.mojo
+#                         # switch --mcpu=x86-64-v3 is for good portability
 #                         $ exit  # leave the Pixi shell after project work
 #
 # run on Ubuntu 24 LTS:   $ ./random_bitstring_and_flexible_password_generator  # execution doesn't need a Pixi shell

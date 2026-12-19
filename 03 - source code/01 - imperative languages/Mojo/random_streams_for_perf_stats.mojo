@@ -13,7 +13,8 @@
 #                         $ pixi shell  # change into a Pixi shell
 #
 #                         make this after every source code change inside the Pixi shell:
-#                         $ mojo build random_streams_for_perf_stats.mojo
+#                         $ mojo build --mcpu=x86-64-v3 random_streams_for_perf_stats.mojo
+#                         # switch --mcpu=x86-64-v3 is for good portability
 #                         $ exit  # leave the Pixi shell after project work
 #
 # run on Ubuntu 24 LTS:   $ sudo perf stat -r 20 ./random_streams_for_perf_stats  # execution doesn't need a Pixi shell
