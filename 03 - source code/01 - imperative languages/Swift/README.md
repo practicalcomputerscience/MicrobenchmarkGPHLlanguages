@@ -100,4 +100,22 @@ $
 
 <br/>
 
+#### Out of the box Swift doesn't provide good portability
+
+Unless one compiles with activated _--static-swift-stdlib_ switch in the project directory like this:
+
+```
+$ swift build -c release --static-swift-stdlib
+...
+$
+```
+
+..the portability of a Swift executable isn't good.
+
+However, at [Mojo](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Mojo#out-of-the-box-mojo-doesnt-provide-good-portability) I've provided an idea how to make a little "script for shipping" to another (modern) Linux system (in case one doesn't want to build statically).
+
+tbd
+
+<br/>
+
 ##_end
