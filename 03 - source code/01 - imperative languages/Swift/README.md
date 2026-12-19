@@ -12,17 +12,44 @@ Or put differently: why is Apple's Swift (finally) [open source](https://github.
 
 <br/>
 
-NS = [NeXTSTEP](https://www.linkedin.com/posts/mansi-tanna15_swift-xcode-iosdevelopment-share-7222941614715883520-Tic7/)
+NS = [NeXTSTEP](https://www.linkedin.com/posts/mansi-tanna15_swift-xcode-iosdevelopment-share-7222941614715883520-Tic7/):
 
 > The NS prefix is seen in many foundational classes from the Objective-C era, such as NSString, NSArray, and NSObject. Even though Swift introduces its own native types (like String), you'll often interact with NS-prefixed classes when bridging between Swift and Objective-C or using certain APIs.
 
 ---
 
+Table of contents:
+
+- [Installation tips](#installation-tips)
+- [On string padding in Swift](#on-string-padding-in-swift)
+- [Static linking in Swift for better portability](#static-linking-in-swift-for-better-portability)
+
 <br/>
+
+---
 
 ## Installation tips
 
-Command _$ swift build -c release_ is not compiling to a standalone executable for Linux. The compiled program depends on one **shared library** (_libswiftCore_) at least, which is provided if Swift is installed on the target machine.
+> [!IMPORTANT]
+> Command _$ swift build -c release_ is not compiling to a real standalone executable for Linux!
+
+The compiled program depends on one **shared library** (_libswiftCore_) at least, which is provided if Swift is installed on the target machine.
+
+You may install Swift on Linux with [Install Swift via Swiftly](https://www.swift.org/install/linux/). Then do:
+
+```
+$ 
+$ mkdir random_streams_for_perf_stats
+$ cd random_streams_for_perf_stats
+$ swift package init --name random_streams_for_perf_stats --type executable
+$ swift build -c release
+$ ./.build/x86_64-unknown-linux-gnu/release/random_streams_for_perf_stats
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+$
+```
 
 <br/>
 
@@ -53,11 +80,11 @@ for i in 1..<END {
 
 <br/>
 
-### Static linking in Swift
+## Static linking in Swift for better portability
 
-Static linking with bulding into another subdirectory can be done like this for example: _$ swift build -c release --build-path ./stat_linking --static-swift-stdlib_.
+Static linking with bulding into a subdirectory can be done like this for example: _$ swift build -c release --build-path ./stat_linking --static-swift-stdlib_.
 
-Switch _--static-swift-stdlib_ only links the Swift Standard Library statically! So, the ldd command will still show some external dependencies:
+Switch _--static-swift-stdlib_ only links the Swift Standard Library statically. So, the ldd command will still show some external dependencies:
 
 ```
 $ ldd ./stat_linking/x86_64-unknown-linux-gnu/release/random_streams_for_perf_stats
@@ -70,9 +97,9 @@ $ ldd ./stat_linking/x86_64-unknown-linux-gnu/release/random_streams_for_perf_st
 $
 ```
 
-Though, their number is drastically reduced (from 20 down to 6).
+However, their number is drastically reduced (here from 20 down to 6).
 
-"Statically linking" builds a program with about -10% less execution time (at 32°C ambient temperature as of 2026-06-29!):
+"Statically linking" builds a program with about -10% less execution time (at 32°C ambient temperature as of 2026-06-29):
 
 ```
 $ multitime -n 10 ./stat_linking/x86_64-unknown-linux-gnu/release/random_streams_for_perf_stats
@@ -100,21 +127,8 @@ $
 
 <br/>
 
-#### Out of the box Swift doesn't provide good portability
-
-Unless one compiles with activated _--static-swift-stdlib_ switch in the project directory like this:
-
-```
-$ swift build -c release --static-swift-stdlib
-...
-$
-```
-
-..the portability of a Swift executable isn't good.
-
-However, at [Mojo](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Mojo#out-of-the-box-mojo-doesnt-provide-good-portability) I've provided an idea how to make a little "script for shipping" to another (modern) Linux system (in case one doesn't want to build statically).
-
-tbd
+But more importantly, "statically linking" allows to build a Swift executable with good portability to another (modern) Linux system without any Swift installation.
+It's apparently also the easiest way to run a Swift executable on another Linux system (with unknown configuration).
 
 <br/>
 
