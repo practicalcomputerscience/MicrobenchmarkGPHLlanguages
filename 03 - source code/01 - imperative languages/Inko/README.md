@@ -11,6 +11,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [LLVM's Polly loop optimizer](#llvms-polly-loop-optimizer)
 - [Regular expressions in Inko](#regular-expressions-in-inko)
+- [Progress at Inko](#progress-at-inko)
 
 <br/>
 
@@ -20,12 +21,12 @@ Table of contents:
 
 Things got much easier with Inko version 0.19.1 compared to the version that I used before in this language in the making, which was version 0.18.1.
 
-I installed Inko version 0.19.1 like this, leaning to chapter _**From source**_ and starting with the latest release tarball: https://docs.inko-lang.org/manual/latest/setup/installation/ (*)
+I installed Inko version 0.22.0 like this (as of December 2026), leaning to chapter _**From source**_ and starting with the latest release tarball: https://docs.inko-lang.org/manual/latest/setup/installation/ (*)
 
 Version numbers can be looked up from here (as of 2026-12-19): https://github.com/inko-lang/inko/tags, or in the [News](https://inko-lang.org/news/)
 
 ```
-$ VER='0.19.1'
+$ VER='0.22.0'
 $ mkdir $VER
 $ curl https://releases.inko-lang.org/$VER.tar.gz -o $VER.tar.gz
 $ tar -C $VER -xf $VER.tar.gz
@@ -38,7 +39,7 @@ $ make
 $ sudo make install
 ...
 $ inko --version
-inko 0.19.1
+inko 0.22.0
 $
 ```
 
@@ -54,13 +55,13 @@ $
 
 ```
 $ llvm-config --version
-21.1.7
+21.1.8
 $
 ```
 
 <br/>
 
-In a different, and somehow "clean" Ubuntu 26 LTS system, I installed LLVM version 21 like this from scratch:
+In a different, and somehow "clean" Ubuntu 26 LTS system, I installed LLVM version 21 like this from scratch (as of December 2026):
 
 ```
 $ wget https://apt.llvm.org/llvm.sh
@@ -135,6 +136,10 @@ Voilà!
 
 <br/>
 
+Alternatively, and specifically in case of an existing and older Inko version, you could also start with the ivm first, [The cross-platform Inko version manager](https://codeberg.org/inko-lang/ivm).
+
+<br/>
+
 #### Regular expressions in Inko
 
 At the moment, Inko doesn't support natively regular expressions. There has been package: [Inko Regex](https://github.com/dusty-phillips/inko-regex/tree/main#inko-regex), which is also listed here (as of 2026-06-06): https://inko-lang.org/packages/
@@ -150,6 +155,36 @@ $
 Well, the _Inko Regex_ package hasn't been updated for 3 years now.
 
 So, I will leave current program [random_bitstring_and_flexible_password_generator.inko](./random_bitstring_and_flexible_password_generator.inko) as it is now, and won't refactor it for using regular expressions.
+
+<br/>
+
+#### Progress at Inko
+
+Maybe also due to progress of Rust, Inko apparently made real progress over the last 1 1/2 years:
+
+```
+$ time ./random_streams_for_perf_stats_v0.19.1
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+real	0m0.079s
+user	0m0.081s
+sys	0m0.004s
+$ time ./random_streams_for_perf_stats_v0.22.0
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+real	0m0.060s
+user	0m0.055s
+sys	0m0.094s
+$
+```
+
+So, I'm now officially listing Inko in version 0.22.0 (as of December 2026).
 
 <br/>
 
