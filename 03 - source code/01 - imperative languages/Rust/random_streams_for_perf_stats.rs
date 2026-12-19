@@ -5,13 +5,13 @@
 // 2026-12-18: this header comment block refined
 //
 //
-// make on Ubuntu 24 LTS: make this only once:
+// make on Ubuntu 24 LTS: do this only once:
 //                        ../Rust$ cargo new random_streams_for_perf_stats
 //                        ../Rust$ cd random_streams_for_perf_stats
 //
 //                        copy random_streams_for_perf_stats.rs as main.rs into subdir ./random_streams_for_perf_stats/src
 //
-//                        make this after every source code change:
+//                        do this after every source code change:
 //                        ../Rust$ cargo build
 // run on Ubuntu 24 LTS:  ../Rust$ ./target/debug/random_streams_for_perf_stats
 //
