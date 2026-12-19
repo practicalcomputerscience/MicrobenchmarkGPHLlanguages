@@ -18,6 +18,8 @@ Table of contents:
 
 <br/>
 
+---
+
 ### Admiran
 
 [Admiran](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell/Miranda/Admiran#admiran), a very young [Miranda](#miranda) derivative for compilation doesn't yet support exception handling in a user program as of October 2026.
