@@ -3,14 +3,13 @@
 https://mojolang.org/
 
 > [!WARNING]
-> Beware that Mojo is a language still under heavy development!
+> Beware that Mojo is a language still under heavy development! (even as of December 2026)
 
 I had a little and working Mojo program from October 2024 (which tapped into the _buffer_ package: https://docs.modular.com/mojo/stdlib/buffer/), which was no longer working with an upgraded Mojo version of March 2025!
 
-2026-05-27: refactored for Mojo version >= 1.0.0: let's see how stable things have become...
+2026-05-27: refactored for Mojo version >= 1.0.0
 
-2026-12-19: refactored for Mojo version 1.3.0, including an up-to-date installation guide: let's see how stable things have become...
-Anyway, the executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) runs now substantially faster at around 12 milliseconds! (was around 22 ms before)
+2026-12-19: refactored for Mojo version 1.3.0, including an up-to-date installation guide. The executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) runs now substantially faster at around 12 milliseconds! (was around 22 ms before)
 
 ---
 
@@ -18,7 +17,7 @@ Table of contents:
 
 - [Idea of Mojo](#idea-of-mojo)
 - [Error handling when writing to files](#error-handling-when-writing-to-files)
-- [Installation tips: Mojo as a Python package in a virtual Python environment](#tbd)
+- [Installation tips: Mojo as a Python package in a virtual Python environment](#installation-tips-mojo-as-a-pixi-package-in-a-virtual-pixi-environment)
 - [Upgrading the Mojo version](#upgrading-the-mojo-version)
 - [Regular expressions in Mojo](#regular-expressions-in-mojo)
 
@@ -60,8 +59,7 @@ Even when the access permissions of target file named _file_bits_x_ have been se
 
 ## Installation tips: Mojo as a Pixi package in a virtual Pixi environment
 
-Same like [Swift](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Swift#installation-tips),
-the compiled program depends on one shared library (_libKGENCompilerRTShared_) at least, which is provided if Mojo is installed on the target machine. 
+Mojo executables usually depend on a couple of shared libraries, which are at best provided if Mojo is also installed on the target machine.
 
 <br/>
 
