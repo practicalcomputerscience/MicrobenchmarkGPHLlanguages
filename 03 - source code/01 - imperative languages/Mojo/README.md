@@ -81,9 +81,9 @@ $ pixi run mojo --version  # just a version check
 Mojo 1.3.0 (421b1046)
 $ pixi shell  # change into a Pixi shell
 # build the executable with switch --mcpu=x86-64-v3 for good portability:
-(random_streams_for_perf_stats) <user>:~/scripts/Mojo/random_streams_for_perf_stats$ mojo build --mcpu=x86-64-v3 random_streams_for_perf_stats.mojo
+(password_encryption) <user>:~/scripts/Mojo/random_streams_for_perf_stats$ mojo build --mcpu=x86-64-v3 random_streams_for_perf_stats.mojo
 ...
-(random_streams_for_perf_stats) <user>:~/scripts/Mojo/random_streams_for_perf_stats$ exit  # leave the Pixi shell after project work
+(password_encryption) <user>:~/scripts/Mojo/random_streams_for_perf_stats$ exit  # leave the Pixi shell after project work
 $
 ```
 
