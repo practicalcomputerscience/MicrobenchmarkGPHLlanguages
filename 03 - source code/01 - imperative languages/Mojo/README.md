@@ -20,7 +20,7 @@ Table of contents:
 - [Installation tips: Mojo as a Python package in a virtual Python environment](#installation-tips-mojo-as-a-pixi-package-in-a-virtual-pixi-environment)
 - [Upgrading the Mojo version](#upgrading-the-mojo-version)
 - [Regular expressions in Mojo](#regular-expressions-in-mojo)
-- [Out of the box Mojo doesn't provide good portability](#tbd)
+- [Out of the box Mojo doesn't provide good portability](#out-of-the-box-mojo-doesnt-provide-good-portability)
 
 <br/>
 
@@ -141,7 +141,7 @@ However, I've decided against using them to stay conservative here, and so I sti
 
 #### Out of the box Mojo doesn't provide good portability
 
-See for example the numerous shared libraries (_~.so_ files) for Mojo executable _random_bitstring_and_flexible_password_generator_, which are being stored in project directory
+See for example the numerous shared libraries (_~.so_ files) for Mojo executable _random_bitstring_and_flexible_password_generator_, which are being stored in the hidden project directory
 _./password_encryption/.pixi/envs/default/lib/_:
 
 ```
