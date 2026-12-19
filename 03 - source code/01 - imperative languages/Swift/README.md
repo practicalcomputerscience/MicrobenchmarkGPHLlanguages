@@ -127,7 +127,7 @@ $
 
 <br/>
 
-But more importantly, "statically linking" allows to build a Swift executable with good portability to another (modern) Linux system without any Swift installation.
+But more importantly, "statically linking" allows to build a Swift executable with better portability to another (modern) Linux system, a Linux system without any Swift installation.
 It's apparently also the easiest way to run a Swift executable on another Linux system (with unknown configuration).
 
 <br/>
