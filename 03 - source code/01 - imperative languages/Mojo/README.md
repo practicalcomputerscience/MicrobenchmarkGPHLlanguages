@@ -125,7 +125,7 @@ As of 2026-05-28, it looks like that Mojo (still) hasn't implemented its own reg
 - [mojo‑regex](https://github.com/msaelices/mojo-regex), or
 - experimental [EmberRegex](https://github.com/bgreni/EmberRegex)
 
-However, I've decided against using them to stay conservative here, and still stick to this simple string based and proven solution:
+However, I've decided against using them to stay conservative here, and so I stick to this simple and proven string based solution:
 
 ```
     var char_set: String = ""
