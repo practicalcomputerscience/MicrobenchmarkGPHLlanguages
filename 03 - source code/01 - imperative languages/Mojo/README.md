@@ -160,8 +160,7 @@ $ ldd ./random_bitstring_and_flexible_password_generator
 $
 ```
 
-However, Google AI was so friendly to make me a little script to pack everything together into one directory,
-which can then be zipped and shipped to another (modern) Linux system without any Mojo installation:
+However, Google AI was so friendly to make me a little script to pack everything together into one "shipping directory":
 
 ```
 $ mkdir -p random_streams_for_perf_stats_dist/lib
@@ -177,7 +176,7 @@ $ ldd random_streams_for_perf_stats_dist/random_streams_for_perf_stats  # a litt
 $
 ``` 
 
-Now "shipping directory" _./random_streams_for_perf_stats_dist_ can be more safely copied to another (modern) Linux system.
+Now "shipping directory" _./random_streams_for_perf_stats_dist_ can be zipped and then more optimistically copied to another (modern) Linux system for execution.
 
 <br/>
 
