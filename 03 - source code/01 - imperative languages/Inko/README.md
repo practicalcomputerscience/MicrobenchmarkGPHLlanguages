@@ -136,7 +136,9 @@ Voilà!
 
 <br/>
 
-Alternatively, and specifically in case of an existing and older Inko version, you could also start with the ivm first, [The cross-platform Inko version manager](https://codeberg.org/inko-lang/ivm).
+Alternatively, and specifically in case of an existing and older Inko version, you may start with the ivm **first**, [The cross-platform Inko version manager](https://codeberg.org/inko-lang/ivm).
+
+However, I was not able to use this tool successfully. I guess the reason is that I always installed the _inko_ compiler as root user: _$ sudo make install_, and when just installing the _ivm_ it apparently lacks root rights.
 
 <br/>
 
