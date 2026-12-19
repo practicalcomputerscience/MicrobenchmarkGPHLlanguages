@@ -32,7 +32,7 @@ $ curl https://releases.inko-lang.org/$VER.tar.gz -o $VER.tar.gz
 $ tar -C $VER -xf $VER.tar.gz
 $ cd $VER
 # this build job may terminate easily with an error if no suitable and complete version of LLVM, including development tools, can be found:
-$ cargo build --release
+$ cargo build --release -v
 ...
 $ make
 ...
@@ -85,10 +85,10 @@ In case of LLVM related troubles, you may also have a view at [LLVM compiler inf
 
 ### LLVM's Polly loop optimizer
 
-When running command _$ cargo build --release_, it may happen that LLVM's Polly loop optimizer is missing:
+When running command _$ cargo build --release -v_, it may happen that LLVM's Polly loop optimizer is missing:
 
 ```
-$ cargo build --release
+$ cargo build --release -v
 ...
 error: could not find native static library `Polly`, perhaps an -L flag is missing?
 ...
@@ -109,7 +109,7 @@ $
 ```
 $ cargo clean  # clear the cargo cache
      Removed 723 files, 219.0MiB total
-$ cargo build --release  # restart the build
+$ cargo build --release -v  # restart the build
    Compiling libc v0.2.185
    Compiling cfg-if v1.0.4
    Compiling find-msvc-tools v0.1.9
@@ -160,7 +160,7 @@ So, I will leave current program [random_bitstring_and_flexible_password_generat
 
 #### Progress at Inko
 
-Maybe also due to progress of Rust, Inko apparently made real progress over the last 1 1/2 years:
+Inko apparently made real progress over the last 1 1/2 years:
 
 ```
 $ time ./random_streams_for_perf_stats_v0.19.1
