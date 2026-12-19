@@ -14,8 +14,8 @@
 #                                    $ sudo perf stat -r 20 ./build/release/random_streams_for_perf_stats
 #
 #
-# $ inko --version
-# inko 0.19.1
+# $ inko --version  # December 2026
+# inko 0.22.0
 # $
 
 
