@@ -9,7 +9,7 @@ I had a little and working Mojo program from October 2024 (which tapped into the
 
 2026-05-27: refactored for Mojo version >= 1.0.0
 
-2026-12-19: refactored for Mojo version 1.3.0, including an up-to-date installation guide. The executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) runs now substantially faster at around 12 milliseconds! (was around 22 ms before)
+2026-12-19: refactored for Mojo version >= 1.3.0, including up-to-date installation and portability guides. The executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) now runs substantially faster at around 12 milliseconds! (was around 22 ms before)
 
 ---
 
@@ -20,6 +20,7 @@ Table of contents:
 - [Installation tips: Mojo as a Python package in a virtual Python environment](#installation-tips-mojo-as-a-pixi-package-in-a-virtual-pixi-environment)
 - [Upgrading the Mojo version](#upgrading-the-mojo-version)
 - [Regular expressions in Mojo](#regular-expressions-in-mojo)
+- [Out of the box Mojo doesn't provide good portability](#tbd)
 
 <br/>
 
@@ -71,13 +72,13 @@ Add-on, 2026-12-19, since things have really changed at Mojo in the last 1 1/2 y
 $ curl -fsSL https://pixi.sh/install.sh | sh
 ...
 $ source ~/.bashrc  # activate the pixi command
-$ uv --version
-uv 0.14.0 (x86_64-unknown-linux-gnu)
+$ pixi --version
+pixi 0.61.0
 $ pixi init password_encryption -c https://conda.modular.com/max/ -c conda-forge  # make a Mojo project in a virtual Pixi environment
 $ cd password_encryption  # a ~.toml file should already be present in this Mojo project
 $ pixi add mojo  # install the Mojo package
 ✔ Added mojo >=1.3.0,<2  # as of December 2026
-$ pixi run mojo --version  # just a version check
+$ pixi run mojo --version  # just a mojo version check
 Mojo 1.3.0 (421b1046)
 $ pixi shell  # change into a Pixi shell
 # build the executable with switch --mcpu=x86-64-v3 for good portability (doesn't hurt execution speed here):
@@ -89,39 +90,42 @@ $
 
 <br/>
 
-Here's the relationship of Pixi and Python:
+Here's the relationship between Pixi and Python:
 
 - Pixi can install both Conda and PyPI (Python Package Index) dependencies
-- Pixi's PyPI integration uses [uv]()’s package-management technology
+- Pixi's PyPI integration uses [uv](https://docs.astral.sh/uv/)’s package-management technology
 
 <br/>
 
 #### Upgrading the Mojo version
 
-In this still very young programming language, a language upgrade may be advisable from time to time. Do this in the Pixi shell:
+In this still young programming language, a language upgrade may be advisable from time to time. Do this in the Pixi shell:
 
 ```
-$ pixi
-$ pixi upgrade
+$ pixi shell  # change into a Pixi shell
+... $ pixi upgrade  # do this only in a directory with an existing pixi.toml file
 ...
   ~ C mojo            0.26.3.0.dev2026042305 release  ->  1.0.0b2.dev2026052706 release
   ~ C mojo-compiler   0.26.3.0.dev2026042305 release  ->  1.0.0b2.dev2026052706 release
   ~ C mojo-python     0.26.3.0.dev2026042305 release  ->  1.0.0b2.dev2026052706 release
-$ pixi run mojo --version
+... $ pixi run mojo --version
 Mojo 1.0.0b2.dev2026052706 (83444c6d)
+... $ exit  # leave the Pixi shell if you want
 $
 ```
+
+Beware that the content of the _**pixi.toml**_ of a Mojo project may put constraints on your upgrade path. So, you may first check and modify its content.
 
 <br/>
 
 #### Regular expressions in Mojo
 
-As of 2026-05-28, it looks like that Mojo (still) hasn't implemented its own regular‑expression engine. So for now, only 3rd party libraries, including [Python's re library](https://docs.python.org/3/library/re.html), can be used, like for example:
+As of 2026-05-28, it looks like that Mojo (still) hasn't implemented its own regular‑expression engine. So for now only 3rd party libraries, including [Python's re library](https://docs.python.org/3/library/re.html), can be used, like for example:
 
 - [mojo‑regex](https://github.com/msaelices/mojo-regex), or
 - experimental [EmberRegex](https://github.com/bgreni/EmberRegex)
 
-However, and also after the [mojo-stringbuilder](#mojo-string-builder) experience, I've decided against using them, and still stick to this simple string based and proven solution:
+However, I've decided against using them to stay conservative here, and still stick to this simple string based and proven solution:
 
 ```
     var char_set: String = ""
@@ -132,6 +136,48 @@ However, and also after the [mojo-stringbuilder](#mojo-string-builder) experienc
     else:
         char_set = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 ```
+
+<br/>
+
+#### Out of the box Mojo doesn't provide good portability
+
+See for example the numerous shared libraries (_~.so_ files) for Mojo executable _random_bitstring_and_flexible_password_generator_, which are being stored in project directory
+_./password_encryption/.pixi/envs/default/lib/_:
+
+```
+$ ldd ./random_bitstring_and_flexible_password_generator
+	linux-vdso.so.1 (0x00007c5379d46000)
+	libKGENCompilerRTShared.so => ~/scripts/Mojo/password_encryption/.pixi/envs/default/lib/libKGENCompilerRTShared.so (0x00007c5379bb8000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c5379800000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007c5379ab4000)
+	libstdc++.so.6 => ~/scripts/Mojo/password_encryption/.pixi/envs/default/lib/libstdc++.so.6 (0x00007c5379400000)
+	libAsyncRTRuntimeGlobals.so => ~/scripts/Mojo/password_encryption/.pixi/envs/default/lib/libAsyncRTRuntimeGlobals.so (0x00007c5378800000)
+	libMSupportGlobals.so => ~/scripts/Mojo/password_encryption/.pixi/envs/default/lib/libMSupportGlobals.so (0x00007c5379aad000)
+	libLLVMSupport.so => ~/scripts/Mojo/password_encryption/.pixi/envs/default/lib/libLLVMSupport.so (0x00007c5378200000)
+	libgcc_s.so.1 => ~/scripts/Mojo/password_encryption/.pixi/envs/default/lib/libgcc_s.so.1 (0x00007c5379a80000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007c5379d48000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007c5379a79000)
+$
+```
+
+However, Google AI was so friendly to make me a little script to pack everything together into one directory,
+which can then be zipped and shipped to another (modern) Linux system without any Mojo installation:
+
+```
+$ mkdir -p random_streams_for_perf_stats_dist/lib
+$ cp random_streams_for_perf_stats random_streams_for_perf_stats_dist/
+$ ldd random_streams_for_perf_stats_dist/random_streams_for_perf_stats \
+ | awk '/=> \// {print $3}' | grep -vE '^/(lib|usr/lib)/' \
+ | xargs -I '{}' cp -Lv '{}' random_streams_for_perf_stats_dist/lib/
+...
+# install if missing: sudo apt install patchelf
+$ patchelf --set-rpath '$ORIGIN/lib' random_streams_for_perf_stats_dist/random_streams_for_perf_stats
+$ ldd random_streams_for_perf_stats_dist/random_streams_for_perf_stats  # a little check before shipping
+...
+$
+``` 
+
+Now "shipping directory" _./random_streams_for_perf_stats_dist_ can be more safely copied to another (modern) Linux system.
 
 <br/>
 
