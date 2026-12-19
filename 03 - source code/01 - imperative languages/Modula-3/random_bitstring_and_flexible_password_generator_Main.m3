@@ -4,12 +4,12 @@ random_bitstring_and_flexible_password_generator.m3 is Main.cm3
 2026-07-12
 2026-07-18: file_bits_x + file_bits_hex are string constants correctly
 
-build on Ubuntu 24 LTS: make this only once:
+build on Ubuntu 24 LTS: do this only once:
                         $ mkdir random_bitstring_and_flexible_password_generator
                         $ cd random_bitstring_and_flexible_password_generator
                         # get the m3makefile ready in same project dir
 
-                        make this after every source code change:
+                        do this after every source code change:
                         $ cm3
 
 run on Ubuntu 24 LTS:   $ ./AMD64_LINUX/random_bitstring_and_flexible_password_generator
