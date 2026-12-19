@@ -75,7 +75,7 @@ $ source ~/.bashrc  # activate the pixi command
 $ pixi --version
 pixi 0.61.0
 $ pixi init password_encryption -c https://conda.modular.com/max/ -c conda-forge  # make a Mojo project in a virtual Pixi environment
-$ cd password_encryption  # a ~.toml file should already be present in this Mojo project
+$ cd password_encryption  # a ~.toml config file should already be present in this Mojo project
 $ pixi add mojo  # install the Mojo package
 ✔ Added mojo >=1.3.0,<2  # as of December 2026
 $ pixi run mojo --version  # just a mojo version check
@@ -103,7 +103,7 @@ In this still young programming language, a language upgrade may be advisable fr
 
 ```
 $ pixi shell  # change into a Pixi shell
-... $ pixi upgrade  # do this only in a directory with an existing pixi.toml file
+... $ pixi upgrade  # do this only in a directory with an existing pixi.toml config file
 ...
   ~ C mojo            0.26.3.0.dev2026042305 release  ->  1.0.0b2.dev2026052706 release
   ~ C mojo-compiler   0.26.3.0.dev2026042305 release  ->  1.0.0b2.dev2026052706 release
@@ -114,7 +114,7 @@ Mojo 1.0.0b2.dev2026052706 (83444c6d)
 $
 ```
 
-Beware that the content of the _**pixi.toml**_ of a Mojo project may put constraints on your upgrade path. So, you may first check and modify its content.
+Beware that the content of the _**pixi.toml**_ configuration file of a Mojo project may put constraints on your upgrade path. So, you may first check and modify its content.
 
 <br/>
 
