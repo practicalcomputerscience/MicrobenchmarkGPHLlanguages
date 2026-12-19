@@ -9,7 +9,7 @@ I had a little and working Mojo program from October 2024 (which tapped into the
 
 2026-05-27: refactored for Mojo version >= 1.0.0
 
-2026-12-19: refactored for Mojo version >= 1.3.0, including up-to-date installation and portability guides. The executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) now runs substantially faster at around 12 milliseconds! (was around 22 ms before)
+2026-12-19: refactored for Mojo version >= 1.3.0, including up-to-date installation and portability chapters. The executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) now runs substantially faster at around 12 milliseconds! (was around 22 ms before). You may have a look at [Library performance improvements](https://mojolang.org/releases/v1.3.0/#library-performance-improvements) in version 1.3.0 for example.
 
 ---
 
