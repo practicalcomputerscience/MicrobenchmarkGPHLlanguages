@@ -142,6 +142,13 @@ However, I was not able to use this tool successfully. I guess the reason is tha
 
 <br/>
 
+I case of severe installation troubles, have a view on versions of this directory and file respectively:
+
+- _/usr/lib/inko/_
+- _/usr/bin/inko_
+
+<br/>
+
 #### Regular expressions in Inko
 
 At the moment, Inko doesn't support natively regular expressions. There has been package: [Inko Regex](https://github.com/dusty-phillips/inko-regex/tree/main#inko-regex), which is also listed here (as of 2026-06-06): https://inko-lang.org/packages/
