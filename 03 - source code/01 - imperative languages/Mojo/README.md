@@ -10,6 +10,7 @@ I had a little and working Mojo program from October 2024 (which tapped into the
 2026-05-27: refactored for Mojo version >= 1.0.0: let's see how stable things have become...
 
 2026-12-19: refactored for Mojo version 1.3.0, including an up-to-date installation guide: let's see how stable things have become...
+Anyway, the executable from [random_streams_for_perf_stats.mojo](./random_streams_for_perf_stats.mojo) runs now substantially faster at around 12 milliseconds! (was around 22 ms before)
 
 ---
 
@@ -17,7 +18,6 @@ Table of contents:
 
 - [Idea of Mojo](#idea-of-mojo)
 - [Error handling when writing to files](#error-handling-when-writing-to-files)
-- [Mojo string builder](#mojo-string-builder)
 - [Installation tips: Mojo as a Python package in a virtual Python environment](#tbd)
 - [Upgrading the Mojo version](#upgrading-the-mojo-version)
 - [Regular expressions in Mojo](#regular-expressions-in-mojo)
@@ -58,24 +58,16 @@ Even when the access permissions of target file named _file_bits_x_ have been se
 
 <br/>
 
-## Mojo string builder
-
-The unofficial _mojo-stringbuilder_ solution (https://github.com/maniartech/mojo-stringbuilder) doesn't work anymore in this fast changing language, which is a pitty because such a concept may push the program execution time down towards the execution time of the Rust program for example.
-
-So, this Mojo program is just using plain string concatenation, which isn't so slow in this languages anyway.
-
-<br/>
-
-## Installation tips: Mojo as a Python package in a virtual Python environment
+## Installation tips: Mojo as a Pixi package in a virtual Pixi environment
 
 Same like [Swift](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Swift#installation-tips),
 the compiled program depends on one shared library (_libKGENCompilerRTShared_) at least, which is provided if Mojo is installed on the target machine. 
 
 <br/>
 
-Add-on, 2026-12-19, since things have really changed with Mojo in the last 1 1/2 years
+Add-on, 2026-12-19, since things have really changed at Mojo in the last 1 1/2 years:
 
-In Linux, I recommend to start with installing the Pixi shell first: [Install Mojo](https://mojolang.org/install/)
+- in Linux, I recommend to start with installing the [Pixi shell](https://pixi.prefix.dev/latest/advanced/pixi_shell/) first: [Install Mojo](https://mojolang.org/install/)
 
 ```
 $ curl -fsSL https://pixi.sh/install.sh | sh
@@ -83,14 +75,16 @@ $ curl -fsSL https://pixi.sh/install.sh | sh
 $ source ~/.bashrc  # activate the pixi command
 $ uv --version
 uv 0.14.0 (x86_64-unknown-linux-gnu)
-$ pixi init random_streams_for_perf_stats -c https://conda.modular.com/max/ -c conda-forge  # make a Mojo project in virtual Python environment
-$ cd random_streams_for_perf_stats  # a ~.toml file should be present already in this Mojo project
-$ pixi add mojo  # now install Mojo
+$ pixi init password_encryption -c https://conda.modular.com/max/ -c conda-forge  # make a Mojo project in a virtual Pixi environment
+$ cd password_encryption  # a ~.toml file should already be present in this Mojo project
+$ pixi add mojo  # install the Mojo package
 ✔ Added mojo >=1.3.0,<2  # as of December 2026
 $ pixi run mojo --version  # just a version check
 Mojo 1.3.0 (421b1046)
-$ pixi shell  # now changing into a Pixi shell
+$ pixi shell  # change into a Pixi shell
 (random_streams_for_perf_stats) <user>:~/scripts/Mojo/random_streams_for_perf_stats$ mojo build random_streams_for_perf_stats.mojo  # build the executable
+...
+(random_streams_for_perf_stats) <user>:~/scripts/Mojo/random_streams_for_perf_stats$ exit  # leave the Pixi shell after project work
 $
 ```
 
@@ -99,7 +93,7 @@ $
 Here's the relationship of Pixi and Python:
 
 - Pixi can install both Conda and PyPI (Python Package Index) dependencies
-- Pixi's PyPI integration uses uv’s package-management technology
+- Pixi's PyPI integration uses [uv]()’s package-management technology
 
 <br/>
 
