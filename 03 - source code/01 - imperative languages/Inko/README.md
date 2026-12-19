@@ -22,7 +22,7 @@ Things got much easier with Inko version 0.19.1 compared to the version that I u
 
 I installed Inko version 0.19.1 like this, leaning to chapter _**From source**_ and starting with the latest release tarball: https://docs.inko-lang.org/manual/latest/setup/installation/ (*)
 
-Version numbers can be looked up from here (as of 2026-06-06): https://github.com/inko-lang/inko/tags
+Version numbers can be looked up from here (as of 2026-12-19): https://github.com/inko-lang/inko/tags, or in the [News](https://inko-lang.org/news/)
 
 ```
 $ VER='0.19.1'
@@ -30,6 +30,7 @@ $ mkdir $VER
 $ curl https://releases.inko-lang.org/$VER.tar.gz -o $VER.tar.gz
 $ tar -C $VER -xf $VER.tar.gz
 $ cd $VER
+# this build job may terminate easily with an error if no suitable and complete version of LLVM, including development tools, can be found:
 $ cargo build --release
 ...
 $ make
@@ -56,6 +57,28 @@ $ llvm-config --version
 21.1.7
 $
 ```
+
+<br/>
+
+In a different, and somehow "clean" Ubuntu 26 LTS system, I installed LLVM version 21 like this from scratch:
+
+```
+$ wget https://apt.llvm.org/llvm.sh
+...
+$ chmod +x llvm.sh
+$ sudo ./llvm.sh 21  # installing LLVM version 21
+...
+$ llvm-config-21 --version  # use the version specific llvm-config command
+21.1.8
+# install version related and general development tools:
+$ sudo apt-get install clang-21 llvm-21-dev libclang-common-21-dev libclang-21-dev libpolly-21-dev libzstd-dev
+...
+$
+```
+
+At this point, you should be able to continue with command _$ cargo build --release -v_, see from above.
+
+In case of LLVM related troubles, you may also have a view at [LLVM compiler infrastructure](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/25%20-%20LLVM%20compiler%20infrastructure#llvm-compiler-infrastructure).
 
 <br/>
 
@@ -104,7 +127,7 @@ $ make
 $ sudo make install
 ...
 $ inko --version
-inko 0.20.0
+inko 0.22.0
 $
 ```
 
