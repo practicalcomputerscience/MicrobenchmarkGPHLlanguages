@@ -25,6 +25,12 @@ The idea of Lambda Prolog is to "program with Higher-Order Logic": https://www.c
 Though, I'm not doing that here, because I'm just using this language as another general purpose, high-level programming language to implement my microbenchmark program, and
 to see how it's comparing to the numerous other implementations with "normal" Prolog systems.
 
+Core idea of Lambda Prolog is its support of the:
+
+> ..lambda tree syntax, a new and effective way to view the structure of complex syntactic objects such as types, formulas, proofs and programs.
+
+from https://github.com/teyjus/teyjus.
+
 <br/>
 
 ### Using the Embeddable Lambda Prolog Interpreter (Elpi)
