@@ -4,14 +4,26 @@
 
 https://www.lix.polytechnique.fr/Labo/Dale.Miller/lProlog/
 
+---
+
+Table of contents:
+
+- [Idea of Lambda Prolog](#idea-of-lambda-prolog)
+- [Using the Embeddable Lambda Prolog Interpreter (Elpi)](#using-the-embeddable-lambda-prolog-interpreter-elpi)
+- [Idea of Elpi](#idea-of-elpi)
+- [Installation tips](#installation-tips)
+- [Map coloring problem of Germany](#map-coloring-problem-of-germany)
+
 <br/>
+
+---
 
 ## Idea of Lambda Prolog
 
 The idea of Lambda Prolog is to "program with Higher-Order Logic": https://www.cambridge.org/core/books/programming-with-higherorder-logic/90460BBDEF7ADE2B2B738DD05A39ECC5
 
 Though, I'm not doing that here, because I'm just using this language as another general purpose, high-level programming language to implement my microbenchmark program, and
-to see how it's comparing to the numerous other implementations with "normal" Prolog systems: [The TL;DR execution speed diagram](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#the-tldr-execution-speed-diagram)
+to see how it's comparing to the numerous other implementations with "normal" Prolog systems.
 
 <br/>
 
@@ -59,7 +71,7 @@ Otherwise, continue like this:
 $ opam install elpi
 ...
 $ eval $(opam env)  # update the current shell environment
-$ cat ./hello_world.elpi  # get this offical example ready to test the Elpi installation
+$ cat ./hello_world.elpi  # get this offical example ready to test the Elpi installation:
 pred greeting -> string.
 greeting "Hello, world from Elpi!".
 main :- greeting S, print S.
@@ -87,11 +99,126 @@ $
 
 <br/>
 
-<br/>
+### Map coloring problem of Germany
+
+As a next practical test, I asked Google AI to translate the [SWI Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2c_SWI.pl) of this program into Elpi, with this [result](./graph_4coloring_Germany.elpi):
+
+```
+% --- 1. Types & Constructors ---
+kind color type.
+type red, green, blue, yellow color.
+
+kind solution type.
+type sol color -> color -> color -> color ->
+         color -> color -> color -> color ->
+         color -> color -> color -> color ->
+         color -> color -> color -> color -> solution.
+
+
+% --- 2. Domain & Adjacency Rules ---
+pred color o:color.
+color red.
+color green.
+color blue.
+color yellow.
+
+pred neighbor o:color, o:color.
+neighbor StateAColor StateBColor :-
+  color StateAColor, color StateBColor, not (StateAColor = StateBColor).
+
+pred germany o:color, o:color, o:color, o:color,
+             o:color, o:color, o:color, o:color,
+             o:color, o:color, o:color, o:color,
+             o:color, o:color, o:color, o:color.
+germany SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY :-
+  neighbor SH NI,
+  neighbor SH HH,
+  neighbor SH MV,
+  neighbor HH NI,
+  neighbor MV NI,
+  neighbor MV BB,
+  neighbor NI HB,
+  neighbor NI BB,
+  neighbor NI ST,
+  neighbor NI TH,
+  neighbor NI HE,
+  neighbor NI NW,
+  neighbor ST BB,
+  neighbor ST SN,
+  neighbor ST TH,
+  neighbor BB BE,
+  neighbor BB SN,
+  neighbor NW HE,
+  neighbor NW RP,
+  neighbor SN TH,
+  neighbor SN BY,
+  neighbor RP SL,
+  neighbor RP HE,
+  neighbor RP BW,
+  neighbor HE BW,
+  neighbor HE TH,
+  neighbor HE BY,
+  neighbor TH BY,
+  neighbor BW BY.
+
+pred solve o:solution.
+solve (sol SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY) :-
+  germany SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY.
+
+
+% --- 3. Output Formatting Helpers ---
+pred write_solution i:solution.
+write_solution (sol SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY) :-
+  std.map [SH, MV, HH, HB, NI, ST, BE, BB, SN, NW, HE, TH, RP, SL, BW, BY]
+          std.any->string Strs, output std_out {std.string.concat "," Strs}.
+
+pred write_header.
+write_header :-
+  output std_out "\n               SH, MV, HH, HB, NI, ST, BE, BB, SN, NW, HE, TH, RP, SL, BW, BY\n".
+
+pred write_elements i:list prop, i:int.
+write_elements L X :-
+  write_header, std.nth 0 L (solve Elem_0),
+                 output std_out "1st solution = ", write_solution Elem_0,
+                 Last is X - 1, std.nth Last L (solve Elem_N),
+                 output std_out "\n...\nLast solution = ", write_solution Elem_N.
+
+pred write_solutions i:list prop, i:int.
+write_solutions L X :-
+  output std_out "number N of different solutions = ", output std_out {std.any->string X},
+  output std_out "\n", write_elements L X, output std_out "\n".
+
+
+% --- 4. Entry Point ---
+pred main.
+main :-
+  std.findall (solve _) L, std.length L X, write_solutions L X.
+```
 
 <br/>
 
+The result is the same as with [SWI Prolog](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#swi-prolog), but much slower:
 
+```
+$ time elpi graph_4coloring_Germany.elpi -test 2>/dev/null
+number N of different solutions = 191808
+
+               SH, MV, HH, HB, NI, ST, BE, BB, SN, NW, HE, TH, RP, SL, BW, BY
+1st solution = red,blue,blue,red,green,blue,green,red,green,red,blue,red,green,red,red,yellow
+...
+Last solution = yellow,green,green,yellow,blue,green,blue,yellow,blue,yellow,green,yellow,blue,yellow,yellow,red
+
+real	0m3.976s
+user	0m3.910s
+sys	0m0.065s
+$
+```
+
+Where the swift SWI Prolog just takes around 700 milliseconds, Elpi is the slowest of all tested logic programming implementations: [The TL;DR execution speed diagram](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#the-tldr-execution-speed-diagram)
+
+<br/>
+
+tbd
 
 <br/>
 
