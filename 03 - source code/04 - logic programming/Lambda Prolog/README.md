@@ -20,23 +20,10 @@ to see how it's comparing to the numerous other implementations with "normal" Pr
 I decided against using the "usual" Teyjus implementation (https://teyjus.cs.umn.edu/), because these sources haven't been updated since 2024: https://github.com/teyjus/teyjus
 
 The [Embeddable Lambda Prolog Interpreter (Elpi)](https://lpcic.github.io/elpi/index.html) is regularly updated, at least as of December 2026: https://github.com/LPCIC/elpi,
-and I don't have to use this λProlog implementation embedded in an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) program, the environment Elpi is meant for.
+and I don't have to use this λProlog implementation embedded in an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) program, the environment Elpi is meant for:
 
-The Elpi interpreter allows to run Elpi programs directly (but needs a suitable OCaml ecosystem installed on the executing Linux system):
-
-```
-$ cat hello_world.elpi
-pred greeting -> string.
-greeting "Hello, world from Elpi!".
-main :- greeting S, print S.
-$ elpi hello_world.elpi -test 2>/dev/null  # use 2>/dev/null to discard all the extra program outputs
-Hello, world from Elpi!
-$
-```
-
-<br/>
-
-Embedding Elpi source code into an OCaml program is apparently a very complex affair (still): [Embedding and extending Elpi](https://lpcic.github.io/elpi/embedding.html)
+- the Elpi interpreter allows to run Elpi programs directly (but needs a suitable OCaml ecosystem installed on the executing Linux system)
+- embedding Elpi source code into an OCaml program is apparently (still) a complex affair: [Embedding and extending Elpi](https://lpcic.github.io/elpi/embedding.html)
 
 <br/>
 
@@ -58,7 +45,45 @@ My streamlined version of [Elpi — Embeddable λProlog Interpreter](https://lpc
 
 ## Installation tips
 
-tbd
+Start with having an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) installation ready. 
+
+When installing Elpi, it may happen that OCaml's package manager _opam_ downgrades an existing OCaml installation to make Elpi work! In in this case, opam will first make a copy of the current OCaml installation like this:
+
+```
+$ ~/bin/opam switch import "~/.opam/default/.opam-switch/backup/state-<time>.export"
+```
+
+Otherwise, continue like this:
+     
+```
+$ opam install elpi
+...
+$ eval $(opam env)  # update the current shell environment
+$ cat ./hello_world.elpi  # get this offical example ready to test the Elpi installation
+pred greeting -> string.
+greeting "Hello, world from Elpi!".
+main :- greeting S, print S.
+$ elpi hello_world.elpi -test  # run the Elpi interpreter with the standard error output not being discarded:
+
+Parsing time: 0.000
+
+Compilation time: 0.000
+
+Typechecking time: 0.005
+Determinacy checking time: 0.003
+Hello, world from Elpi!
+
+Success:
+
+Time: 0.000
+
+Constraints:
+
+
+State:
+
+$ 
+```
 
 <br/>
 
