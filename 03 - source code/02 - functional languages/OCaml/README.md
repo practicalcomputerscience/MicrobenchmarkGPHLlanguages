@@ -12,7 +12,7 @@ In my opinion:
 
 > If you want to tinker in an imperative style in the source code of a functional (and fast) programming language, then take OCaml.
 >
-> Albeit, OCaml is probably not the easiest functional language to learn at first. It has a strict type system and you are forced to meticulously care about side effects.
+> Albeit, OCaml is probably not the easiest functional programming language to learn first. It has a strict type system and you are forced to meticulously care about side effects.
 
 ---
 
@@ -97,7 +97,7 @@ $ ./_build/default/bin/main.exe  # run program in Ubuntu 24 LTS
 
 I'm not configuring special things in the generated _dune-project_ configuration file.
 
-2026-05-29: for the _random_bitstring_and_flexible_password_generator_ module, I modified the generated _dune_ configuration file in subdirectory _./bin_, same subdirectory for _main.ml_, to this in order to consider OCaml's [str library](https://ocaml.org/manual/5.3/libstr.html) for regular expressions and string processing:
+2026-05-29: for the _random_bitstring_and_flexible_password_generator_ module, I modified the generated _dune_ configuration file in subdirectory _./bin_, that is the same subdirectory for _main.ml_, to the following code in order to consider OCaml's [str library](https://ocaml.org/manual/5.3/libstr.html) for regular expressions and string processing:
 
 ```
 (executable
