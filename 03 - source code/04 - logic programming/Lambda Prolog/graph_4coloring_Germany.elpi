@@ -6,8 +6,9 @@ graph_4coloring_Germany.elpi - a standalone program for the Embeddable Lambda Pr
 run on Ubuntu 24 LTS:   $ elpi graph_4coloring_Germany.elpi -test 2>/dev/null
                         # 2>/dev/null redirects standard error (file descriptor 2) to /dev/null, which discards it,
                         # to get a much cleaner output (see below)
-                        
-                        $ time elpi graph_4coloring_Germany.elpi -test 2>/dev/null => 
+
+                        $ time elpi graph_4coloring_Germany.elpi -test 2>/dev/null => real	0m3.976s
+                        $ multitime -n 20 elpi graph_4coloring_Germany.elpi -test  # read the error output here!
 
 
 $ elpi --version
