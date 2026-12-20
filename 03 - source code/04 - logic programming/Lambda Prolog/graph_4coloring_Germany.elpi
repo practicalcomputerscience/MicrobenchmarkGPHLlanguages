@@ -1,0 +1,124 @@
+/*
+graph_4coloring_Germany.elpi - a standalone program for the Embeddable Lambda Prolog Interpreter (Elpi)
+
+2026-12-20
+
+run on Ubuntu 24 LTS:   $ elpi graph_4coloring_Germany.elpi -test 2>/dev/null
+                        # 2>/dev/null redirects standard error (file descriptor 2) to /dev/null, which discards it,
+                        # to get a much cleaner output (see below)
+                        
+                        $ time elpi graph_4coloring_Germany.elpi -test 2>/dev/null => 
+
+
+$ elpi --version
+4.1.3
+$
+
+transpiled from SWI Prolog program graph_4coloring_Germany2c_SWI.pl with Google AI,
+only changing cosmetics.
+
+*/
+
+
+% --- 1. Types & Constructors ---
+kind color type.
+type red, green, blue, yellow color.
+
+kind solution type.
+type sol color -> color -> color -> color ->
+         color -> color -> color -> color ->
+         color -> color -> color -> color ->
+         color -> color -> color -> color -> solution.
+
+
+% --- 2. Domain & Adjacency Rules ---
+pred color o:color.
+color red.
+color green.
+color blue.
+color yellow.
+
+pred neighbor o:color, o:color.
+neighbor StateAColor StateBColor :-
+  color StateAColor, color StateBColor, not (StateAColor = StateBColor).
+
+pred germany o:color, o:color, o:color, o:color,
+             o:color, o:color, o:color, o:color,
+             o:color, o:color, o:color, o:color,
+             o:color, o:color, o:color, o:color.
+germany SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY :-
+  neighbor SH NI,
+  neighbor SH HH,
+  neighbor SH MV,
+  neighbor HH NI,
+  neighbor MV NI,
+  neighbor MV BB,
+  neighbor NI HB,
+  neighbor NI BB,
+  neighbor NI ST,
+  neighbor NI TH,
+  neighbor NI HE,
+  neighbor NI NW,
+  neighbor ST BB,
+  neighbor ST SN,
+  neighbor ST TH,
+  neighbor BB BE,
+  neighbor BB SN,
+  neighbor NW HE,
+  neighbor NW RP,
+  neighbor SN TH,
+  neighbor SN BY,
+  neighbor RP SL,
+  neighbor RP HE,
+  neighbor RP BW,
+  neighbor HE BW,
+  neighbor HE TH,
+  neighbor HE BY,
+  neighbor TH BY,
+  neighbor BW BY.
+
+pred solve o:solution.
+solve (sol SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY) :-
+  germany SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY.
+
+
+% --- 3. Output Formatting Helpers ---
+pred write_solution i:solution.
+write_solution (sol SH MV HH HB NI ST BE BB SN NW HE TH RP SL BW BY) :-
+  std.map [SH, MV, HH, HB, NI, ST, BE, BB, SN, NW, HE, TH, RP, SL, BW, BY]
+          std.any->string Strs, output std_out {std.string.concat "," Strs}.
+
+pred write_header.
+write_header :-
+  output std_out "\n               SH, MV, HH, HB, NI, ST, BE, BB, SN, NW, HE, TH, RP, SL, BW, BY\n".
+
+pred write_elements i:list prop, i:int.
+write_elements L X :-
+  write_header, std.nth 0 L (solve Elem_0),
+                 output std_out "1st solution = ", write_solution Elem_0,
+                 Last is X - 1, std.nth Last L (solve Elem_N),
+                 output std_out "\n...\nLast solution = ", write_solution Elem_N.
+
+pred write_solutions i:list prop, i:int.
+write_solutions L X :-
+  output std_out "number N of different solutions = ", output std_out {std.any->string X},
+  output std_out "\n", write_elements L X, output std_out "\n".
+
+
+% --- 4. Entry Point ---
+pred main.
+main :-
+  std.findall (solve _) L, std.length L X, write_solutions L X.
+
+
+/* output:
+$ elpi graph_4coloring_Germany.elpi -test 2>/dev/null
+number N of different solutions = 191808
+
+               SH, MV, HH, HB, NI, ST, BE, BB, SN, NW, HE, TH, RP, SL, BW, BY
+1st solution = red,blue,blue,red,green,blue,green,red,green,red,blue,red,green,red,red,yellow
+...
+Last solution = yellow,green,green,yellow,blue,green,blue,yellow,blue,yellow,green,yellow,blue,yellow,yellow,red
+*/
+
+/* end of graph_4coloring_Germany.elpi */
