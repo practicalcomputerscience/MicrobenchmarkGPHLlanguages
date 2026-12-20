@@ -34,7 +34,7 @@ First, I installed the OCaml Package Manager, called opam, see from here: https:
 $ sudo apt-get update
 ...
 # a couple of Linux resources have to be ready first for a proper installation of the OCaml Package Manager, like for example:
-$ sudo apt-get install bzip2 rsync git mercurial darcs bubblewrap
+$ sudo apt-get install bzip2 rsync git mercurial darcs bubblewrap make
 ...
 $ bash -c "sh <(curl -fsSL https://opam.ocaml.org/install.sh)"  # ..only now start the core installation process
 $ opam --version
