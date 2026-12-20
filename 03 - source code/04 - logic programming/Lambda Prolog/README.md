@@ -219,7 +219,7 @@ Where the swift SWI Prolog just takes around 700 milliseconds, Elpi is the slowe
 
 <br/>
 
-tbd
+Not surprisingly, the "speed part" of the microbenchmark program in Elpi is tbd
 
 <br/>
 
