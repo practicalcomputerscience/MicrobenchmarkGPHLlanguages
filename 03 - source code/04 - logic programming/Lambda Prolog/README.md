@@ -198,7 +198,7 @@ main :-
 
 <br/>
 
-The result is the same as with [SWI Prolog](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#swi-prolog), but much slower:
+The first and the last solutions are the same as with [SWI Prolog](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#swi-prolog), but the whole program runs much slower:
 
 ```
 $ time elpi graph_4coloring_Germany.elpi -test 2>/dev/null
