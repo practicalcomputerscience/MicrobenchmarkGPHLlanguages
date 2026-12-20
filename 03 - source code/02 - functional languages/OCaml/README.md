@@ -39,14 +39,14 @@ $ opam --version
 $ 
 ```
 
-Restart the Bash shell and do:
+Restart the Bash shell and then start this interactive building and installation process:
 
 ```
-$ opam init
+$ opam init  # be patient here! This will take some time.
 ...
 1  # select 1 to update your ~/.bashrc file with this script
 ...  # the OCaml compiler will be made, which will take a little while
-$ eval $(opam env --switch=default)
+$ eval $(opam env --switch=default)  # update the current shell environment
 $ ocaml --version
 The OCaml toplevel, version 5.4.0
 $
