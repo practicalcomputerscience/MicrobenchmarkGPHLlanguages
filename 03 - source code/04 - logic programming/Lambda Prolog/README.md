@@ -59,10 +59,11 @@ My streamlined version of [Elpi — Embeddable λProlog Interpreter](https://lpc
 
 Start with having an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) installation ready. 
 
-When installing Elpi, it may happen that OCaml's package manager _opam_ downgrades an existing OCaml installation to make Elpi work! In in this case, opam will first make a copy of the current OCaml installation like this:
+When installing Elpi, it may happen that OCaml's package manager _opam_ downgrades an existing OCaml installation to make Elpi work!
+In in this case, you may later switch back manually to a prior OCaml installation like this:
 
 ```
-$ ~/bin/opam switch import "~/.opam/default/.opam-switch/backup/state-<time>.export"
+$ ~/bin/opam switch import "~/.opam/default/.opam-switch/backup/state-<timestamp>.export"
 ```
 
 Otherwise, continue like this:
