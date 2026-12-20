@@ -259,7 +259,7 @@ Just download its Linux (64-bit) tarball file from here: https://picat-lang.org/
 
 ## Microbenchmark program in Picat
 
-While Picat is the [winner](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#the-tldr-execution-speed-diagram) of the Prolog systems at the map coloring problem of Germany, the Picat version is slightly slower than the version in [SWI Prolog](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#microbenchmark-program-in-swi-prolog).
+While Picat is the [winner](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#the-tldr-execution-speed-diagram) of the Prolog systems at the map coloring problem of Germany, the Picat version of the ""speed part" of the microbenchmark program is slightly slower than the version in [SWI Prolog](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#microbenchmark-program-in-swi-prolog).
 
 After a couple of experiments, I got the impression that these [SWI Prolog predicates](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/random_streams_for_perf_stats.P):
 
