@@ -120,7 +120,7 @@ Beware that the content of the _**pixi.toml**_ configuration file of a Mojo proj
 
 #### Regular expressions in Mojo
 
-As of 2026-05-28, it looks like that Mojo (still) hasn't implemented its own regular‑expression engine. So for now only 3rd party libraries, including [Python's re library](https://docs.python.org/3/library/re.html), can be used, like for example:
+As of 2026-05-28, it looks like that Mojo (still) hasn't implemented its own regular‑expression engine. So for now, only 3rd party libraries, including [Python's re library](https://docs.python.org/3/library/re.html), can be used, like for example:
 
 - [mojo‑regex](https://github.com/msaelices/mojo-regex), or
 - experimental [EmberRegex](https://github.com/bgreni/EmberRegex)
