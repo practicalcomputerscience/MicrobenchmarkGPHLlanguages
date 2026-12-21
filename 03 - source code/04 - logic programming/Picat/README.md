@@ -72,7 +72,7 @@ from: "A User’s Guide to Picat", Version 3.9, Last updated Auguest 23, 2025, N
 
 ## Map coloring problem of Germany
 
-As a next practical test, I asked ChatGPT to translate the [GNU Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2a.pl) of this program into Picat, with this [result](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Picat/graph_4coloring_Germany.pi):
+As a next practical test, I asked ChatGPT to transpile the [GNU Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2a.pl) of this problem into Picat, with this [result](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Picat/graph_4coloring_Germany.pi):
 
 ```
 color(red).
