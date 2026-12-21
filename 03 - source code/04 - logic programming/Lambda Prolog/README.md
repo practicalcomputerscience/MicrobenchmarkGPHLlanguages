@@ -135,7 +135,7 @@ $
 
 ### Map coloring problem of Germany
 
-As a next practical test, I asked Google AI to translate the [SWI Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2c_SWI.pl) of this program into Elpi, with this nice [result](./graph_4coloring_Germany.elpi):
+As a next practical test, I asked Google AI to translate the [SWI Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2c_SWI.pl) of this problem into Elpi, with this nice [result](./graph_4coloring_Germany.elpi):
 
 ```
 % --- 1. Types & Constructors ---
