@@ -14,7 +14,7 @@ $
 
 
 mostly transpiled from random_bitstring_and_flexible_password_generator.cpp with
-Muse Ember 1.1 (free; Meta), OpenRouter and OpenCode, then manual fine-tuning.
+Muse Ember 1.1 (Meta), OpenRouter and OpenCode, then manual fine-tuning.
 
 */
 
