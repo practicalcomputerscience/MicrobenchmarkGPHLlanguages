@@ -4,6 +4,8 @@
 
 https://www.lix.polytechnique.fr/Labo/Dale.Miller/lProlog/
 
+TL;DR: for more general purpose programming use the Embeddable Lambda Prolog Interpreter (Elpi) (instead of teyjus Lambda Prolog): https://github.com/LPCIC/elpi
+
 ---
 
 Table of contents:
@@ -42,6 +44,31 @@ and I don't have to use this λProlog implementation embedded in an [OCaml](http
 
 - the Elpi interpreter allows to run Elpi programs directly (but needs a suitable OCaml ecosystem installed on the executing Linux system)
 - embedding Elpi source code into an OCaml program is apparently (still) a complex affair: [Embedding and extending Elpi](https://lpcic.github.io/elpi/embedding.html)
+
+<br/>
+
+But only later, when I tried to transpile the nicely working Elpi solution (a Google AI transpilation from the SWI Prolog solution)
+into an equivalent Teyjus Lambda Prolog solution, I learned the hard way why not to use Teyjus Lambda Prolog for my purposes: 
+
+> [!NOTE]
+> While also Teyjus Lambda Prolog (of course) knows [lists](https://teyjus.cs.umn.edu/old/language/teyjus_7.html), it doesn't feature a _findall_ predicate!
+
+And this fact makes quick programming of a constraint satisfaction problem a challenge in this Lambda Prolog implementation from my point of view.
+
+Elpi has numerous examples with _findall_, for example in source file [findall.elpi](https://github.com/LPCIC/elpi/blob/master/tests/sources/findall.elpi):
+
+```
+$ elpi ./findall.elpi -test 2>/dev/null
+1
+2
+3
+4
+.X0
+----<<---- enter:  std.findall (c0 _ _) [c0 2 X1, c0 1 X2]
+---->>---- exit:  std.findall (c0 _ _) [c0 2 X0, c0 1 X0]
+5
+$
+```
 
 <br/>
 
@@ -108,7 +135,7 @@ $
 
 ### Map coloring problem of Germany
 
-As a next practical test, I asked Google AI to translate the [SWI Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2c_SWI.pl) of this program into Elpi, with this [result](./graph_4coloring_Germany.elpi):
+As a next practical test, I asked Google AI to translate the [SWI Prolog version](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2c_SWI.pl) of this program into Elpi, with this nice [result](./graph_4coloring_Germany.elpi):
 
 ```
 % --- 1. Types & Constructors ---
@@ -226,6 +253,10 @@ Where the swift SWI Prolog just takes around 700 milliseconds, Elpi is the slowe
 <br/>
 
 Not surprisingly, the "speed part" of the microbenchmark program in Elpi is tbd
+
+<br/>
+
+tbd
 
 <br/>
 
