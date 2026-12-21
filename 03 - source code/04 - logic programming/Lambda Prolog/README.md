@@ -51,7 +51,7 @@ But only later, when I tried to transpile the nicely working Elpi solution (a Go
 into an equivalent Teyjus Lambda Prolog solution, I learned the hard way why not to use Teyjus Lambda Prolog for my purposes: 
 
 > [!NOTE]
-> While also Teyjus Lambda Prolog (of course) knows [lists](https://teyjus.cs.umn.edu/old/language/teyjus_7.html), it doesn't feature a _findall_ predicate!
+> While also Teyjus Lambda Prolog knows [lists](https://teyjus.cs.umn.edu/old/language/teyjus_7.html) (of course), it doesn't feature a _findall_ predicate!
 
 And this fact makes quick programming of a constraint satisfaction problem a challenge in this Lambda Prolog implementation from my point of view.
 
@@ -69,6 +69,8 @@ $ elpi ./findall.elpi -test 2>/dev/null
 5
 $
 ```
+
+That was then the end of my excursion into Teyjus Lambda Prolog.
 
 <br/>
 
