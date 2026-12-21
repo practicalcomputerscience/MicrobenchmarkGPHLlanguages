@@ -32,7 +32,7 @@ because I was not able to implement the user dialog at the terminal (console) as
 I was not able to properly read a user input as a string (in the end) from the keyboard, even after having invested a decent amount of time with searching it's open source code and it's examples.
 Back then, it was the only language I had to give up for maybe my own deficits.
 
-But computer programming has dramatically changed since then. AI coding agents are now all around, and some of the "Big AI" corporations allow access to their hyperscaler models even for free to some extent!
+But computer programming has dramatically changed since then. AI coding agents are now all around, and some of the "Big AI" corporations do advertising to use their "frontier models" for free to some extent at the moment, that is in December 2026.
 
 At another little side-project I discovered Meta's [Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier](https://research.meta.ai/blog/muse-ember-1-1),
 and was impressed by its capabilities (though for a much smaller program, then in fringe language [Goose](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Goose#goose)).
