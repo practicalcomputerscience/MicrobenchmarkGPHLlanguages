@@ -37,7 +37,7 @@ from https://github.com/teyjus/teyjus.
 
 ### Using the Embeddable Lambda Prolog Interpreter (Elpi)
 
-I decided against using the "usual" Teyjus implementation (https://teyjus.cs.umn.edu/), because these sources haven't been updated since 2024: https://github.com/teyjus/teyjus
+At first, I decided against using the "usual" Teyjus implementation (https://teyjus.cs.umn.edu/), because these sources haven't been updated since 2024: https://github.com/teyjus/teyjus
 
 The [Embeddable Lambda Prolog Interpreter (Elpi)](https://lpcic.github.io/elpi/index.html) is regularly updated, at least as of December 2026: https://github.com/LPCIC/elpi,
 and I don't have to use this λProlog implementation embedded in an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) program, the environment Elpi is meant for:
