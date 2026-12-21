@@ -35,7 +35,7 @@ $
 
 Most of this program has been originally transpiled from the
 C++ version random_bitstring_and_flexible_password_generator.cpp,
-here with Muse Ember 1.1 ("free") and OpenRouter and OpenCode (v2.4.3), and the ponyc compiler installed locally;
+here with Muse Ember 1.1 and OpenRouter and OpenCode (v2.4.3), and the ponyc compiler installed locally;
 specifically, the very hard part to read user input from the keyboard into a string at a terminal.
 
 */
