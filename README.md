@@ -690,7 +690,11 @@ Bottom line for me: for convincingly translating whole programs from one arbitra
 
 Fast forward to November 2026: see little chapter [Could a language like SPARK be a really good idea in the age of AI coding?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Ada#could-a-language-like-spark-be-a-really-good-idea-in-the-age-of-ai-coding)
 
-Fast forward to December 2026: see what is now possible with _agentic coding_: [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Tcl#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
+Fast forward to December 2026:
+
+- see what is now possible with _agentic coding_: [Tcl is a demanding programming language for small, local LLM's, but doable in 2026 even on older hardware!](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Tcl#tcl-is-a-demanding-programming-language-for-small-local-llms-but-doable-in-2026-even-on-older-hardware)
+
+- but also see this: [Is unattended AI coding leading to unmaintainable and unreadable software?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#is-unattended-ai-coding-leading-to-unmaintainable-and-unreadable-software)
 
 <br/>
 
