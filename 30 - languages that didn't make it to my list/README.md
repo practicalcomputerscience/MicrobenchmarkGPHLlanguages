@@ -11,6 +11,7 @@ Table of contents:
 - [Futhark](#futhark)
 - [Old computer programming languages learning new tricks](#old-computer-programming-languages-learning-new-tricks)
 - [Languages that were too slow](#languages-that-were-too-slow)
+- [Lambda Prolog (λProlog)](#tbd)
 - [Miranda](#miranda)
 - [Raku](#raku)
 - [Wolfram Language](#wolfram-language)
@@ -86,6 +87,10 @@ Apparently, almost nothing can be as dangerous to the popularity of a new progra
 
 These languages have (substantially) exceeded [The 1 second execution time limit](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main?tab=readme-ov-file#the-1-second-execution-time-limit):
 
+### Lambda Prolog (λProlog)
+
+Although the (interpreted) ["speed part" of the microbenchmark program](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog/random_streams_for_perf_stats.elpi) works correctly with the Embeddable Lambda Prolog Interpreter (Elpi), it's just slow with an execution time of over 3 seconds. 
+
 ### Miranda
 
 Although the (interpreted) ["speed part" of the microbenchmark program](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/02%20-%20functional%20languages/Haskell/Miranda/random_streams_for_perf_stats.m) works correctly, it's just slow with an execution time of about 2 seconds. 
@@ -97,7 +102,7 @@ Although my [Raku](https://github.com/practicalcomputerscience/MicrobenchmarkGPH
 
 ### Wolfram Language
 
-Although my [WolframScript](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/Wolfram%20Language/random_streams_for_perf_stats.wls) program works correctly, it takes about 1.5 seconds to run (without a string builder) and is thus not falling under my 1 second execution time limit, which I think is a pity, because I like this language with all its bells and whistles. The idea here was that the Wolfram Language could also be seen as an array-oriented language. Anyway, it's a full-fledged general purpose, high-level programming language. Here's a [Summary of New Features in 14](https://reference.wolfram.com/language/guide/SummaryOfNewFeaturesIn14.html), which may give an impression of the many features this language has already accumulated.
+Although my [WolframScript](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/Wolfram%20Language/random_streams_for_perf_stats.wls) program works correctly, it takes about 1.5 seconds to run (without a string builder) and is thus not falling under my 1 second execution time limit. Personally, I like this language with all its bells and whistles. The idea here was that the Wolfram Language could also be seen as an array-oriented language. Anyway, it's a full-fledged general purpose, high-level programming language. Here's a [Summary of New Features in 14](https://reference.wolfram.com/language/guide/SummaryOfNewFeaturesIn14.html), which may give an impression of the many features this language has already accumulated.
 
 ### wren
 
