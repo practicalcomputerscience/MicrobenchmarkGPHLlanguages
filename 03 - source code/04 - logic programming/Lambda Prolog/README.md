@@ -1,5 +1,3 @@
-2026-06-24: work in progress: tbd
-
 # Lambda Prolog (λProlog)
 
 https://www.lix.polytechnique.fr/Labo/Dale.Miller/lProlog/
@@ -15,8 +13,8 @@ Table of contents:
 - [Idea of Elpi](#idea-of-elpi)
 - [Installation tips](#installation-tips)
 - [Map coloring problem of Germany](#map-coloring-problem-of-germany)
-- [Unaltered transpilations from SWI Prolog with _agentic coding_](#tbd)
-- [spagetti](#tbd)
+- [Unaltered transpilations from SWI Prolog with agentic coding, and how not to conduct AI coding](#unaltered-transpilations-from-swi-prolog-with-agentic-coding-and-how-not-to-conduct-ai-coding)
+- [Is unattended AI coding leading to unmaintainable and unreadable software?](#is-unattended-ai-coding-leading-to-unmaintainable-and-unreadable-software)
 
 <br/>
 
