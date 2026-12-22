@@ -15,6 +15,7 @@ Table of contents:
 - [Idea of Elpi](#idea-of-elpi)
 - [Installation tips](#installation-tips)
 - [Map coloring problem of Germany](#map-coloring-problem-of-germany)
+- [Unaltered transpilations from SWI Prolog with _agentic coding_](#tbd)
 
 <br/>
 
@@ -255,9 +256,28 @@ Where the swift SWI Prolog just takes around 700 milliseconds, Elpi is the slowe
 
 <br/>
 
-Not surprisingly, the "speed part" of the microbenchmark program in Elpi is tbd
+## Unaltered transpilations from SWI Prolog with _agentic coding_
 
-<br/>
+Not surprisingly, [the "speed part" of the microbenchmark program in Elpi](./random_streams_for_perf_stats.elpi) is also not on the fast side with an execution time of over 3 seconds:
+
+```
+$ time elpi random_streams_for_perf_stats.elpi -test 2>/dev/null
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+real	0m3.349s
+user	0m3.315s
+sys	0m0.034s
+$
+```
+
+This program, and also the [complete microbenchmark program](random_bitstring_and_flexible_password_generator.elpi) have been
+[again](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/master/03%20-%20source%20code/01%20-%20imperative%20languages/Pony#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding) transpiled by AI coding agent OpenCode and Meta's Muse Ember 1.1 LLM (Large Language Model) in three runs.
+
+
+
 
 tbd
 
