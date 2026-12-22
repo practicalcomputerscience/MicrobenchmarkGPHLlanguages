@@ -321,7 +321,7 @@ After another 3 minutes, I got a better working program.
 
 <br/>
 
-Then I expanded the AI coding work - preliminarily as it became obvious later! - to the complete microbenchmark program: **Prompt #3**
+Then I expanded the AI coding work - preliminarily as it became obvious later - to the complete microbenchmark program: **Prompt #3**
 
 > Program ./random_streams_for_perf_stats.elpi now works fine and should serve as the basis for a bigger program in Elpi.
 >
@@ -353,9 +353,7 @@ Then I expanded the AI coding work - preliminarily as it became obvious later! -
 
 <br/>
 
-While the generated program worked correctly according to my manual tests, only then I had a view into its source code.
-
-That was careless and naive, because: **Prompt #4**
+While the generated program worked correctly according to my manual tests, only _then_ I had a view into its source code. That was careless and naive, because: **Prompt #4**
 
 > Elpi program ./random_bitstring_and_flexible_password_generator.elpi works, but its architecture is wrong, and thus of its base program random_streams_for_perf_stats.elpi.
 >
@@ -369,7 +367,7 @@ That was careless and naive, because: **Prompt #4**
 >
 > Only the random integer numbers in the list which is made in the masterloop function, and not newly created ones, are to be used for the following password generation.
 
-And indeed, OpenCode and the LLM now also saw this **architectural deficit**, and both program have been refactored into versions I can live with, and which are saved here without any further modifications of mine after last prompt #4.
+And indeed, OpenCode and the LLM now also saw this **architectural deficit**, and both program have been refactored into versions I can live with, and which are saved here without any further modifications of mine after this last prompt.
 
 <br/>
 
@@ -398,7 +396,9 @@ My guess for now is "yes".
 
 But what do the experts say? See for example:
 
-[Evaluating Code Slop in Long-Horizon Coding Agents](https://arxiv.org/html/2612.01914v1), 01 Dec 2026 by Shubham Gandhi, Shyam Agarwal, Nachiket Kotalwar, & Atharva Naik, Carnegie Mellon University
+[Evaluating Code Slop in Long-Horizon Coding Agents](https://arxiv.org/html/2612.01914v1)
+
+01 Dec 2026, by Shubham Gandhi, Shyam Agarwal, Nachiket Kotalwar, & Atharva Naik, Carnegie Mellon University:
 
 > ..We therefore argue that coding agents should be evaluated by the maintainability of their work as well as by whether they complete tasks.
 
