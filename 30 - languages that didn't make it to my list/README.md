@@ -11,7 +11,7 @@ Table of contents:
 - [Futhark](#futhark)
 - [Old computer programming languages learning new tricks](#old-computer-programming-languages-learning-new-tricks)
 - [Languages that were too slow](#languages-that-were-too-slow)
-- [Lambda Prolog (λProlog)](#tbd)
+- [Lambda Prolog (λProlog)](#lambda-prolog-%CE%BBprolog)
 - [Miranda](#miranda)
 - [Raku](#raku)
 - [Wolfram Language](#wolfram-language)
