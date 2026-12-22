@@ -279,7 +279,12 @@ This program, and also the [complete microbenchmark program](random_bitstring_an
 
 So with Elpi, I diverged from my usual pattern and started directly with (interactive) AI coding.
 
-At first, I entered this prompt in OpenCode (with an established account at OpenRouter and a connection to Muse Ember 1.1, which was then "free" to use), with a **working** Elpi installation ready at my development system in order to let the coding agent generate a tested Elpi program locally: **Prompt #1**
+I provided the coding agent:
+
+- a working Elpi installation at my development system in order to let the coding agent generate a tested Elpi program (for interpretation) locally
+- SWI Prolog source file [./random_streams_for_perf_stats.P](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/random_streams_for_perf_stats.P) and an executable version of it to be potentially run for tests by the coding agent
+
+Then, I entered the following prompt in OpenCode (with an established account at OpenRouter and a connection to Muse Ember 1.1, which was then "free" to use): **Prompt #1**
 
 > Transpile program ./random_streams_for_perf_stats.P for SWI Prolog into a program for the Embeddable Lambda Prolog Interpreter (Elpi): https://github.com/LPCIC/elpi
 >
@@ -372,12 +377,16 @@ Lesson to learn from this episode:
 
 > [!IMPORTANT]
 > Have at least a superficial view into the source code after the **first** AI generated program!
+> 
 > architecture OK?
+> 
 > algorithm(s) OK?
+> 
 > constant, variable, function and module names OK?
+> 
 > what else?
 
-Because if issues like these are not corrected early on, they may lead to an unnecessarily inferior and human unreadable source code basis of the whole AI generated software project!
+Because if issues like these are not corrected early on, they may lead to an unnecessarily inferior and human unreadable source code basis of the whole AI generated software project.
 
 <br/>
 
