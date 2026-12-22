@@ -16,6 +16,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [Map coloring problem of Germany](#map-coloring-problem-of-germany)
 - [Unaltered transpilations from SWI Prolog with _agentic coding_](#tbd)
+- [spagetti](#tbd)
 
 <br/>
 
@@ -256,7 +257,7 @@ Where the swift SWI Prolog just takes around 700 milliseconds, Elpi is the slowe
 
 <br/>
 
-## Unaltered transpilations from SWI Prolog with _agentic coding_
+## Unaltered transpilations from SWI Prolog with _agentic coding_, and how not to conduct AI coding
 
 Not surprisingly, [the "speed part" of the microbenchmark program in Elpi](./random_streams_for_perf_stats.elpi) is also not on the fast side with an execution time of over 3 seconds:
 
@@ -273,13 +274,130 @@ sys	0m0.034s
 $
 ```
 
+<br/>
+
 This program, and also the [complete microbenchmark program](random_bitstring_and_flexible_password_generator.elpi) have been
 [again](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/master/03%20-%20source%20code/01%20-%20imperative%20languages/Pony#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding) transpiled by AI coding agent OpenCode and Meta's Muse Ember 1.1 LLM (Large Language Model) in three runs.
 
+So, with Elpi I diverged from my usual pattern and started directly with (interactive) AI coding.
 
+At first, I entered this prompt in OpenCode (with an established account at OpenRouter and a connection to Muse Ember 1.1, which was then "free" to use), with a **working** Elpi installation ready at my development system in order to let the coding agent generate a tested Elpi program locally:
 
+> Transpile program ./random_streams_for_perf_stats.P for SWI Prolog into a program for the Embeddable Lambda Prolog Interpreter (Elpi): https://github.com/LPCIC/elpi
+>
+> Keep the terminal output of the SWI Prolog executable program faithfully:
+> 
+> $ ./random_streams_for_perf_stats
+>
+>
+> generating a random bit stream...
+> 
+> Bit stream has been written to disk under name:  random_bitstring.bin
+> 
+> Byte stream has been written to disk under name: random_bitstring.byte
+>
+> $
+>
+> Run the Elpi program like this:
+> 
+> $ elpi random_streams_for_perf_stats.elpi -test 2>/dev/null
+
+<br/>
+
+However, while producing correct results (after working on it for only 2 minutes), the generated program showed a deficit when I tested it. So, I entered a second prompt (which shows the advantage of working interactively with OpenCode):
+
+> Program ./random_streams_for_perf_stats.elpi basically works, but there is no error handling when trying to write strings to files like in the SWI Prolog program!
+>
+> In case of a problem, the Elpi program in its current version just terminates, which is not the targeted behavior!
+>
+> Instead, an error message should be printed to the normal standard output and not to the error output to not be suppressed by the redirection with 2>/dev/null.
+>
+> The Elpi program should just continue with the remaining tasks if there is an error when trying to write to a file.
+
+After another 3 minutes, I got a better working program.
+
+<br/>
+
+So, I expanded the AI coding work - preliminarily as it became obvious only later! - to the complete microbenchmark program:
+
+> Program ./random_streams_for_perf_stats.elpi now works fine and should serve as the basis for a bigger program in Elpi.
+>
+> So, transpile program ./random_bitstring_and_flexible_password_generator.P for SWI Prolog into an Elpi program.
+>
+> Keep the terminal output of the SWI Prolog executable program faithfully, here for only positive outcomes for example:
+>
+> $ ./random_bitstring_and_flexible_password_generator
+>
+>
+> generating a random bit stream...
+>
+> Bit stream has been written to disk under name:  random_bitstring.bin
+>
+> Byte stream has been written to disk under name: random_bitstring.byte
+>
+>
+> Password of 12 printable chars OK? 'y' or another integer number >= 8: y
+>
+> Do you want me to use special characters like .;,+*... ? 'y' or 'n': y
+>
+> Your password of 12 characters is: usi@Vr@#)d}_
+>
+> $
+>
+> Run the Elpi program like this:
+>
+> $ elpi random_bitstring_and_flexible_password_generator.elpi -test 2>/dev/null
+
+<br/>
+
+While the generated program worked correctly according to my manual tests, only now I had a view into its source code.
+
+That was careless and naive, because:
+
+> Elpi program ./random_bitstring_and_flexible_password_generator.elpi works, but its architecture is wrong, and thus of its base program random_streams_for_perf_stats.elpi.
+>
+> Func write-to-file is calling func's bits-loop and hex-loop, which is too late.
+>
+> Instead of individual func's bits-loop and hex-loop, there should be only one recursive masterloop function like in the SWI Prolog programs.
+>
+> The masterloop function should also return a list of its generated random integer numbers to the main function.
+> 
+> The masterloop should also return two lists of binary and hexadecimal strings from these random numbers to the main function, which are then concatenated in the main function into two big strings, which are then written to their individual files.
+>
+> Only the random integer numbers in the list which is made in the masterloop function, and not newly created ones, are to be used for the following password generation.
+
+And indeed, OpenCode and the LLM now also saw this architectural deficit, and both program have been refactored into version I can live with.
+
+So, both programs:
+
+- []()
+- [random_bitstring_and_flexible_password_generator.elpi](./random_bitstring_and_flexible_password_generator.elpi)
+
+..are saved here without any further modifications by me after this last prompt.
+
+<br/>
+
+Lesson to learn from this episode:
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+Have at least a superficial view into the source code of the **first** AI generated program:
+
+- architecture OK?
+- constant, variable, function and module names OK?
+
+Because if basic issues are not corrected early on, they may lead to an unnecessarily inferior and human unreadable source code basis of the whole project!
+
+<br/>
+
+Which made me think this:
+
+## Is unattended AI coding leading to unmaintainable and unreadable software?
 
 tbd
+
+tbd --> link to front page
 
 <br/>
 
