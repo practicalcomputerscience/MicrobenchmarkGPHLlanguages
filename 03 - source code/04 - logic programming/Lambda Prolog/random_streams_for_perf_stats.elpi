@@ -1,0 +1,216 @@
+% random_streams_for_perf_stats.elpi
+%
+% Transpiled from random_streams_for_perf_stats.P (SWI-Prolog).
+%
+% Run with:
+%   elpi random_streams_for_perf_stats.elpi -test 2>/dev/null
+%
+% SWI -> Elpi notes:
+% - The SWI entry point random_streams_for_perf_stats/0 becomes main/0,
+%   which is the predicate run by Elpi's -test option.
+% - SWI's format(atom(Bits), "~|~`0t~2r~16+", [NewSeed]) becomes
+%   bitstring/1: exactly 16 binary digits, zero-padded, most
+%   significant bit first.
+% - SWI's format(atom(Hex0), "~|~`0t~16R~4+", [NewSeed]) followed by
+%   downcase_atom/2 becomes hexstring/1: exactly 4 lowercase hex
+%   digits, zero-padded.
+% - SWI's random_between(1, 65520, X0) becomes random.int/2 plus 1:
+%   Elpi's random.int Bound gives a value in [0, Bound), so
+%   random.int 65520 R followed by Seed0 is R + 1 gives [1, 65520].
+% - As in SWI, there is a single recursive masterloop/5 which,
+%   from Seed0, returns three lists: the generated random integers
+%   themselves and, from those same integers, the corresponding
+%   binary and hexadecimal strings.  main concatenates each string
+%   list into one big string (std.string.concat, cf. SWI
+%   atomic_list_concat/2) and hands each big string to
+%   write-to-file/3, which writes it to its individual file --
+%   generation is not repeated inside the file-writing predicate.
+% - On a write failure the SWI program prints
+%     \ncould not write to file: FILE -- ERROR
+%   to user_error.  Here that message is printed to std_out instead
+%   (so that it is not suppressed by 2>/dev/null), the corresponding
+%   success message is omitted, and the remaining file is still
+%   attempted; main always finishes by printing a newline, exactly
+%   like the SWI program.  See check-can-write/1 for why Elpi needs
+%   a writability probe to achieve this continue-on-error behaviour.
+% - Elpi's print/1 .. would insert spaces between its arguments and
+%   append a newline, so the raw output/2 on std_out is used to
+%   reproduce the SWI write/format output byte for byte:
+%
+%     \ngenerating a random bit stream...
+%     \nBit stream has been written to disk under name:␣␣random_bitstring.bin
+%     \nByte stream has been written to disk under name:␣random_bitstring.byte\n
+%
+%   (Note the two spaces after "name:" in the Bit line and the single
+%   space in the Byte line, exactly as in the SWI program.)
+
+%-----------------------------------------------------------------------------%
+% Bit string: 16 binary digits, zero-padded, most significant bit first.
+% E.g. input 10120 gives "0010011110001000".
+% Pow runs 32768, 16384, ..., 1, 0.  The "0" base clause is matched
+% by pattern and cut before Pow is ever used as a divisor.
+
+func bitstring int -> string.
+
+bitstring Seed Bits :- bits-aux Seed 32768 Bits.
+
+func bits-aux int, int -> string.
+
+bits-aux _ 0 "" :- !.
+bits-aux Seed Pow Bits :-
+  Pow i> 0,
+  Bit is (Seed div Pow) mod 2,
+  Pow2 is Pow div 2,
+  bits-aux Seed Pow2 Rest,
+  Char is chr(48 + Bit),          % 48 is the code of "0"
+  Bits is Char ^ Rest.
+
+%-----------------------------------------------------------------------------%
+% Hex string: 4 lowercase hex digits, zero-padded.
+% E.g. input 10120 gives "2788".
+% Pow runs 4096, 256, 16, 1, 0 (the "0" clause is cut, as above).
+
+func hexstring int -> string.
+
+hexstring Seed Hex :- hex-aux Seed 4096 Hex.
+
+func hex-aux int, int -> string.
+
+hex-aux _ 0 "" :- !.
+hex-aux Seed Pow Hex :-
+  Pow i> 0,
+  Nibble is (Seed div Pow) mod 16,
+  hexdigit Nibble Digit,
+  Pow2 is Pow div 16,
+  hex-aux Seed Pow2 Rest,
+  Hex is Digit ^ Rest.
+
+% One lowercase hex digit for a nibble in 0..15.
+% 48 is "0"; for 10..15, 87 + Nibble gives "a" (97) .. "f" (102).
+
+func hexdigit int -> string.
+
+hexdigit Nibble Digit :-
+  Nibble i< 10,
+  Char is chr(48 + Nibble),
+  Digit = Char,
+  !.
+hexdigit Nibble Digit :-
+  Char is chr(87 + Nibble),
+  Digit = Char.
+
+%-----------------------------------------------------------------------------%
+% The single recursive master loop, cf. SWI masterloop/5: it
+% returns, in sync, the list X of generated random integers and
+% the lists of their binary and hexadecimal string representations.
+% main (below) concatenates those lists into big strings and
+% writes them to the files; no values are generated again there.
+
+func masterloop int, int -> list int, list string, list string.
+
+masterloop 0 _ [] [] [] :- !.
+masterloop Length Seed [NewSeed|RestX] [Bits|RestBits] [Hex|RestHex] :-
+  Length i> 0,
+  NewSeed is (17364 * Seed) mod 65521,
+  bitstring NewSeed Bits,
+  hexstring NewSeed Hex,
+  NewLength is Length - 1,
+  masterloop NewLength NewSeed RestX RestBits RestHex.
+
+% Per-file writing with error handling, cf. SWI write_to_file/3.
+%
+% Elpi has no catch/try, and open_out/output/flush/close_out report
+% OS failures as fatal errors (unlike the sys.* predicates they have
+% no diagnostic-returning variant), so a failed open would abort the
+% whole query.  To mirror the SWI catch-and-continue semantics,
+% check-can-write/1 first probes, with non-fatal operations only,
+% whether the file can be written:
+%   - sys.is_directory with diagnostic "ok" detects a directory
+%     (also via a symlink to one): reported as "Is a directory";
+%   - otherwise a one-byte append-and-truncate probe is run through
+%     system/1, whose exit status comes back as an ordinary int
+%     (the shell's own stderr is discarded).  The probe fails for a
+%     read-only file, for a missing file in a non-writable directory
+%     and for a target such as /dev/full where even one byte cannot
+%     be written, while succeeding for a missing file in a writable
+%     directory.  system/1 returns no errno text, so such failures
+%     are reported as the generic reason "Permission denied" (the
+%     accurate OS reason for the read-only file/directory cases).
+% Only after a successful probe are the fatal-error builtins called.
+% The file names in this program are known literals without any
+% shell-special characters, so quoting them in the probe is safe here.
+
+% SWI catch handler, except that the message goes to std_out (not
+% user_error) so it survives redirection of stderr.  No trailing
+% newline: the next message (or main's final newline) starts with
+% one, exactly as with the SWI format/2 strings.
+
+func report-could-not-write string, string.
+
+report-could-not-write File Reason :-
+  output std_out "\ncould not write to file: ",
+  output std_out File,
+  output std_out " -- ",
+  output std_out Reason,
+  flush std_out.
+
+% ok if File can be written, error Reason otherwise (diagnostic).
+
+func check-can-write string -> diagnostic.
+
+check-can-write File Diag :-
+  if (sys.is_directory File ok)
+    (Diag = error "Is a directory")
+    (Cmd is "(printf x >> '" ^ File ^ "' && : > '" ^ File ^ "') 2>/dev/null",
+     system Cmd Rc,
+     if (Rc = 0) (Diag = ok) (Diag = error "Permission denied")).
+
+% SWI write_to_file(FileName, Content, FileType): Content is the
+% big string already concatenated by main from the masterloop list.
+% This predicate always succeeds: on failure it reports the error
+% on std_out and returns normally, so main continues with the other
+% file.  On success the stream is flushed and closed before the
+% corresponding success message (without a trailing newline).
+
+func write-to-file string, string, string.
+
+write-to-file File Content FileType :-
+  check-can-write File Diag,
+  if (Diag = ok)
+    (open_out File S,
+     output S Content,
+     flush S,
+     close_out S,
+     if (FileType = "bit")
+       (output std_out "\nBit stream has been written to disk under name:  ", output std_out File)
+       (output std_out "\nByte stream has been written to disk under name: ", output std_out File),
+     flush std_out)
+    (Diag = error Reason, report-could-not-write File Reason).
+
+%-----------------------------------------------------------------------------%
+% Entry point (SWI: random_streams_for_perf_stats/0).
+
+func main.
+
+main :-
+  random.self_init,
+  random.int 65520 Rnd,
+  Seed0 is Rnd + 1,               % SWI: random_between(1, 65520, Seed0)
+
+  output std_out "\ngenerating a random bit stream...",
+  flush std_out,
+
+  % One masterloop call produces all three lists (the integer list
+  % itself is not needed by this program, cf. "_" in SWI); main
+  % concatenates the string lists into the two big strings.
+  masterloop 62500 Seed0 _X BitsX BitsHex,
+  std.string.concat "" BitsX BitsXStr,
+  std.string.concat "" BitsHex BitsHexStr,
+
+  % Each write-to-file call is independent: a failure is reported
+  % on std_out inside the call and this program continues with the
+  % remaining file instead of terminating.
+  write-to-file "random_bitstring.bin" BitsXStr "bit",
+  write-to-file "random_bitstring.byte" BitsHexStr "byte",
+
+  output std_out "\n".
