@@ -3,6 +3,8 @@
 > 
 > Everything after chapter "Installation and compilation tips" is about _agentic coding_, and not really about Tcl anymore. For me, the Tcl language has just become a good test case for agentic coding. Tcl is not really your "plain vanilla" programming language, though it's an "academically correct" language.
 
+LLM = [Large Language Model](https://en.wikipedia.org/wiki/Large_language_model)
+
 <br/>
 
 # Tcl
