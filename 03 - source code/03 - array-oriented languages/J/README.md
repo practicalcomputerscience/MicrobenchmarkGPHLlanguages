@@ -24,7 +24,7 @@ All in all, J seems to be a more modern version of the original APL (A Programmi
 
 ## Installation tips
 
-As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) somehow.
+As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) (*) somehow.
 
 Since I'm still running the X11 Windowing System (for my remote desktop system) on my Ubuntu testing system, I **first** installed as advised Xlib's libXcursor functions: 
 
@@ -38,13 +38,39 @@ $
 
 Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with _export PATH="$HOME/j9.7/bin:$PATH"_ (in this order to avoid conflicts!), and activated it with running: _$ source ~/.bashrc_
 
-The _/jinstall.sh_ script also installed 4 desktop icons, which should be made executable by clicking "Allow Launching" at their right mouse button menus:
+The _jinstall.sh_ script also installed 4 desktop icons, which should be made executable by clicking "Allow Launching" at their right mouse button menus:
 
 ![plot](./J's%20allow%20launching%20at%20icons.png)
 
-tbd
+<br/>
+
+Double-clicking on icon "jc9.7" opens the **J** **c**onsole (terminal), where I enter the _Running J_ example given at (*) from above:
+
+```
+   2 + 3
+5
+   exit ''  # this command closes the J console
+```
+
+By the way: pressing the arrow-up key gets you command _exit ''_; then pressing ENTER is exiting that J console.
 
 <br/>
+
+J code can also be scripted too: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
+
+Here's how to get the _sumsquares_ example running as a _~.js_ script (which is not JavaScript!):
+
+```
+$ cat > sumsquares.js <<'EOF'
+echo +/*:0".>,.2}.ARGV
+exit''
+EOF
+$ jconsole ./sumsquares.js  1 2 3 4
+30
+$ 
+```
+
+tbd 
 
 <br/>
 
