@@ -4,7 +4,7 @@
 
 https://www.lix.polytechnique.fr/Labo/Dale.Miller/lProlog/
 
-TL;DR: for more general purpose programming use the Embeddable Lambda Prolog Interpreter (Elpi) (instead of teyjus Lambda Prolog): https://github.com/LPCIC/elpi
+TL;DR: for more general purpose programming use the Embeddable Lambda Prolog Interpreter (Elpi) (instead of Teyjus Lambda Prolog): https://github.com/LPCIC/elpi
 
 ---
 
@@ -25,7 +25,7 @@ Table of contents:
 The idea of Lambda Prolog is to "program with Higher-Order Logic": https://www.cambridge.org/core/books/programming-with-higherorder-logic/90460BBDEF7ADE2B2B738DD05A39ECC5
 
 Though, I'm not doing that here, because I'm just using this language as another general purpose, high-level programming language to implement my microbenchmark program, and
-to see how it's comparing to the numerous other implementations with "normal" Prolog systems.
+to see how it's comparing to the numerous other implementations with "normal" [Prolog](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#prolog) systems.
 
 Core idea of Lambda Prolog is its support of the:
 
@@ -37,18 +37,19 @@ from https://github.com/teyjus/teyjus.
 
 ### Using the Embeddable Lambda Prolog Interpreter (Elpi)
 
-At first, I decided against using the "usual" Teyjus implementation (https://teyjus.cs.umn.edu/), because these sources haven't been updated since 2024: https://github.com/teyjus/teyjus
+At first, I decided against using the "usual" Teyjus implementation (https://teyjus.cs.umn.edu/), because these sources haven't been updated since 2024 as of December 2026: https://github.com/teyjus/teyjus, while the [Embeddable Lambda Prolog Interpreter (Elpi)](https://lpcic.github.io/elpi/index.html) is regularly updated, at least as of December 2026: https://github.com/LPCIC/elpi. 
 
-The [Embeddable Lambda Prolog Interpreter (Elpi)](https://lpcic.github.io/elpi/index.html) is regularly updated, at least as of December 2026: https://github.com/LPCIC/elpi,
-and I don't have to use this λProlog implementation embedded in an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) program, the environment Elpi is meant for:
+Additionally, I don't have to use this λProlog implementation embedded in an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) program, the environment Elpi is meant for:
 
-- the Elpi interpreter allows to run Elpi programs directly (but needs a suitable OCaml ecosystem installed on the executing Linux system)
+- the Elpi interpreter allows to run Elpi programs directly on the console, but needs a suitable OCaml ecosystem installed at the executing Linux system
 - embedding Elpi source code into an OCaml program is apparently (still) a complex affair: [Embedding and extending Elpi](https://lpcic.github.io/elpi/embedding.html)
 
 <br/>
 
-But only later, when I tried to transpile the nicely working Elpi solution (a Google AI transpilation from the SWI Prolog solution)
-into an equivalent Teyjus Lambda Prolog solution, I learned the hard way why not to use Teyjus Lambda Prolog for my purposes: 
+But only later, when I tried to transpile the nicely [working Elpi solution](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog/graph_4coloring_Germany.elpi) of
+[the map coloring problem of Germany with 16 states and 4 colors](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog#the-map-coloring-problem-of-germany-with-16-states-and-4-colors),
+a Google AI transpilation from the [SWI Prolog solution](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/04%20-%20logic%20programming/Prolog/graph_4coloring_Germany2c_SWI.pl),
+into an equivalent Teyjus Lambda Prolog solution, I learned why not to use Teyjus Lambda Prolog for my purposes: 
 
 > [!NOTE]
 > While also Teyjus Lambda Prolog knows [lists](https://teyjus.cs.umn.edu/old/language/teyjus_7.html) (of course), it doesn't feature a _findall_ predicate!
@@ -95,7 +96,7 @@ My streamlined version of [Elpi — Embeddable λProlog Interpreter](https://lpc
 Start with having an [OCaml](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages/OCaml#ocaml) installation ready. 
 
 When installing Elpi, it may happen that OCaml's package manager _opam_ downgrades an existing OCaml installation to make Elpi work!
-In in this case, you may later switch back manually to a prior OCaml installation like this:
+In this case, you may later switch back manually to a prior OCaml installation like this:
 
 ```
 $ ~/bin/opam switch import "~/.opam/default/.opam-switch/backup/state-<timestamp>.export"
