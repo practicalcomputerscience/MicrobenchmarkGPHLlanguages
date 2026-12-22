@@ -29,7 +29,7 @@ from [Where the speed comes from](https://github.com/aardappel/goose#where-the-s
 
 </br> 
 
-Benchmarking has been done on a Windows 11 (AMD64) system, see at: [Environment](https://github.com/aardappel/goose/blob/master/bench/results.md#environment).
+That benchmarking has been done on a Windows 11 (AMD64) system, see at [Environment](https://github.com/aardappel/goose/blob/master/bench/results.md#environment).
 
 </br>
 
