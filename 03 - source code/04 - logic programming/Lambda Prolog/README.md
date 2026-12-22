@@ -275,11 +275,11 @@ $
 <br/>
 
 This program, and also the [complete microbenchmark program](random_bitstring_and_flexible_password_generator.elpi) have been
-[again](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/master/03%20-%20source%20code/01%20-%20imperative%20languages/Pony#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding) transpiled by AI coding agent OpenCode and Meta's Muse Ember 1.1 LLM (Large Language Model) in three runs.
+[again](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/master/03%20-%20source%20code/01%20-%20imperative%20languages/Pony#pony-or-how-to-master-a-difficult-programming-language-in-the-age-of-agentic-coding) transpiled by AI coding agent OpenCode and Meta's Muse Ember 1.1 LLM (Large Language Model) in four runs.
 
-So, with Elpi I diverged from my usual pattern and started directly with (interactive) AI coding.
+So with Elpi, I diverged from my usual pattern and started directly with (interactive) AI coding.
 
-At first, I entered this prompt in OpenCode (with an established account at OpenRouter and a connection to Muse Ember 1.1, which was then "free" to use), with a **working** Elpi installation ready at my development system in order to let the coding agent generate a tested Elpi program locally:
+At first, I entered this prompt in OpenCode (with an established account at OpenRouter and a connection to Muse Ember 1.1, which was then "free" to use), with a **working** Elpi installation ready at my development system in order to let the coding agent generate a tested Elpi program locally: **Prompt #1**
 
 > Transpile program ./random_streams_for_perf_stats.P for SWI Prolog into a program for the Embeddable Lambda Prolog Interpreter (Elpi): https://github.com/LPCIC/elpi
 >
@@ -302,7 +302,7 @@ At first, I entered this prompt in OpenCode (with an established account at Open
 
 <br/>
 
-However, while producing correct results (after working on it for only 2 minutes), the generated program showed a deficit when I tested it. So, I entered a second prompt (which shows the advantage of working interactively with OpenCode):
+However, while producing correct results (after working on it for only 2 minutes), the generated program showed a deficit when I tested it. So, I entered a second prompt (which shows the advantage of working interactively with OpenCode): **Prompt #2**
 
 > Program ./random_streams_for_perf_stats.elpi basically works, but there is no error handling when trying to write strings to files like in the SWI Prolog program!
 >
@@ -316,7 +316,7 @@ After another 3 minutes, I got a better working program.
 
 <br/>
 
-So, I expanded the AI coding work - preliminarily as it became obvious only later! - to the complete microbenchmark program:
+Then I expanded the AI coding work - preliminarily as it became obvious later! - to the complete microbenchmark program: **Prompt #3**
 
 > Program ./random_streams_for_perf_stats.elpi now works fine and should serve as the basis for a bigger program in Elpi.
 >
@@ -348,9 +348,9 @@ So, I expanded the AI coding work - preliminarily as it became obvious only late
 
 <br/>
 
-While the generated program worked correctly according to my manual tests, only now I had a view into its source code.
+While the generated program worked correctly according to my manual tests, only then I had a view into its source code.
 
-That was careless and naive, because:
+That was careless and naive, because: **Prompt #4**
 
 > Elpi program ./random_bitstring_and_flexible_password_generator.elpi works, but its architecture is wrong, and thus of its base program random_streams_for_perf_stats.elpi.
 >
@@ -364,38 +364,34 @@ That was careless and naive, because:
 >
 > Only the random integer numbers in the list which is made in the masterloop function, and not newly created ones, are to be used for the following password generation.
 
-And indeed, OpenCode and the LLM now also saw this architectural deficit, and both program have been refactored into version I can live with.
-
-So, both programs:
-
-- []()
-- [random_bitstring_and_flexible_password_generator.elpi](./random_bitstring_and_flexible_password_generator.elpi)
-
-..are saved here without any further modifications by me after this last prompt.
+And indeed, OpenCode and the LLM now also saw this **architectural deficit**, and both program have been refactored into versions I can live with, and which are saved here without any further modifications of mine after last prompt #4.
 
 <br/>
 
 Lesson to learn from this episode:
 
 > [!IMPORTANT]
-> Key information users need to know to achieve their goal.
+> Have at least a superficial view into the source code after the **first** AI generated program!
+> architecture OK?
+> algorithm(s) OK?
+> constant, variable, function and module names OK?
+> what else?
 
-Have at least a superficial view into the source code of the **first** AI generated program:
-
-- architecture OK?
-- constant, variable, function and module names OK?
-
-Because if basic issues are not corrected early on, they may lead to an unnecessarily inferior and human unreadable source code basis of the whole project!
+Because if issues like these are not corrected early on, they may lead to an unnecessarily inferior and human unreadable source code basis of the whole AI generated software project!
 
 <br/>
 
-Which made me think this:
+Which made me think of this:
 
 ## Is unattended AI coding leading to unmaintainable and unreadable software?
 
-tbd
+My guess for now is "yes".
 
-tbd --> link to front page
+But what do the experts say? See for example:
+
+[Evaluating Code Slop in Long-Horizon Coding Agents](https://arxiv.org/html/2612.01914v1), 01 Dec 2026 by Shubham Gandhi, Shyam Agarwal, Nachiket Kotalwar, & Atharva Naik, Carnegie Mellon University
+
+> ..We therefore argue that coding agents should be evaluated by the maintainability of their work as well as by whether they complete tasks.
 
 <br/>
 
