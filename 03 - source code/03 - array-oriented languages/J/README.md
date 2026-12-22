@@ -4,15 +4,13 @@
 
 https://code.jsoftware.com/wiki/Main_Page
 
-https://code.jsoftware.com/wiki/Category:Home
-
-https://www.jsoftware.com/#/README
+[Overview](https://www.jsoftware.com/#/README)
 
 https://github.com/jsoftware/jsource
 
 <br/>
 
-I have chosen J over APL and other "truly" array-oriented languages because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
+I have chosen J over APL, and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
 Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
@@ -26,7 +24,9 @@ All in all, J seems to be a more modern version of the original APL (A Programmi
 
 ## Installation tips
 
-As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) somehow, since I'm still running the X11 Windowing System (for my remote desktop system), I **first** installed as advised Xlib's libXcursor functions: 
+As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) somehow.
+
+Since I'm still running the X11 Windowing System (for my remote desktop system) on my Ubuntu testing system, I **first** installed as advised Xlib's libXcursor functions: 
 
 ```
 $ sudo apt install libxcb-cursor0
@@ -36,13 +36,13 @@ $ curl -fsSL jsoftware.com/download/j9.7/jinstall.sh | sh -s  # this default ins
 $ 
 ```
 
-Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with _export PATH="$PATH:$HOME/j9.7/bin"_, and activated it with running: _$ source ~/.bashrc_
+Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with _export PATH="$HOME/j9.7/bin:$PATH"_ (in this order to avoid conflicts!), and activated it with running: _$ source ~/.bashrc_
 
 The _/jinstall.sh_ script also installed 4 desktop icons, which should be made executable by clicking "Allow Launching" at their right mouse button menus:
 
-![plot](./J's%20allow%20launching%20at%20icons.png.png)
+![plot](./J's%20allow%20launching%20at%20icons.png)
 
-
+tbd
 
 <br/>
 
