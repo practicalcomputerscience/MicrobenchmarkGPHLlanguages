@@ -56,7 +56,7 @@ into an equivalent Teyjus Lambda Prolog solution, I learned why not to use Teyju
 
 And this fact makes quick programming of a constraint satisfaction problem a challenge in this Lambda Prolog implementation from my point of view.
 
-Elpi has numerous examples with _findall_, for example in source file [findall.elpi](https://github.com/LPCIC/elpi/blob/master/tests/sources/findall.elpi):
+Whereas Elpi has numerous examples with _findall_, for example in source file [findall.elpi](https://github.com/LPCIC/elpi/blob/master/tests/sources/findall.elpi):
 
 ```
 $ elpi ./findall.elpi -test 2>/dev/null
