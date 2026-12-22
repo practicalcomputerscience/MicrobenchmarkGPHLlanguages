@@ -26,23 +26,25 @@ All in all, J seems to be a more modern version of the original APL (A Programmi
 
 ## Installation tips
 
-I got me file _j9.6_linux64.tar.gz_, where everything is already compiled, from here: [System/Installation/J9.6/Zips](https://code.jsoftware.com/wiki/System/Installation/J9.6/Zips) at chapter "Linux / FreeBSD / OpenBSD", extracted it and expanded my _PATH_ environment variable in the _~/.bashrc_ config file with:
+As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) somehow, since I'm still running the X11 Windowing System (for my remote desktop system), I **first** installed as advised Xlib's libXcursor functions: 
 
 ```
-TBD
+$ sudo apt install libxcb-cursor0
+...
+$ curl -fsSL jsoftware.com/download/j9.7/jinstall.sh | sh -s  # this default installation takes some time!
+...
+$ 
 ```
 
-Then, I started the _$ jconsole_ and there entered these commands ("J sentences") from chapter "Finish Installation":
+Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with _export PATH="$PATH:$HOME/j9.7/bin"_, and activated it with running: _$ source ~/.bashrc_
 
-```
-load 'pacman'
-'install' jpkg '*'
-exit 0
-```
+The _/jinstall.sh_ script also installed 4 desktop icons, which should be made executable by clicking "Allow Launching" at their right mouse button menus:
 
-This will install 3 icons on the Ubuntu desktop in the lower right-hand corner.
+![plot](./J's%20allow%20launching%20at%20icons.png.png)
 
-TBD
+
+
+<br/>
 
 <br/>
 
