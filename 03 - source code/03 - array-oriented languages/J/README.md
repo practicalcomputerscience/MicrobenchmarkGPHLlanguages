@@ -181,7 +181,7 @@ However, I think that this is a justified shortcut in order to get a very idioma
 
 tbd
 
-After the Pony implementation at user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Google AI,
+After the Pony implementation at user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement,
 we see another low-level implementation of reading user input at the terminal into a string:
 
 ```
