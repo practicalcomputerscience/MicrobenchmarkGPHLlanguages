@@ -154,9 +154,9 @@ and [Is unattended AI coding leading to unmaintainable and unreadable software?]
 
 <br/>
 
-So, I started only with prompt coding with Google AI to transpile a comment stripped down version of [RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java) into J version [random_streams_for_perf_stats.ijs](./random_streams_for_perf_stats.ijs):
+So, I started only with prompt coding with Google AI to transpile a comment stripped version of [RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java) into J version [random_streams_for_perf_stats.ijs](./random_streams_for_perf_stats.ijs):
 
-> Can you transpile a Java program into one of programming language J (https://code.jsoftware.com/wiki/Main_Page)? (here follows an almost completely comment stripped down version of RandomStreamsForPerfStats.java)
+> Can you transpile a Java program into one of programming language J (https://code.jsoftware.com/wiki/Main_Page)? (here follows an almost completely comment stripped version of RandomStreamsForPerfStats.java)
 
 Why Java this time and not Groovy as my usual source language?
 
