@@ -1,7 +1,13 @@
 
 2026-01-05: work in progress
 
-tbd: use J's regular expressions from _regex.ijs_ from https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/regex.ijs
+tbd: test random_bitstring_and_flexible_password_generator.ijs in Windows 11, specifically this falling back mechanism:
+
+```
+  NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
+  seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''
+  9!:1 seed
+```
 
 <br/>
 
@@ -236,7 +242,11 @@ After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got a workin
 >
 >   if. WITH_SPECIAL_CHARS do. pattern =. print_re end.
 
+<br/>
+
 After this prompt I got a J script implementation I can live with: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
+
+It's nice to see that also J can make use of the PCRE2 (Perl Compatible Regular Expressions, version 2) library at [regex.ijs](https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/regex.ijs).
 
 <br/>
 
@@ -273,6 +283,14 @@ from [Files 1!:](https://www.jsoftware.com/help/dictionary/dx001.htm)
 
 In the whole J sources, I didn't find any alternative script example on how to read user input at the terminal/console into a variable.
 So, it looks like that above low-level solution, which is tapping into "UNIX" C sources with shared library [unxlib 'c'](https://code.jsoftware.com/wiki/Standard_Library/unxlib#unxlib), is the only viable solution at the moment.
+
+<br/>
+
+### J in Windows
+
+
+
+<br/>
 
 <br/>
 
