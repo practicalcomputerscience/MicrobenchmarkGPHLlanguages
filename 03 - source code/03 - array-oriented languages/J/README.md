@@ -183,7 +183,7 @@ However, I think that this is a justified shortcut in order to get a very idioma
 
 <br/>
 
-Only then I turned to agentic coding, again with Meta's Muse Ember's 1.1 (when Free), and asked for this job:
+Only then I turned to agentic coding, again with OpenCode, OpenRouter and Meta's Muse Ember's 1.1 (when Free), and asked for this job:
 
 > J script (https://github.com/jsoftware/jsource) ./random_streams_for_perf_stats.ijs is the first part of transpiled Java program ./RandomBitstringAndFlexiblePasswordGenerator.java.
 >
@@ -209,8 +209,8 @@ Only then I turned to agentic coding, again with Meta's Muse Ember's 1.1 (when F
 > 
 > Do you want me to use special characters like .;,+*... ? 'y' or 'n': y
 >
->
 > Your password of 12 characters is: R~)3,FL2_[3N
+> 
 > $
 >
 > Run the J script like this:
