@@ -10,7 +10,20 @@ https://github.com/jsoftware/jsource
 
 [Vocabulary ](https://www.jsoftware.com/help/dictionary/vocabul.htm)
 
+---
+
+Table of contents:
+
+- [Motivation]()
+- [Installation tips](#installation-tips)
+- [JQt Labs](#jqt-labs)
+- [Supervised transpilations from Java sources with prompt and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-and-agentic-coding)
+
 <br/>
+
+---
+
+## Motivation
 
 I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
@@ -20,7 +33,7 @@ To me, J seems to be a more modern version of the original APL (A Programming La
 
 <br/>
 
-J combines low-level aspects like this definition:
+J combines low-level aspects (my wording) like this definition:
 
 ```
 9!:1 seed
@@ -40,8 +53,6 @@ _!:_ is a _**conjunction**_ ("a connection"), where integer scalar left and righ
 These conjunctions are used a lot in the J microbenchmark scripts.
 
 <br/>
-
----
 
 ## Installation tips
 
