@@ -2,11 +2,9 @@
 
 # J
 
-[The J programming language](https://www.jsoftware.com)
+[The J programming language](https://www.jsoftware.com) + [Overview](https://www.jsoftware.com/#/README)
 
 https://code.jsoftware.com/wiki/Main_Page
-
-[Overview](https://www.jsoftware.com/#/README)
 
 https://github.com/jsoftware/jsource
 
@@ -22,13 +20,13 @@ To me, J seems to be a more modern version of the original APL (A Programming La
 
 <br/>
 
-J combines low-level aspects like this:
+J combines low-level aspects like this definition:
 
 ```
 9!:1 seed
 ```
 
-..with abstract ones like this:
+..with abstract ones like these definitions:
 
 ```
   x0 =. 1 + ? m - 1
