@@ -51,7 +51,23 @@ $ curl -fsSL jsoftware.com/download/j9.7/jinstall.sh | sh -s  # this default ins
 $ 
 ```
 
-Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with: _export PATH="$HOME/j9.7/bin:$PATH"_ (in this order to avoid conflicts!), and activated it with running: _$ source ~/.bashrc_
+Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with:
+
+```
+export PATH="$HOME/j9.7/bin:$PATH"
+```
+
+..in this order for _PATH_ to avoid conflicts with Java (_jconsole_ there is a graphical tool that monitors the performance and resource consumption of Java applications),
+and activated it. Finally, make a version check to make sure what command _jconsole_ really opens:
+
+```
+$ source ~/.bashrc
+$ jconsole -version
+j9.7.1/j64avx2/linux/commercial/www.jsoftware.com/2026-04-06T04:03:13/clang-14-0-0/SLEEF=1
+$
+```
+
+<br/>
 
 The _jinstall.sh_ script also installed 4 desktop icons, which should be made executable by clicking "Allow Launching" at their right mouse button menus:
 
