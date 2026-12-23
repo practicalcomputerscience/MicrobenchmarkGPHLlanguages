@@ -226,6 +226,8 @@ Only then I turned to agentic coding, again with OpenCode, OpenRouter and Meta's
 >
 > $ jconsole ./random_bitstring_and_flexible_password_generator.ijs
 
+<br/>
+
 After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got a working J script, which needed one more prompt because of:
 
 > J script ./random_bitstring_and_flexible_password_generator.ijs works, but it's not using regular expressions for alnum_re and print_re like in the original Java program ./RandomBitstringAndFlexiblePasswordGenerator.java
@@ -245,6 +247,8 @@ After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got a workin
 <br/>
 
 After this prompt I got a J script implementation I can live with: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
+
+<br/>
 
 It's nice to see that also J can make use of the PCRE2 (Perl Compatible Regular Expressions, version 2) library at [regex.ijs](https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/regex.ijs).
 
