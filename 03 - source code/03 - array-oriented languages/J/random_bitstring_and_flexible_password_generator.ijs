@@ -12,7 +12,6 @@ NB. j9.7.1/j64avx2/linux/commercial/www.jsoftware.com/2026-04-06T04:03:13/clang-
 NB. $
 NB.
 NB.
-NB. completely built by OpenCode, OpenRouter and Muse Ember 1.1 (when free) in 6m 13s with 213.6 tok/s:
 NB. Transpiled from RandomBitstringAndFlexiblePasswordGenerator.java.
 NB. The first part (generating and writing the random bit/byte streams) is
 NB. taken from random_streams_for_perf_stats.ijs, the rest (the prompts and
@@ -190,10 +189,16 @@ main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
   NB.   Pattern alnum_re = Pattern.compile("[A-Za-z0-9]");
   NB.   Pattern print_re = Pattern.compile("[!-~]");
   NB.   Pattern pattern  = WITH_SPECIAL_CHARS ? print_re : alnum_re;
-  NB. Here the two patterns are the corresponding character sets themselves,
-  NB. and matching a character is membership in the set (e.):
-  alnum_re =. '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-  print_re =. (33 + i. 94) { a.
+  NB. Here the regex.ijs utilities (PCRE2, loaded by the jconsole profile) are
+  NB. used correspondingly: rxcomp compiles a pattern and returns a handle,
+  NB. and pattern rxeq char is Java's pattern.matcher(char).matches(),
+  NB. i.e. the pattern must match the whole (here single-character) subject:
+  NB. rxutf8 0 first, as the patterns and the (char) values 0..255 taken from
+  NB. x are plain ASCII bytes, and PCRE2 UTF-8 mode would error out on the
+  NB. literal2 form of characters above 127 taken from a.:
+  rxutf8 0
+  alnum_re =. rxcomp '[A-Za-z0-9]'
+  print_re =. rxcomp '[!-~]'
   pattern  =. alnum_re
   if. WITH_SPECIAL_CHARS do. pattern =. print_re end.
 
@@ -211,12 +216,12 @@ main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
     char0 =. (2 #. '01' i. bin0_0) { a.
     char1 =. (2 #. '01' i. bin0_1) { a.
 
-    if. char0 e. pattern do.
+    if. pattern rxeq char0 do.
       pw_chars =. pw_chars , char0
       i =. i + 1
     end.
 
-    if. (char1 e. pattern) *. i < N_CHAR do.
+    if. (pattern rxeq char1) *. i < N_CHAR do.
       pw_chars =. pw_chars , char1
       i =. i + 1
     end.
