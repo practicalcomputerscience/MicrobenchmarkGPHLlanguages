@@ -37,6 +37,10 @@ J combines low-level aspects like this:
   x    =. step ^: (i. END) x0
 ```
 
+_!:_ is a _**conjunction**_ ("a connection"), where integer scalar left and right arguments produce a verb, see at [Appendix A. Foreign Conjunction](https://www.jsoftware.com/help/dictionary/xmain.htm).
+
+These conjunctions are used a lot in the J microbenchmark scripts.
+
 <br/>
 
 ---
@@ -93,17 +97,21 @@ By the way: pressing the arrow-up key gets you command _exit ''_; then pressing 
 
 J code can be shell scripted too: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
 
-Here's how I got me the _sumsquares_ example running as a _~.js_ script (which is not JavaScript!) on the J console:
+Here's how I got me the _sumsquares_ example running as a _~.ijs_ script on the J console:
 
 ```
-$ cat > sumsquares.js <<'EOF'
+$ cat > sumsquares.ijs <<'EOF'
 echo +/*:0".>,.2}.ARGV
 exit''
 EOF
-$ jconsole ./sumsquares.js  1 2 3 4
+$ jconsole ./sumsquares.ijs  1 2 3 4
 30
 $ 
 ```
+
+> J definitions are stored in ASCII plain text files called scripts. J scripts usually have a filename suffix of ijs.
+
+from [J System Overview](https://www.jsoftware.com/help/user/overview.htm).
 
 <br/>
 
