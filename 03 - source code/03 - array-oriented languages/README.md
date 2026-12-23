@@ -67,7 +67,7 @@ It looks like that this language, just like many others, just fizzled out: https
 
 <br/>
 
-(*) the landscape of the descendants of J, starting with K, looks confusing to me. Apparently, Q was the first descendant of K, and now Q has become q: https://code.kx.com/q4m3/ It seems that terminology work at kx.com is an ongoing thing: _Monadic and dyadic are now respectively unary and binary; verbs are now operators and keywords; and adverbs are iterators._ from the Preface as of 2025-10-22)
+(*) the landscape of the descendants of J, starting with K, looks confusing to me. Apparently, Q was the first descendant of K, and now Q has become q: https://code.kx.com/q4m3/ It seems that terminology work at kx.com is an ongoing thing: _Monadic and dyadic are now respectively unary and binary; verbs are now operators and keywords; and adverbs are iterators._ from the Preface as of 2025-10-22.
 
 <br/>
 
