@@ -132,6 +132,42 @@ The source code for the demo's etc. is located in subdirectories of the _**~/j9.
 
 <br/>
 
+### Supervised transpilations from Java sources with prompt and agentic coding
+
+Learning from [Unaltered transpilations from SWI Prolog with agentic coding, and how not to conduct AI coding](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#unaltered-transpilations-from-swi-prolog-with-agentic-coding-and-how-not-to-conduct-ai-coding)
+and [Is unattended AI coding leading to unmaintainable and unreadable software?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#is-unattended-ai-coding-leading-to-unmaintainable-and-unreadable-software) at the SWI Prolog to Lambda Prolog transpilations, I did the Java to J transpilations more carefully.
+
+<br/>
+
+So, I started only with prompt coding with Google AI to transpile a comment stripped down version of [RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java) into J version [random_streams_for_perf_stats.ijs](./random_streams_for_perf_stats.ijs):
+
+> Can you transpile a Java program into one of programming language J (https://code.jsoftware.com/wiki/Main_Page)? (here follows an almost completely comment stripped down version of RandomStreamsForPerfStats.java)
+
+Why Java this time and not Groovy as my usual source language?
+
+I thought that with an exotic target language like J, I would better use a more verbose and common language like similar Java as the source language:
+
+- 101 (Java) versus 95 (Groovy) source lines of code, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)
+
+Then I only changed cosmetics and added more comments at Google AI's program version, often only to improve my own understanding.
+
+Google AI itself, and without me asking for it, did not implement the definitions of strings _bitsXStr_ and _bitsHexStr_ inside some "masterloop", which just doesn't exist in the J implementation:
+
+```
+...
+  step =. m | c + a * ]
+  x    =. step ^: (i. END) x0
+
+  bitsXStrTotal   =. , '01' {~ (16 # 2) #: x
+  bitsHexStrTotal =. , '0123456789abcdef' {~ (4 # 16) #: x
+...
+```
+
+This is a major aberration from all other implementations of the "speed part" of the microbenchmark program, and thus the complete microbenchmark program!
+However, I think that this is a justified shortcut in order to get a very idiomatic J implementation of the microbenchmark program.
+
+<br/>
+
 tbd
 
 <br/>
