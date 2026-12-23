@@ -156,7 +156,7 @@ So, I started only with prompt coding with Google AI to transpile a comment stri
 
 Why Java this time and not Groovy as my usual source language?
 
-I thought that with an exotic target language like J, I would better use a more verbose and common language like similar Java as the source language:
+I thought that with an exotic target language like J, I would better use a more verbose and common language like similar Java:
 
 - 101 (Java) versus 95 (Groovy) source lines of code, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)
 
