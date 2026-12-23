@@ -57,7 +57,7 @@ Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file w
 export PATH="$HOME/j9.7/bin:$PATH"
 ```
 
-..in this order for _PATH_ to avoid conflicts with Java (_jconsole_ there is a graphical tool that monitors the performance and resource consumption of Java applications),
+..in that order for _PATH_ to avoid conflicts with Java (_jconsole_ there is a graphical tool that monitors the performance and resource consumption of Java applications),
 and activated it. Finally, make a version check to make sure what command _jconsole_ really opens:
 
 ```
