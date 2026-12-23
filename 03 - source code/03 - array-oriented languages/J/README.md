@@ -21,7 +21,7 @@ Table of contents:
 - [Motivation](#motivation)
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
-- [Supervised transpilations from Java sources with prompt and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-and-agentic-coding)
+- [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
 
 <br/>
 
@@ -147,7 +147,7 @@ The source code for the demo's etc. is located in subdirectories of the _**~/j9.
 
 <br/>
 
-## Supervised transpilations from Java sources with prompt and agentic coding
+## Supervised transpilations from Java sources with prompt coding and agentic coding
 
 Learning from [Unaltered transpilations from SWI Prolog with agentic coding, and how not to conduct AI coding](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#unaltered-transpilations-from-swi-prolog-with-agentic-coding-and-how-not-to-conduct-ai-coding)
 and [Is unattended AI coding leading to unmaintainable and unreadable software?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#is-unattended-ai-coding-leading-to-unmaintainable-and-unreadable-software) at the SWI Prolog to Lambda Prolog transpilations, I did the Java to J transpilations more carefully.
