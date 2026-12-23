@@ -108,7 +108,7 @@ Also beware of chapter [Building a better Pony compiler for potentially much fas
 
 ## Reading user input from the keyboard into a string in Pony
 
-As as 2026-12-17, this is the final version of a re-usable **user defined function** to read user input at the terminal until he presses the [ENTER] key into a string for further processing. This function is called two times from the (one) _env_ Environment.
+As as 2026-12-17, this is the final version of a re-usable **user defined function** to read user input into a string at the terminal until the user presses the [ENTER] key. This function is called two times from the (one) _env_ Environment.
 
 Later, Google AI did some modest simplification of an already simplified version of mine, based on OpenCodes's and Meta's Muse Ember 1.1 original version (which works fine!), and which I retained in a [block comment](./random_bitstring_and_flexible_password_generator.pony#L333):
 
