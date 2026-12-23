@@ -220,12 +220,27 @@ Only then I turned to agentic coding, again with OpenCode, OpenRouter and Meta's
 >
 > $ jconsole ./random_bitstring_and_flexible_password_generator.ijs
 
-After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got this working J script, which I didn't further modify: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
+After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got a working J script, which needed one more prompt because of:
+
+> J script ./random_bitstring_and_flexible_password_generator.ijs works, but it's not using regular expressions for alnum_re and print_re like in the original Java program ./RandomBitstringAndFlexiblePasswordGenerator.java
+> 
+> But the J language has a script which defines regular expression utilities at: https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/regex.ijs
+> 
+> So, could you please use these regular expression utilities to refactor these and their following definitions in the J script?
+> 
+>   alnum_re =. '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+>
+>   print_re =. (33 + i. 94) { a.
+>
+>   pattern  =. alnum_re
+>
+>   if. WITH_SPECIAL_CHARS do. pattern =. print_re end.
+
+After this prompt I got a J script implementation I can live with: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
 
 <br/>
 
-After the Pony implementation with user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement,
-we see another low-level implementation of reading user input at the terminal into a string:
+After the Pony implementation with user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement, we see another low-level implementation of reading user input at the terminal into a string:
 
 ```
 flush_stdout_spec =: (unxlib 'c') , ' fflush > i x'
