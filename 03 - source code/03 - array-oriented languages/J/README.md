@@ -37,7 +37,7 @@ J combines low-level aspects like this:
   x    =. step ^: (i. END) x0
 ```
 
-_!:_ is a _**conjunction**_ ("a connection"), where integer scalar left and right arguments produce a verb, see at [Appendix A. Foreign Conjunction](https://www.jsoftware.com/help/dictionary/xmain.htm).
+_!:_ is a _**conjunction**_ ("a connection"), where integer scalar left and right arguments produce a verb (like in _9!:1 seed_), see at [Appendix A. Foreign Conjunction](https://www.jsoftware.com/help/dictionary/xmain.htm).
 
 These conjunctions are used a lot in the J microbenchmark scripts.
 
@@ -95,9 +95,9 @@ By the way: pressing the arrow-up key gets you command _exit ''_; then pressing 
 
 <br/>
 
-J code can be shell scripted too: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
+J code is to be scripted: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
 
-Here's how I got me the _sumsquares_ example running as a _~.ijs_ script on the J console:
+Here's how I got me the _sumsquares_ example running as a _~.ijs_ script file on the J console:
 
 ```
 $ cat > sumsquares.ijs <<'EOF'
@@ -112,6 +112,11 @@ $
 > J definitions are stored in ASCII plain text files called scripts. J scripts usually have a filename suffix of ijs.
 
 from [J System Overview](https://www.jsoftware.com/help/user/overview.htm).
+
+_ijs_ stands for _Interpreted J Script_. Other extensions are:
+
+- _~.ijx_: Interpreted J eXecution log (interactive session windows)
+- _~.ijt_: Interpreted J Tutorial (interactive learning labs)
 
 <br/>
 
