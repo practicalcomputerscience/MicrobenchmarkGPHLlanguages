@@ -20,13 +20,30 @@ All in all, J seems to be a more modern version of the original APL (A Programmi
 
 <br/>
 
+J combines low-level aspects like this:
+
+```
+9!:1 seed
+```
+
+..with abstract ones like this:
+
+```
+  x0 =. 1 + ? m - 1
+  ...
+  step =. m | c + a * ]
+  x    =. step ^: (i. END) x0
+```
+
+<br/>
+
 ---
 
 ## Installation tips
 
 As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) (*) somehow.
 
-Since I'm still running the X11 Windowing System (for my remote desktop system) on my Ubuntu testing system, I **first** installed Xlib's libXcursor functions: 
+Since I'm still running the X11 Windowing System for my remote desktop system on my Ubuntu testing system, I **first** installed Xlib's libXcursor functions: 
 
 ```
 $ sudo apt install libxcb-cursor0
@@ -58,7 +75,7 @@ By the way: pressing the arrow-up key gets you command _exit ''_; then pressing 
 
 J code can be shell scripted too: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
 
-Here's how to get the _sumsquares_ example running as a _~.js_ script (which is not JavaScript!) on the J console:
+Here's how I got me the _sumsquares_ example running as a _~.js_ script (which is not JavaScript!) on the J console:
 
 ```
 $ cat > sumsquares.js <<'EOF'
@@ -82,12 +99,12 @@ Access them with double-clicking on the "jqt9.7" icon on the desktop to open **J
 
 <br/>
 
-The source code for the demo's etc. is located under the _**~/j9.7/addons**_ directory.
+The source code for the demo's etc. is located at the _**~/j9.7/addons**_ directory.
 
 <br/>
 
 tbd
 
-
+<br/>
 
 ##_end
