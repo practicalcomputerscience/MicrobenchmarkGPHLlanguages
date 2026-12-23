@@ -10,7 +10,7 @@ https://github.com/jsoftware/jsource
 
 <br/>
 
-I have chosen J over APL, and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
+I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
 Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
@@ -26,7 +26,7 @@ All in all, J seems to be a more modern version of the original APL (A Programmi
 
 As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) (*) somehow.
 
-Since I'm still running the X11 Windowing System (for my remote desktop system) on my Ubuntu testing system, I **first** installed as advised Xlib's libXcursor functions: 
+Since I'm still running the X11 Windowing System (for my remote desktop system) on my Ubuntu testing system, I **first** installed Xlib's libXcursor functions: 
 
 ```
 $ sudo apt install libxcb-cursor0
@@ -36,7 +36,7 @@ $ curl -fsSL jsoftware.com/download/j9.7/jinstall.sh | sh -s  # this default ins
 $ 
 ```
 
-Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with _export PATH="$HOME/j9.7/bin:$PATH"_ (in this order to avoid conflicts!), and activated it with running: _$ source ~/.bashrc_
+Then, I expanded the _PATH_ environment variable in my _~/.bashrc_ config file with: _export PATH="$HOME/j9.7/bin:$PATH"_ (in this order to avoid conflicts!), and activated it with running: _$ source ~/.bashrc_
 
 The _jinstall.sh_ script also installed 4 desktop icons, which should be made executable by clicking "Allow Launching" at their right mouse button menus:
 
@@ -56,9 +56,9 @@ By the way: pressing the arrow-up key gets you command _exit ''_; then pressing 
 
 <br/>
 
-J code can also be scripted too: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
+J code can be shell scripted too: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
 
-Here's how to get the _sumsquares_ example running as a _~.js_ script (which is not JavaScript!):
+Here's how to get the _sumsquares_ example running as a _~.js_ script (which is not JavaScript!) on the J console:
 
 ```
 $ cat > sumsquares.js <<'EOF'
@@ -80,8 +80,13 @@ Access them with double-clicking on the "jqt9.7" icon on the desktop to open **J
 
 ![plot](./jqt%209.7.1%2C%20An%20Idiosyncratic%20Introduction%20to%20J.png)
 
+<br/>
+
 The source code for the demo's etc. is located under the _**~/j9.7/addons**_ directory.
 
+<br/>
+
+tbd
 
 
 
