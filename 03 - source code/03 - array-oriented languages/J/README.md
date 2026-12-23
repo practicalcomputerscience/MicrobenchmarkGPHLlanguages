@@ -1,5 +1,9 @@
 2026-01-05: work in progress
 
+tbd: final version of C-based user defined function _read_line_: at random_bitstring_and_flexible_password_generator.ijs ??
+
+<br/>
+
 # J
 
 [The J programming language](https://www.jsoftware.com) + [Overview](https://www.jsoftware.com/#/README)
@@ -156,7 +160,7 @@ So, I started only with prompt coding with Google AI to transpile a comment stri
 
 Why Java this time and not Groovy as my usual source language?
 
-I thought that with an exotic target language like J, I would better use a more verbose and common language like similar Java:
+I thought that with an exotic target language like J, I would better use a more verbose and common, but also similar language like Java:
 
 - 101 (Java) versus 95 (Groovy) source lines of code, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)
 
@@ -179,9 +183,42 @@ However, I think that this is a justified shortcut in order to get a very idioma
 
 <br/>
 
-tbd
+Only then I turned to agentic coding, again with Meta's Muse Ember's 1.1 (when Free), and asked for this job:
 
-After the Pony implementation at user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement,
+> J script (https://github.com/jsoftware/jsource) ./random_streams_for_perf_stats.ijs is the first part of transpiled Java program ./RandomBitstringAndFlexiblePasswordGenerator.java.
+>
+> Now the job is to transpile the rest of ./RandomBitstringAndFlexiblePasswordGenerator.java into a J script.
+>
+> So, script ./random_streams_for_perf_stats.ijs shall serve as a basis for this job.
+>
+> Keep the terminal output of the Java program faithfully and also its architecture and names, here for only positive outcomes for example:
+>
+> $ java RandomBitstringAndFlexiblePasswordGenerator.java
+>
+>
+> generating a random bit stream...
+>
+> Bit stream has been written to disk under name:  random_bitstring.bin
+> 
+> Byte stream has been written to disk under name: random_bitstring.byte
+>
+> Password of 12 printable chars OK? 'y' or another integer number >= 8: y
+>
+> Do you want me to use special characters like .;,+*... ? 'y' or 'n': y
+>
+> Your password of 12 characters is: R~)3,FL2_[3N
+>
+> $
+>
+> Run the J script like this:
+>
+> $ jconsole ./random_bitstring_and_flexible_password_generator.ijs
+
+After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got this working J script, which I didn't further modify: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
+
+<br/>
+
+After the Pony implementation with user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement,
 we see another low-level implementation of reading user input at the terminal into a string:
 
 ```
@@ -206,8 +243,6 @@ read_line =: 3 : 0
   line
 )
 ```
-
-tbd
 
 <br/>
 
