@@ -70,8 +70,19 @@ $ jconsole ./sumsquares.js  1 2 3 4
 $ 
 ```
 
-tbd 
-
 <br/>
+
+### JQt Labs
+
+A good resource to learn some J language are the interactive tutorials called _Labs_: [Guides/StudioForExplorers](https://code.jsoftware.com/wiki/Guides/StudioForExplorers)
+
+Access them with double-clicking on the "jqt9.7" icon on the desktop to open **JQt**, the Qt IDE (Integrated Development Environment)) for J. Then select _Help_ --> _Studio_ --> _Labs..._, and here _An Idiosyncratic Introduction to J_ for example:
+
+![plot](./jqt%209.7.1%2C%20An%20Idiosyncratic%20Introduction%20to%20J.png)
+
+The source code for the demo's etc. is located under the _**~/j9.7/addons**_ directory.
+
+
+
 
 ##_end
