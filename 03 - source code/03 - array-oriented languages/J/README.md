@@ -1,6 +1,7 @@
+
 2026-01-05: work in progress
 
-tbd: final version of C-based user defined function _read_line_: at random_bitstring_and_flexible_password_generator.ijs ??
+tbd: use J's regular expressions from _regex.ijs_ from https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/regex.ijs
 
 <br/>
 
@@ -13,6 +14,8 @@ https://code.jsoftware.com/wiki/Main_Page
 https://github.com/jsoftware/jsource
 
 [Vocabulary ](https://www.jsoftware.com/help/dictionary/vocabul.htm)
+
+<br/>
 
 ---
 
@@ -246,6 +249,15 @@ read_line =: 3 : 0
   line
 )
 ```
+
+Here's the explicit statement that conjunction _1!:1 1_ does not work within a script:
+
+> 1 read from the keyboard (does not work within a script)
+
+from [Files 1!:](https://www.jsoftware.com/help/dictionary/dx001.htm)
+
+In the whole J sources, I didn't find any alternative script example on how to read user input at the terminal/console into a variable.
+So, it looks like that above low-level solution, which is tapping into "UNIX" C sources with shared library [unxlib 'c'](https://code.jsoftware.com/wiki/Standard_Library/unxlib#unxlib), is the only viable solution at the moment.
 
 <br/>
 
