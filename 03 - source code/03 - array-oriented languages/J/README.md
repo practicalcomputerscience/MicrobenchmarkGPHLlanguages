@@ -14,7 +14,7 @@ https://github.com/jsoftware/jsource
 
 Table of contents:
 
-- [Motivation]()
+- [Motivation](#motivation)
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-and-agentic-coding)
@@ -58,7 +58,7 @@ These conjunctions are used a lot in the J microbenchmark scripts.
 
 As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) (*) somehow.
 
-Since I'm still running the X11 Windowing System for my remote desktop system on my Ubuntu testing system, I **first** installed Xlib's libXcursor functions: 
+Since I'm still running the X11 Windowing System for the remote desktop system on my Ubuntu testing system, I **first** installed Xlib's libXcursor functions: 
 
 ```
 $ sudo apt install libxcb-cursor0
@@ -143,7 +143,7 @@ The source code for the demo's etc. is located in subdirectories of the _**~/j9.
 
 <br/>
 
-### Supervised transpilations from Java sources with prompt and agentic coding
+## Supervised transpilations from Java sources with prompt and agentic coding
 
 Learning from [Unaltered transpilations from SWI Prolog with agentic coding, and how not to conduct AI coding](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#unaltered-transpilations-from-swi-prolog-with-agentic-coding-and-how-not-to-conduct-ai-coding)
 and [Is unattended AI coding leading to unmaintainable and unreadable software?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/04%20-%20logic%20programming/Lambda%20Prolog#is-unattended-ai-coding-leading-to-unmaintainable-and-unreadable-software) at the SWI Prolog to Lambda Prolog transpilations, I did the Java to J transpilations more carefully.
@@ -174,7 +174,7 @@ Google AI itself, and without me asking for it, did not implement the definition
 ...
 ```
 
-This is a major aberration from all other implementations of the "speed part" of the microbenchmark program, and thus the complete microbenchmark program!
+This is a **major aberration** from all other implementations of the "speed part" of the microbenchmark program, and thus the complete microbenchmark program!
 However, I think that this is a justified shortcut in order to get a very idiomatic J implementation of the microbenchmark program.
 
 <br/>
