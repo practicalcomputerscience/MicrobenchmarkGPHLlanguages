@@ -10,6 +10,8 @@ https://code.jsoftware.com/wiki/Main_Page
 
 https://github.com/jsoftware/jsource
 
+[Vocabulary ](https://www.jsoftware.com/help/dictionary/vocabul.htm)
+
 <br/>
 
 I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
