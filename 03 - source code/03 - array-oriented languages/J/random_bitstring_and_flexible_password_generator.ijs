@@ -12,7 +12,7 @@ NB. j9.7.1/j64avx2/linux/commercial/www.jsoftware.com/2026-04-06T04:03:13/clang-
 NB. $
 NB.
 NB.
-NB. completely built by Muse Ember 1.1 Free in 6m 13s with 213.6 tok/s:
+NB. completely built by OpenCode, OpenRouter and Muse Ember 1.1 (when free) in 6m 13s with 213.6 tok/s:
 NB. Transpiled from RandomBitstringAndFlexiblePasswordGenerator.java.
 NB. The first part (generating and writing the random bit/byte streams) is
 NB. taken from random_streams_for_perf_stats.ijs, the rest (the prompts and
