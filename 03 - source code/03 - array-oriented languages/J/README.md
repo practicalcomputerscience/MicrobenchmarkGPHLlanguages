@@ -195,6 +195,7 @@ Only then I turned to agentic coding, again with Meta's Muse Ember's 1.1 (when F
 >
 > $ java RandomBitstringAndFlexiblePasswordGenerator.java
 >
+>   
 >
 > generating a random bit stream...
 >
@@ -202,12 +203,14 @@ Only then I turned to agentic coding, again with Meta's Muse Ember's 1.1 (when F
 > 
 > Byte stream has been written to disk under name: random_bitstring.byte
 >
+>
 > Password of 12 printable chars OK? 'y' or another integer number >= 8: y
 >
+> 
 > Do you want me to use special characters like .;,+*... ? 'y' or 'n': y
 >
-> Your password of 12 characters is: R~)3,FL2_[3N
 >
+> Your password of 12 characters is: R~)3,FL2_[3N
 > $
 >
 > Run the J script like this:
