@@ -14,9 +14,7 @@ I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-orient
 
 Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
-While (also) confusing, J seems to have wide and deep documentation, which may be useful, since also J is not the easiest programming language to learn.
-
-All in all, J seems to be a more modern version of the original APL (A Programming Language): [APL Wiki](https://www.aplwiki.com/wiki/Main_Page), both invented by Kennet E. Iverson, plus Roger Hui for J.
+To me, J seems to be a more modern version of the original APL (A Programming Language): [APL Wiki](https://www.aplwiki.com/wiki/Main_Page), both invented by Kennet E. Iverson, plus Roger Hui for J.
 
 <br/>
 
@@ -99,7 +97,7 @@ Access them with double-clicking on the "jqt9.7" icon on the desktop to open **J
 
 <br/>
 
-The source code for the demo's etc. is located at the _**~/j9.7/addons**_ directory.
+The source code for the demo's etc. is located in subdirectories of the _**~/j9.7/addons**_ directory.
 
 <br/>
 
