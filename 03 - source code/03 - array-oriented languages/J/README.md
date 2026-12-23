@@ -106,7 +106,7 @@ By the way: pressing the arrow-up key gets you command _exit ''_; then pressing 
 
 J code is to be scripted: [Guides/J Shell Script](https://code.jsoftware.com/wiki/Guides/J_Shell_Script)
 
-Here's how I got me the _sumsquares_ example running as a _~.ijs_ script file on the J console:
+Here's how I got the _sumsquares_ example running as a _~.ijs_ script file on the J console:
 
 ```
 $ cat > sumsquares.ijs <<'EOF'
