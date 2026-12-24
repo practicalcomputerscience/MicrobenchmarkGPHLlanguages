@@ -1,8 +1,3 @@
-
-2026-01-05: work in progress
-
-<br/>
-
 # J
 
 [The J programming language](https://www.jsoftware.com) (+)
@@ -24,6 +19,7 @@ Table of contents:
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
 - [J also in Windows](#j-also-in-windows)
+- [The whole beauty of the complete microbenchmark program in J for Linux and Windows](#the-whole-beauty-of-the-complete-microbenchmark-program-in-j-for-linux-and-windows)
 
 <br/>
 
@@ -391,9 +387,11 @@ Remember that in case of a J script problem during its execution, just enter _**
 
 <br/>
 
-## The whole beauty of the complete microbenchmark program in J script for Linux and Windows
+## The whole beauty of the complete microbenchmark program in J for Linux and Windows
 
-tbd
+![plot](./random_bitstring_and_flexible_password_generator_beautification%20a.png)
+
+Made with https://hilite.me/ --> Language: J -->  Style: gruvbox-dark
 
 <br/>
 
