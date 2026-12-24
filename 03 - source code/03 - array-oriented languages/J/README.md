@@ -242,10 +242,11 @@ Though, global definitions like for example:
 ```
 
 ..should be located outside of the _main_ function like in other implementations if possible.
-But since these definitions are only located inside a public class in Java (and thus Groovy), they have been consequently placed inside a _main_ function. I didn't ask OpenCode to change this minor issue into something like this for example:
+But since these definitions are only located inside a public class in Java (and thus Groovy), they have been consequently placed inside a _main_ function by the AI coding agent.
+I didn't ask OpenCode to change this minor issue into something like this for example:
 
 ```
-END =: 62500  NB. 62500 for exactly 1M binary digits; 
+END =: 62500  NB. 62500 for exactly 1M binary digits; here a global END outside of main
 ```
   
 <br/>
