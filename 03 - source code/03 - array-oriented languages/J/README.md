@@ -1,21 +1,13 @@
 
 2026-01-05: work in progress
 
-tbd: test random_bitstring_and_flexible_password_generator.ijs in Windows 11, specifically this falling back mechanism:
-
-```
-  NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
-  seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''
-  9!:1 seed
-```
-
 <br/>
 
 # J
 
-[The J programming language](https://www.jsoftware.com) + [Overview](https://www.jsoftware.com/#/README)
+[The J programming language](https://www.jsoftware.com) (+)
 
-https://code.jsoftware.com/wiki/Main_Page
+[J Wiki](https://code.jsoftware.com/wiki/Main_Page)
 
 https://github.com/jsoftware/jsource
 
@@ -31,6 +23,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
+- [J also in Windows](#j-also-in-windows)
 
 <br/>
 
@@ -290,11 +283,117 @@ So, it looks like that above low-level solution, which is tapping into "UNIX" C 
 
 <br/>
 
-### J in Windows
+## J also in Windows
 
+I also installed J version 9.7 on my Windows 11 PC (for my Windows user only) to see how that goes: [System/Installation/J9.7/AIO](https://code.jsoftware.com/wiki/System/Installation/J9.7/AIO), with AIO = All-in-One
 
+J as an interpreted language should be portable, at least to some extent (+):
+
+> J is written in portable C and is available for Windows, Linux, Mac, iOS, Android and Raspberry Pi.
+
+J script [random_streams_for_perf_stats.ijs](./random_streams_for_perf_stats.ijs) just works in both operating systems (OS's), Linux and Windows unmodified.
+
+But until now, the complete microbenchmark program in J script didn't work in Windows because the user dialog was only low-level coded for Linux, not Windows (see above).
+
+So, I asked Google AI to get me a version for both operating systems (OS's), Linux and Windows. After a couple of prompts I got a working solution:
+
+```
+read_line_eof =: 0
+
+3 : 0 ''
+if. IFWIN do.
+  get_std_handle  =: 'kernel32 GetStdHandle > x i'
+  flush_buf_spec  =: 'kernel32 FlushFileBuffers > i x'
+  read_file_spec  =: 'kernel32 ReadFile i x *c i *i x'
+  stdin_handle    =: get_std_handle cd _10  NB. STD_INPUT_HANDLE  = (DWORD)-10
+  stdout_handle   =: get_std_handle cd _11  NB. STD_OUTPUT_HANDLE = (DWORD)-11
+else.
+  flush_stdout_spec =: (unxlib 'c') , ' fflush > i x'
+  read_stdin_spec   =: (unxlib 'c') , ' read x i *c i'
+end.
+''
+)
+
+read_line =: 3 : 0
+  read_line_eof =: 0
+  line =. ''
+  if. IFWIN do.
+    flush_buf_spec cd stdout_handle
+    while. 1 do.
+      r =. read_file_spec cd stdin_handle ; (1$' ') ; 1 ; (,0) ; 0
+      ok =. > 0 { r
+      n  =. > 4 { r
+      if. (ok = 0) +. (n <: 0) do.
+        read_line_eof =: 1
+        break.
+      end.
+      ch =. > 2 {:: r
+      if. ch = CR do. continue. end.
+      if. ch = LF do. break. end.
+      line =. line , ch
+    end.
+  else.
+    flush_stdout_spec cd 0
+    while. 1 do.
+      r =. read_stdin_spec cd 0 ; (1$' ') ; 1
+      if. (>{. r) <: 0 do.
+        read_line_eof =: 1
+        break.
+      end.
+      ch =. > 2 {:: r
+      if. ch = LF do. break. end.
+      line =. line , ch
+    end.
+  end.
+  line
+)
+
+...
+    answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks, a standard lib verb
+...    
+```
 
 <br/>
+
+I didn't bother with JQt, and instead run both J scripts on the Windows version of the J console.
+
+For efficiency, I opened a **PowerShell** (PS) in my Windows J project directory (which is not a JQt project directory), and ran there:
+
+```
+PS ...> C:\users\<my user>\appdata\local\programs\j9.7\bin\jconsole.exe .\random_streams_for_perf_stats.ijs
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+PS ...> $s = Get-Content -Raw .\random_bitstring.byte; $s.Substring(0, [Math]::Min(10, $s.Length))
+6c66255e20
+PS ...> C:\users\<my user>\appdata\local\programs\j9.7\bin\jconsole.exe .\random_streams_for_perf_stats.ijs
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+PS ...> $s = Get-Content -Raw .\random_bitstring.byte; $s.Substring(0, [Math]::Min(10, $s.Length))
+c74d4b0311
+PS ...> 
+```
+
+Apparently, the fallback possibility for a random seed is indeed working in a non-Linux OS, here Windows 11 (repeated runs yield a different, random byte stream):
+
+```
+  NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
+  seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''
+  9!:1 seed
+```
+
+<br/>
+
+Remember that in case of a J script problem during its execution, just enter _**exit 0**_, or so, to  close the J Console cleanly.
+
+<br/>
+
+## The whole beauty of the complete microbenchmark program in J script for Linux and Windows
+
+tbd
 
 <br/>
 
