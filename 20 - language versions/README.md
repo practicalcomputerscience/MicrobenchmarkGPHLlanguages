@@ -43,6 +43,7 @@ Haskell | The Glorious Glasgow Haskell Compilation System, version 9.10.3 | $ gh
 Haxe | 4.3.3; 1.15.0 | $ haxe --version; hl --version
 Hy | hy 1.3.0 | $ hy --version  # in Python 3.12.3 virtual environment
 Inko | inko 0.22.0; rustc 1.92.0 (ded5c06cf 2025-12-08);  21.1.8 | $ inko --version; rustc --version; llvm-config --version
+J | j9.7.1/j64avx2/linux/commercial/www.jsoftware.com/2026-04-06T04:03:13/clang-14-0-0/SLEEF=1 | $ jconsole -version
 Java | javac 25.0.2 | $ javac --version
 Julia | julia version 1.12.3 | $ julia --version
 Koka | Koka 3.2.9, 05:27:08 Sep 18 2026 (ghc release version) | $ koka --version
