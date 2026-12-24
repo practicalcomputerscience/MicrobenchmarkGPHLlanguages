@@ -8,8 +8,6 @@ https://github.com/jsoftware/jsource
 
 [Vocabulary ](https://www.jsoftware.com/help/dictionary/vocabul.htm)
 
-<br/>
-
 ---
 
 Table of contents:
