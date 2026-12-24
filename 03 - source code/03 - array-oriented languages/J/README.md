@@ -235,6 +235,19 @@ After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got a workin
 
 After this prompt I got a J script implementation I can live with: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
 
+Though, global definitions like for example:
+
+```
+  END =. 62500  NB. 62500 for exactly 1M binary digits
+```
+
+..should be located outside of the _main_ function like in other implementations if possible.
+But since these definitions are only located inside a public class in Java (and thus Groovy), they have been consequently placed inside a _main_ function. I didn't ask OpenCode to change this minor issue into something like this for example:
+
+```
+END =: 62500  NB. 62500 for exactly 1M binary digits; 
+```
+  
 <br/>
 
 It's nice to see that also J can make use of the PCRE2 (Perl Compatible Regular Expressions, version 2) library at [regex.ijs](https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/regex.ijs).
