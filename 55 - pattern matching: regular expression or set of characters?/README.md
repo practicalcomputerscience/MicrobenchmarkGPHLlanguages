@@ -131,6 +131,7 @@ Haskell | yes | | OK | non-POSIX patterns: _"^[!-~]$"_, _"^[A-Za-z0-9]$"_ | | 20
 Haxe | yes | | OK | non-POSIX patterns used for reliable processing at the target platform: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-05-27
 Hy | yes | | OK | non-POSIX patterns: _r"[!-~]+"_, _r"[A-Za-z0-9]+"_ | | 2026-07-01
 Inko |  |  | OK | _char_set_ is a _StringBuffer_ of allowed characters, partly compiled from codepoints, partly filled from a string | | 2026-06-06
+J | yes | | OK | non-POSIX patterns: _'[!-~]'_, _'[A-Za-z0-9]'_ | | 2026-12-24
 Java | yes | | OK | non-POSIX patterns: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-05-26
 Julia | yes |  | OK | non-POSIX patterns: _r"[!-~]+"_, _r"[A-Za-z0-9]+"_ | | 2026-05-28
 Koka | yes |  | OK | non-POSIX patterns: _regex(r"^[!-~]$")_, _regex(r"^[A-Za-z0-9]$")_ | | 2026-12-13
