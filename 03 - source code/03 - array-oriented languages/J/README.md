@@ -97,10 +97,8 @@ Double-clicking on icon "jc9.7" opens the **J** **c**onsole (terminal), where I 
 ```
    2 + 3
 5
-   exit ''  # this command closes the J console
+   exit ''  # this command closes the J console, or for simplicity: exit 0
 ```
-
-By the way: pressing the arrow-up key gets you command _exit ''_; then pressing ENTER is exiting that J console.
 
 <br/>
 
