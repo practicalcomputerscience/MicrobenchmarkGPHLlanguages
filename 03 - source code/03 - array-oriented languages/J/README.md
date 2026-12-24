@@ -160,7 +160,7 @@ I thought that with an exotic target language like J, I would better use a more 
 
 - 101 (Java) versus 95 (Groovy) source lines of code, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)
 
-Then I only changed cosmetics and added more comments at Google AI's program version, often only to improve my own understanding.
+Then I only changed cosmetics and added more comments at Google AI's program version to improve my own understanding.
 
 Google AI itself, and without me asking for it, did not implement the definitions of strings _bitsXStr_ and _bitsHexStr_ inside some "masterloop", which just doesn't exist in the J implementation:
 
@@ -289,7 +289,7 @@ J script [random_streams_for_perf_stats.ijs](./random_streams_for_perf_stats.ijs
 
 <br/>
 
-But until now, the complete microbenchmark program in J script didn't work in Windows because the user dialog was only low-level coded for Linux, not Windows (see above).
+But until now, the complete microbenchmark program in J script didn't work in Windows because the user dialog was only low-level coded for Linux (see above), not Windows.
 
 So, I asked Google AI to get me a version for both operating systems (OS's), Linux and Windows. After a couple of prompts I got a working solution:
 
