@@ -161,6 +161,7 @@ Smalltalk (GNU)   | 122 | interpreted, very mature language, though at least GNU
 Go                | 121 | compiled, mature language | 2026-05-28
 Goose             | 121 | compiled, very young language only from 2026 | 2026-12-13
 OCaml             | 120 | compiled, mature language; some user-defined functions needed | 2026-12-14
+J                 | 117 | interpreted, very mature language: some user-defined functions needed | 2026-12-24
 Koka              | 117 | compiled, young functional programming language: numerous user-defined functions needed | 2026-12-14
 Modula-3 (CM3)    | 117 | compiled, very mature language | 2026-07-19
 (Object) Free Pascal | 116 | compiled, very mature language | 2026-07-23
@@ -237,6 +238,7 @@ Haxe               | 2
 Haskell            | 8
 Hy                 | 2
 Inko               | 4
+J                  | 2
 Java               | 0
 Julia              | 0
 Koka               | 6
