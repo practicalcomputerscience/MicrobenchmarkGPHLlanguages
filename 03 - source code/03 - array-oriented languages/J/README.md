@@ -289,6 +289,8 @@ J as an interpreted language should be portable, at least to some extent (+):
 
 J script [random_streams_for_perf_stats.ijs](./random_streams_for_perf_stats.ijs) just works in both operating systems (OS's), Linux and Windows unmodified.
 
+<br/>
+
 But until now, the complete microbenchmark program in J script didn't work in Windows because the user dialog was only low-level coded for Linux, not Windows (see above).
 
 So, I asked Google AI to get me a version for both operating systems (OS's), Linux and Windows. After a couple of prompts I got a working solution:
