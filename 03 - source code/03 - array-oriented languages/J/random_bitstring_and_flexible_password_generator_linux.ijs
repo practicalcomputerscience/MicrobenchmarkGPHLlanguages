@@ -44,7 +44,7 @@ NB. stdout is flushed with libc fflush(NULL) first, so that a prompt written
 NB. without a trailing newline is visible before blocking on input.
 NB. read_line_eof is set to 1 when EOF is reached before a newline.
 
-NB. Google AI only for a Linux solution (2026-12-24):
+NB. here only a solution for Linux (2026-12-24):
 flush_stdout_spec =: (unxlib 'c') , ' fflush > i x'
 read_stdin_spec   =: (unxlib 'c') , ' read x i *c i'
 read_line_eof     =: 0
