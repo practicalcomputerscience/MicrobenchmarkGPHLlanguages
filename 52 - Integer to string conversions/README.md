@@ -58,6 +58,7 @@ Haskell | **user defined function** | **user defined function** | implicitly don
 Haxe |  **user defined function** | inbuilt function | integrated in user defined function for integer to binary string conversion; using inbuilt function at integer to hexa-decimal string conversion | 
 Hy | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Inko | **user defined function** | **user defined function** | implicitly done with a preset result string "0000000000000000" or "0000" respectively | 2026-08-17: refactored both user defined functions for better efficiency
+J | inbuilt function | inbuilt function | inbuilt function in both cases | 
 Java | inbuilt function | inbuilt function | inbuilt function in both cases |
 Julia | inbuilt function | inbuilt function | inbuilt function in both cases |
 Koka | **user defined function** | inbuilt function | integrated in user defined function for integer to binary string conversion; using inbuilt function at integer to hexa-decimal string conversion 
