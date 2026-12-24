@@ -12,7 +12,8 @@ NB. j9.7.1/j64avx2/linux/commercial/www.jsoftware.com/2026-04-06T04:03:13/clang-
 NB. $
 NB.
 NB.
-NB. Transpiled from RandomBitstringAndFlexiblePasswordGenerator.java.
+NB. Transpiled from RandomBitstringAndFlexiblePasswordGenerator.java by
+NB. OpenCode, OpenRouter and Meta's Muse Ember's 1.1 (when Free).
 NB. The first part (generating and writing the random bit/byte streams) is
 NB. taken from random_streams_for_perf_stats.ijs, the rest (the prompts and
 NB. the password generation) is the transpiled remainder of the Java program.
@@ -41,36 +42,56 @@ NB. (file descriptor 0) is read one byte at a time through libc read(2).
 NB. stdout is flushed with libc fflush(NULL) first, so that a prompt written
 NB. without a trailing newline is visible before blocking on input.
 NB. read_line_eof is set to 1 when EOF is reached before a newline.
-flush_stdout_spec =: (unxlib 'c') , ' fflush > i x'
-read_stdin_spec   =: (unxlib 'c') , ' read x i *c i'
-read_line_eof     =: 0
 
-read_line =: 3 : 0
-  flush_stdout_spec cd 0
-  read_line_eof =: 0
-  line =. ''
-  while. 1 do.
-    r =. read_stdin_spec cd 0 ; (1$' ') ; 1
-    if. (>{. r) <: 0 do.
-      read_line_eof =: 1
-      break.
-    end.
-    ch =. > 2 {:: r
-    if. ch = LF do. break. end.
-    line =. line , ch
-  end.
-  line
+NB. Google AI for a Linux and Windows solution:
+read_line_eof =: 0
+
+3 : 0 ''
+if. IFWIN do.
+  get_std_handle  =: 'kernel32 GetStdHandle > x i'
+  flush_buf_spec  =: 'kernel32 FlushFileBuffers > i x'
+  read_file_spec  =: 'kernel32 ReadFile i x *c i *i x'
+  stdin_handle    =: get_std_handle cd _10  NB. STD_INPUT_HANDLE  = (DWORD)-10
+  stdout_handle   =: get_std_handle cd _11  NB. STD_OUTPUT_HANDLE = (DWORD)-11
+else.
+  flush_stdout_spec =: (unxlib 'c') , ' fflush > i x'
+  read_stdin_spec   =: (unxlib 'c') , ' read x i *c i'
+end.
+''
 )
 
-trim_str =: 3 : 0
-  NB. Java's String.trim(): remove leading/trailing characters with code <= 32
-  while. 0 < #y do.
-    if. ({. a.i. y) <: 32 do. y =. }. y else. break. end.
+read_line =: 3 : 0
+  read_line_eof =: 0
+  line =. ''
+  if. IFWIN do.
+    flush_buf_spec cd stdout_handle
+    while. 1 do.
+      r =. read_file_spec cd stdin_handle ; (1$' ') ; 1 ; (,0) ; 0
+      ok =. > 0 { r
+      n  =. > 4 { r
+      if. (ok = 0) +. (n <: 0) do.
+        read_line_eof =: 1
+        break.
+      end.
+      ch =. > 2 {:: r
+      if. ch = CR do. continue. end.
+      if. ch = LF do. break. end.
+      line =. line , ch
+    end.
+  else.
+    flush_stdout_spec cd 0
+    while. 1 do.
+      r =. read_stdin_spec cd 0 ; (1$' ') ; 1
+      if. (>{. r) <: 0 do.
+        read_line_eof =: 1
+        break.
+      end.
+      ch =. > 2 {:: r
+      if. ch = LF do. break. end.
+      line =. line , ch
+    end.
   end.
-  while. 0 < #y do.
-    if. ({: a.i. y) <: 32 do. y =. }: y else. break. end.
-  end.
-  y
+  line
 )
 
 NB. end of user defined functions
@@ -142,7 +163,7 @@ main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
   answer =. 0
   while. -. answer do.
     stdout LF , 'Password of ' , (": N_CHAR) , ' printable chars OK? ''y'' or another integer number >= 8: '
-    answer_str =. trim_str (read_line '')
+    answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks, a standard lib verb
     if. read_line_eof *. 0 = #answer_str do. exit 1 end.
     NB. Java: answer_str.equals("y") -- by value (=), as read_line may return
     NB. a literal2 string, for which Match (-:) against a literal1 'y' fails:
@@ -170,7 +191,7 @@ main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
   answer =. 0
   while. -. answer do.
     stdout LF , 'Do you want me to use special characters like .;,+*... ? ''y'' or ''n'': '
-    answer_str =. trim_str (read_line '')
+    answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks, a standard lib verb
     if. read_line_eof *. 0 = #answer_str do. exit 1 end.
     is_y =. (1 = #answer_str) *. */ 'y' = answer_str
     if. is_y do.
