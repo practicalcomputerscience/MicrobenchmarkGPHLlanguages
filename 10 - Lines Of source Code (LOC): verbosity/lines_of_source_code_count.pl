@@ -7,7 +7,7 @@
 # 2026-07-01/05/08/12/16/19/20/24/28
 # 2026-12-03
 # 2026-12-09: Koka added; star_bwdslash_detected corrected into star_fwdslash_detected
-# 2026-12-13/16
+# 2026-12-13/16/24
 #
 #
 #
@@ -37,9 +37,10 @@ my $line_cmt_Basic_style = 0;
 my $line_cmt_Mercury_style = 0;  # %
 my $line_cmt_Fortran_style = 0;  # !
 my $line_cmt_COBOL_style = 0;    # *>
-my $line_cmt_Smalltalk_style = 0;    # "...": only these kind of comments are allowed (no block comments)
+my $line_cmt_Smalltalk_style = 0;   # "...": only these kind of comments are allowed (no block comments)
                                      # and no mixing within the same line with source code!!
 my $line_cmt_Forth_style = 0;    # \
+my $line_cmt_J_style = 0;        # NB.
 
 
 my $fwdslash_star_detected = 0;              # 0 is false --> use strict prevents using true or false
@@ -69,7 +70,7 @@ my $language_ext = $file;
 
 
 # language group without block comments:
-my @lang_grp1  = ("rs", "pl", "mojo", "roc", "adb", "zig", "inko", "cr", "gleam", "f90", "e", "coffee", "cob", "bal", "tcl", "factor", "fs", "awk");
+my @lang_grp1  = ("rs", "pl", "mojo", "roc", "adb", "zig", "inko", "cr", "gleam", "f90", "e", "coffee", "cob", "bal", "tcl", "factor", "fs", "awk", "ijs");
 my @lang_grp16 = ("hy");  # similar to Python, @lang_grp3: "document strings"
 
 
@@ -151,7 +152,13 @@ if ( grep(/^$language_ext$/, @lang_grp1)) {
                 if ($_ =~ /^\s*\\/) {
                   $line_cmt_Forth_style += 1;
                 } else {
-                  $source_code_line_count += 1;
+
+                  # case: NB. with optionally leading white spaces: J
+                  if ($_ =~ /^\s*NB\./) {
+                    $line_cmt_J_style += 1;
+                  } else {
+                    $source_code_line_count += 1;
+                  }
                 }
               }
             }
@@ -161,7 +168,6 @@ if ( grep(/^$language_ext$/, @lang_grp1)) {
     }
   }
 }
-
 
 
 if ( grep(/^$language_ext$/, @lang_grp2)) {
@@ -206,7 +212,6 @@ if ( grep(/^$language_ext$/, @lang_grp2)) {
     }
   }
 }
-
 
 
 if ( grep(/^$language_ext$/, @lang_grp3)) {
@@ -295,7 +300,6 @@ if ( grep(/^$language_ext$/, @lang_grp4)) {
 }
 
 
-
 if ( grep(/^$language_ext$/, @lang_grp5)) {
   while ( <FILE> ) {
     chomp( $_ );
@@ -359,7 +363,6 @@ if ( grep(/^$language_ext$/, @lang_grp6)) {
     }
   }
 }
-
 
 
 if ( grep(/^$language_ext$/, @lang_grp7)) {
@@ -492,6 +495,7 @@ if ( grep(/^$language_ext$/, @lang_grp9)) {
     }
   }
 }
+
 
 if ( grep(/^$language_ext$/, @lang_grp10)) {
   while ( <FILE> ) {
@@ -694,7 +698,6 @@ if ( grep(/^$language_ext$/, @lang_grp14)) {
 }
 
 
-
 if ( grep(/^$language_ext$/, @lang_grp15)) {
   while ( <FILE> ) {
     chomp( $_ );
@@ -812,7 +815,6 @@ if ( grep(/^$language_ext$/, @lang_grp17)) {
 }
 
 
-
 close( FILE );
 
 print "\ntotal number of lines = ", $line_count;
@@ -830,6 +832,7 @@ print "\nnumber of lines with ___! = ", $line_cmt_Fortran_style;
 print "\nnumber of lines with ___>* = ", $line_cmt_COBOL_style;
 print "\nnumber of lines with ___\" = ", $line_cmt_Smalltalk_style;
 print "\nnumber of lines with ___\\ = ", $line_cmt_Forth_style;
+print "\nnumber of lines with ___NB\. = ", $line_cmt_J_style;
 print "\nnumber of lines in block comment: \/\* ... \*\/ = ", $line_of_block_comment2;
 print "\nnumber of lines in block comment: \"\"\" ... \"\"\" = ", $line_of_block_comment3;
 print "\nnumber of lines in block comment: \(\* ... \*\) = ", $line_of_block_comment4;
