@@ -61,7 +61,7 @@ BUILDTAG:
     Version / SVN:  2.0 / SVN: no-svnversion
     Build Date:     2026-12-25 22:43:39 CET
     Build OS:       Linux 7.0.0-56-generic x86_64
-    config.status:  default ./configure options
+    config.status:  default ./configure options  ⍝ 'default' may be misleading; shows up always?!?
     Archive SVN:   no-svn
 $
 ```
