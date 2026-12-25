@@ -16,6 +16,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
+- [Again AI slop](again-ai-slop)
 - [J also in Windows](#j-also-in-windows)
 - [The whole beauty of the complete microbenchmark program in J for Linux and Windows](#the-whole-beauty-of-the-complete-microbenchmark-program-in-j-for-linux-and-windows)
 
@@ -231,7 +232,7 @@ After 6 minutes and a context of 121,560 tokens with 213.6 tok/s, I got a workin
 
 <br/>
 
-After this prompt I got a J script implementation I can live with: [random_bitstring_and_flexible_password_generator.ijs](./random_bitstring_and_flexible_password_generator.ijs)
+After this prompt, I got a J script implementation I naively deemed to be OK. (It was not!)
 
 Though, global definitions like for example:
 
@@ -286,6 +287,65 @@ from [Files 1!:](https://www.jsoftware.com/help/dictionary/dx001.htm)
 
 In the whole J sources, I didn't find any alternative script example on how to read user input at the terminal/console into a variable.
 So, it looks like that above low-level solution, which is tapping into "UNIX" C sources with shared library [unxlib 'c'](https://code.jsoftware.com/wiki/Standard_Library/unxlib#unxlib), is the only viable solution at the moment.
+
+<br/>
+
+## Again AI slop
+
+Only when documenting the random seeding in the J script at [Sources of a random seed](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/45%20-%20Sources%20of%20a%20random%20seed#sources-of-a-random-seed), I slowly found out the original, AI based solution only accidentally worked in Linux and in Windows:
+
+```
+  NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
+  seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''
+```
+
+This is now my working quality solution for Linux and for Windows. Nothing else needed to be changed in the J scripts:
+
+```
+  seed =. ([: 256&#. a. i. [: 2!:0 'head -c 6 /dev/urandom'"_) :: ([: <. 6!:9) ''
+```
+
+<br/>
+
+Here's the partly commented development code, which hopefully got me the final solution as shown above:
+
+```
+  NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
+  NB. seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''  NB. original AI solution
+  NB. 2026-12-25, me: the first part is not working, but the seed assignment was saved by its second part!
+  NB. => new solution by me:
+  NB. seed =. <. 6!:9 ''  NB. this works in Linux too!
+  NB. for example:           seed = 1798153530272868
+  NB. and 1 sec sleep later: seed = 1798153531304847, so this is the microseconds value since the Unix Epoch
+  NB.
+  NB. Google AI:
+  NB. seed =. ([: 256&#. a. i. [: 2!:0 'head -c 8 /dev/urandom'"_) ''
+  NB. this works now, but numbers can be float, which doesn't work for later seeding at: 9!:1 seed
+  NB. for example: seed = 3986008378099603860, seed = 1.52518e19, ...
+  NB. next solution:
+  NB. seed =. ([: 256&#. a. i. [: 2!:0 'head -c 6 /dev/urandom'"_) ''
+  NB. => max value should be only ~256^6 = 281474976710656
+  NB. alternative by Google AI for full integer range without a potential conversion into a float number:
+  NB.   seed =. ([: _2&(3!:4) [: 2!:0 'head -c 8 /dev/urandom'"_) ''
+  NB.
+  NB. now both parts together, for Linux and Windows:
+  seed =. ([: 256&#. a. i. [: 2!:0 'head -c 6 /dev/urandom'"_) :: ([: <. 6!:9) ''
+
+  NB. for testing in Windows 11:
+  NB. seed_win =. <. 6!:9 ''
+  NB. Retrieves the current value of the performance counter, which is a high resolution (<1µs) time stamp
+  NB. since the Windows 11 system started
+  NB. https://learn.microsoft.com/en-us/windows/win32/api/profileapi/nf-profileapi-queryperformancecounter
+  NB. echo 'seed_win = ', ": seed_win  NB. for testing
+  NB. seed_win_1 =. <. 6!:8 ''  NB. for testing: returns the counter ticks per second, here: 10000000
+  NB. for example: seed_win = 409646477673 => 409646477673 / 10000000 = ~40965 seconds since this Win11 system started
+  NB. echo 'seed_win_1 = ', ": seed_win_1  NB. for testing
+  NB. seed =. seed_win  NB. for testing
+
+  echo 'seed = ', ": seed  NB. for testing
+
+  9!:1 seed
+```
 
 <br/>
 
@@ -385,13 +445,7 @@ c74d4b0311
 PS ...> 
 ```
 
-Apparently, the fallback possibility for a random seed is indeed working in a non-Linux OS, here Windows 11 (repeated runs yield a different, random byte stream):
-
-```
-  NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
-  seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''
-  9!:1 seed
-```
+Apparently, the fallback possibility for a random seed is indeed working in a non-Linux OS, here Windows 11 (repeated runs yield a different, random byte stream).
 
 <br/>
 
@@ -401,7 +455,7 @@ Remember that in case of a J script problem during its execution, just enter _**
 
 ## The whole beauty of the complete microbenchmark program in J for Linux and Windows
 
-![plot](./random_bitstring_and_flexible_password_generator_beautification%20e.png)
+![plot](./random_bitstring_and_flexible_password_generator_beautification%20f.png)
 
 Made with https://hilite.me/ --> Language: J -->  Style: gruvbox-dark
 
