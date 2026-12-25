@@ -16,7 +16,7 @@ I would ascribe some so called _array-oriented_ programming languages to a nearn
 
 However, there are array languages which explicitly support the _combination of both functional and imperative styles_: https://www.nial-array-language.org/
 
-Array languages, like the mother and father of all array languages **APL** (https://aplwiki.com/), are used to simulate technical systems ([So, who is mostly using functional programming?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages#so-who-is-mostly-using-functional-programming)), here a master piece example from Finland: https://www.dyalog.com/case-studies/simulation.htm, which can read real time input data from external sources (side effects!), here weather data from the Finnish Meteorological Institute.
+Array languages, like the mother and father of all array languages **APL** (https://aplwiki.com/, [APL](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/APL#apl---a-programming-language)), are used to simulate technical systems ([So, who is mostly using functional programming?](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/02%20-%20functional%20languages#so-who-is-mostly-using-functional-programming)), here a master piece from Finland: https://www.dyalog.com/case-studies/simulation.htm, which can read real time input data from external sources, here weather data from the Finnish Meteorological Institute.
 
 Though I guess it's fair to say that what later became **Speakeasy** established array-oriented languages latest in 1965:
 
@@ -29,7 +29,7 @@ Though I guess it's fair to say that what later became **Speakeasy** established
 
 Over the years a myriad of descendants of APL have been created; here's a good open-source overview: https://aplwiki.com/wiki/List_of_open-source_array_languages
 
-APL's direct succeeding language **J**, which only uses basic ASCII characters instead of APL's "glyphs" (APL Font - NARS2000), was also created by APL's creator Kenneth E. Iverson (https://www.jsoftware.com/#/).
+APL's direct succeeding language **J**, which only uses basic ASCII characters instead of APL's "glyphs" (APL Font - NARS2000), was also created by APL's creator Kenneth E. Iverson: https://www.jsoftware.com/#/
 
 However, in the tradition of Lisp these are interpreted languages and not compiled ones. The reason is probably this:
 
