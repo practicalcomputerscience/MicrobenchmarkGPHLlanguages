@@ -18,10 +18,9 @@ While I did the transpilation from Java
 ([RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java))
 to J ([random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs))
 still with conventional prompt coding with the help of "Big AI",
-I gave local AI coding ([A little model benchmarking with the Strata-OpenCode combo](A little model benchmarking with the Strata-OpenCode combo))
-another chance with a hot new model, that is [Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer), and local inference engine Strata.
+I gave local AI coding ([A little model benchmarking with the Strata-OpenCode combo](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Tcl#a-little-model-benchmarking-with-the-strata-opencode-combo) (*)) another chance with a hot new model, that is [Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer), and local inference engine Strata.
 
-To make it short: this worked surprisingly well on the same desktop machine (with Ubuntu 26 LTS) with a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7) and 32 GB of system RAM (DDR5) (with an Intel Core Ultra 7 270K PLUS cpu)!
+To make it short: this worked surprisingly well! (on the same desktop machine (*) with Ubuntu 26 LTS, a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7), 32 GB of system RAM (DDR5), and an Intel Core Ultra 7 270K PLUS cpu)
 
 <br/>
 
