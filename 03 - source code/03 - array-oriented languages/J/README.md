@@ -455,9 +455,9 @@ Remember that in case of a J script problem during its execution, just enter _**
 
 ## The whole beauty of the complete microbenchmark program in J for Linux and Windows
 
-![plot](./random_bitstring_and_flexible_password_generator_beautification%20f.png)
+![plot](./random_bitstring_and_flexible_password_generator_beautification%2C%20gruvbox-light%20c.png)
 
-Made with https://hilite.me/ --> Language: J -->  Style: gruvbox-dark
+Made with https://hilite.me/ --> Language: J -->  Style: gruvbox-light
 
 <br/>
 
