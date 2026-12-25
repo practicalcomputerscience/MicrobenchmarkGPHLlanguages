@@ -44,8 +44,8 @@ NB. ----------------------------------------------------------------------------
 
 
 main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
-  NB. END =. 62500  NB. 62500 for exactly 1M binary digits
-  END =. 10  NB. for testing
+  END =. 62500  NB. 62500 for exactly 1M binary digits
+  NB. END =. 10  NB. for testing
 
   m   =. 65521  NB. = 2^16 - 15
   a   =. 17364
