@@ -29,7 +29,7 @@ Though I guess it's fair to say that what later became **Speakeasy** established
 
 Over the years a myriad of descendants of APL have been created; here's a good open-source overview: https://aplwiki.com/wiki/List_of_open-source_array_languages
 
-I only had a short look into APL's successor language **J** from same creator Kenneth E. Iverson (https://www.jsoftware.com/#/), which only uses basic ASCII characters instead of APL's "glyphs" (APL Font - NARS2000), since I'm not intending to dig into APL glyphs.
+APL's direct succeeding language **J**, which only uses basic ASCII characters instead of APL's "glyphs" (APL Font - NARS2000), was also created by APL's creator Kenneth E. Iverson (https://www.jsoftware.com/#/).
 
 However, in the tradition of Lisp these are interpreted languages and not compiled ones. The reason is probably this:
 
