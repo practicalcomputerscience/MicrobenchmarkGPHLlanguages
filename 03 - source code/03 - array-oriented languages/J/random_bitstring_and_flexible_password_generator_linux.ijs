@@ -4,6 +4,8 @@ NB. This program is for the J programming language: https://www.jsoftware.com
 NB. This program version is only to be interpreted in a Linux system!
 NB.
 NB. 2026-12-23/24
+NB. 2026-12-25: fixing the random seeding; the AI solution was only working accidentally in Linux too!!
+NB.
 NB.
 NB. run in Ubuntu 24 LTS: $ jconsole ./random_bitstring_and_flexible_password_generator_linux.ijs
 NB.
@@ -82,7 +84,12 @@ main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
   fileBitsHex =. 'random_bitstring.byte'
 
   NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
-  seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''
+  NB. seed =. ([: 256&#. a. i. [: 1!:11 '/dev/urandom' ; 0 8"_ ) :: ([: <. 1000 * 6!:1) ''  NB. original and faulty AI solution
+  NB. 2026-12-25: seed only got accidentally a working value from the second part (in sec resolution only): ([: <. 1000 * 6!:1)
+  NB. here, a manually tested solution for Linux (very high quality seed) and Windows 11 (high quality seed) by me and Google AI:
+  seed =. ([: 256&#. a. i. [: 2!:0 'head -c 6 /dev/urandom'"_) :: ([: <. 6!:9) ''
+  NB. echo 'seed = ', ": seed  NB. for testing
+
   9!:1 seed
   NB. 9!: accesses the Global Parameters family of system functions.
   NB. 1 specifies the "Set Random Seed" operation within that family (whereas 9!:0 queries the current seed).
