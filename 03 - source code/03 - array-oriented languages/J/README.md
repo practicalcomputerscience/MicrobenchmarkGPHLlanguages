@@ -16,7 +16,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
-- [Again AI slop](again-ai-slop)
+- [Again AI slop](#again-ai-slop)
 - [J also in Windows](#j-also-in-windows)
 - [The whole beauty of the complete microbenchmark program in J for Linux and Windows](#the-whole-beauty-of-the-complete-microbenchmark-program-in-j-for-linux-and-windows)
 
