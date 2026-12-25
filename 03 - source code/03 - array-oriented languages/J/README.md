@@ -307,7 +307,7 @@ This is now my working quality solution for Linux and for Windows. Nothing else 
 
 <br/>
 
-Here's the partly commented development code, which hopefully got me the final solution as shown above:
+Here's the partly commented development code, which hopefully got me the final solution as shown in the line of source code above:
 
 ```
   NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
