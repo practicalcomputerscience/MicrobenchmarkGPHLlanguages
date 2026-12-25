@@ -292,7 +292,7 @@ So, it looks like that above low-level solution, which is tapping into "UNIX" C 
 
 ## Again AI slop
 
-Only when documenting the random seeding in the J script at [Sources of a random seed](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/45%20-%20Sources%20of%20a%20random%20seed#sources-of-a-random-seed), I slowly found out the original, AI based solution only accidentally worked in Linux and in Windows:
+Only when documenting the random seeding in the J script at [Sources of a random seed](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/45%20-%20sources%20of%20a%20random%20seed#sources-of-a-random-seed), I slowly found out the original, AI based solution only accidentally worked in Linux and in Windows:
 
 ```
   NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
