@@ -38,7 +38,7 @@ $ tar -xzf apl-2.0.tar.gz  # unzip them
 $ cd apl-2.0
 ```
 
-Then, I configured language building with some activated optimization flags, following Google AI suggestions (though this is not the real kicker, see below! tbd):
+Then, I configured language building with some activated optimization flags, following Google AI suggestions, though this is not the real kicker, see below! (tbd) Compiling "optimized" was only shedding off about 12 milliseconds of execution time on the testing system according to my tests!
 
 ```
 $ ./configure \
@@ -96,6 +96,10 @@ BUILDTAG:
     Archive SVN:   no-svn
 $
 ```
+
+tbd
+
+## How to run APL script random_streams_for_perf_stats.apl "properly"
 
 tbd
 
