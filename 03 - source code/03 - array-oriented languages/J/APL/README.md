@@ -15,17 +15,16 @@ https://aplwiki.com/wiki/GNU_APL
 <br/>
 
 While I did the transpilation from Java
-([RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java))
-to J ([random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs))
-still with conventional prompt coding with the help of "Big AI",
-I gave local AI coding ([A little model benchmarking with the Strata-OpenCode combo](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Tcl#a-little-model-benchmarking-with-the-strata-opencode-combo) (*)) another chance with a hot new model, that is [Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer), and local inference engine Strata.
+([RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java)) to J ([random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs)) still with conventional prompt coding with the help of "Big AI",
+I gave local AI coding ([A little model benchmarking with the Strata-OpenCode combo](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Tcl#a-little-model-benchmarking-with-the-strata-opencode-combo) (*)) another chance with a hot new model, that is [Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer), and again local inference engine Strata together with the OpenCode agent.
 
 To make it short: this worked surprisingly well! (on the same desktop machine (*) with Ubuntu 26 LTS, a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7), 32 GB of system RAM (DDR5), and an Intel Core Ultra 7 270K PLUS cpu)
 
 <br/>
 
-I built the APL interpreter from sources with the aim to get some target machine optimizations for potentially faster APL code interpretation with **GNU APL**.
-But first, I installed potentially missing prerequisites:
+## Installation tips
+
+I built the GNU APL interpreter from sources, and first, installed potentially missing prerequisites:
 
 ```
 $ sudo apt install build-essential wget \
@@ -39,36 +38,64 @@ $ tar -xzf apl-2.0.tar.gz  # unzip them
 $ cd apl-2.0
 ```
 
-Then, I configured the language building with hopefully some effectful optimization flags like:
-
-- _CXXFLAGS="-O3 -march=native"_ to speed up array operations, since the default is allegedly only _-g -O2_ according to Google AI
-- _CORE_COUNT_WANTED=-3_ for OpenMP multicore vector acceleration; it adjusts the active core count dynamically inside APL, and starts at 1 core by default, so small scripts avoid thread-spawn overhead
-- _ASSERT_LEVEL_WANTED=0_ disables internal _Assert()_ checks inside the interpreter's C++ hot paths (default is 1)
+Then, I configured language building with some activated optimization flags, following Google AI suggestions (though this is not the real kicker, see below! tbd):
 
 ```
 $ ./configure \
 CXXFLAGS="-O3 -march=native" \
-CORE_COUNT_WANTED=-3 \
+CORE_COUNT_WANTED=0 \
 ASSERT_LEVEL_WANTED=0 \
 VALUE_CHECK_WANTED=no \
 VALUE_HISTORY_WANTED=no
-$ make -j$(nproc)  # compile
+$ make
 $ sudo make install
-$ apl --version
+$
+```
+
+Run _$ make distclean_ to clean an old build to start all over again with another _$ ./configure ..._ command.
+
+<br/>
+
+You may check your complete configuration with this command:
+
+```
+$ apl --cfg
+
+configurable options:
+---------------------
+    ASSERT_LEVEL_WANTED=0
+    SECURITY_LEVEL_WANTED=0 (default)
+    APSERVER_PATH=/tmp/GNU-APL/APserver (default)
+    APSERVER_PORT=16366 (default)
+    APSERVER_TRANSPORT=0 (default)
+    CORE_COUNT_WANTED=0  (= sequential) (default)
+    DYNAMIC_LOG_WANTED=no (default)
+    MAX_RANK_WANTED=8 (default)
+    RATIONAL_NUMBERS_WANTED=no (default)
+    SHORT_VALUE_LENGTH_WANTED=12, therefore:
+        sizeof(Value)       : 464 bytes
+        sizeof(Cell)        :  24 bytes
+        sizeof(Value header): 176 bytes
+
+    VALUE_CHECK_WANTED=no (default)
+    VALUE_HISTORY_WANTED=no (default)
+    VF_TRACING_WANTED=no (default)
+    VISIBLE_MARKERS_WANTED=no (default)
+
+how ./configure was (probably) called:
+--------------------------------------
+    ./configure  'CXXFLAGS=-O3 -march=native' 'CORE_COUNT_WANTED=0' 'ASSERT_LEVEL_WANTED=0' 'VALUE_CHECK_WANTED=no' 'VALUE_HISTORY_WANTED=no'
+
 BUILDTAG:
 ---------
     Project:        GNU APL
     Version / SVN:  2.0 / SVN: no-svnversion
-    Build Date:     2026-12-25 22:43:39 CET
+    Build Date:     2026-12-26 01:10:38 CET
     Build OS:       Linux 7.0.0-56-generic x86_64
-    config.status:  default ./configure options  ⍝ 'default' may be misleading; shows up always?!?
+    config.status:  default ./configure options
     Archive SVN:   no-svn
 $
 ```
-
-_no-svnversion_ means this APL version hasn't been done with GNU Savannah using Subversion.
-
-You may check your complete configuration with command _$ apl --cfg_.
 
 tbd
 
