@@ -128,6 +128,31 @@ _ijs_ stands for _Interpreted J Script_. Other extensions are:
 
 <br/>
 
+It looks like that running the _jsoftware.com/download/j9.7/jinstall.sh_ script may rather easily hang up. This helped me out:
+
+- press Ctrl+C in the terminal to stop the hung script
+- then do these manual and individual installations, which are using the Linux distribution's native _**Qt6**_ libraries instead of downloading Jsoftware's bundled ones
+
+```
+$ sudo apt update
+$ sudo apt install qt6-base-dev libqt6websockets6 libqt6multimedia6 libqt6svg6 \
+libqt6printsupport6 libqt6widgets6 libqt6gui6 libqt6core6t64 libqt6network6 \
+libqt6openglwidgets6 qt6-qpa-plugins libqt6webenginewidgets6 libqt6webenginecore6 \
+libqt6webchannel6 libqt6multimediawidgets6 libqt6core5compat6
+$ ~/j9.7/bin/jqt  # this test will fall back automatically to your system's Qt6 libraries if J's local Qt folder isn't populated 
+$ rm -rf /tmp/jtemp.*  # finally,  remove a potentially leftover temporary folder at: /tmp/jtemp.XXXXXX 
+```
+
+Now run again: _$ jconsole_, and inside this J terminal run: _install 'qtide'_
+
+<br/>
+
+Inside the J terminal, running _install 'all'_ should now install the full set of addons that the script may not have reach yet.
+
+If you don't want to pull in the heavy Chromium-based _WebEngine_ dependency, you can switch to the **slim JQt binary**, which skips _WebEngine_, by running _install 'slim'_ inside the J terminal.
+
+<br/>
+
 ### JQt Labs
 
 A good resource to learn some J language are the interactive tutorials called _Labs_: [Guides/StudioForExplorers](https://code.jsoftware.com/wiki/Guides/StudioForExplorers)
@@ -139,6 +164,14 @@ Access them with double-clicking on the "jqt9.7" icon on the desktop to open **J
 <br/>
 
 The source code for the demo's etc. is located in subdirectories of the _**~/j9.7/addons**_ directory.
+
+<br/>
+
+If the "jqt9.7" icon on the desktop is not working, fixing the _Exec_ line to this helped me out:
+
+```
+Exec=/home/\<current user name\>/j9.7/bin/jqt
+```
 
 <br/>
 
