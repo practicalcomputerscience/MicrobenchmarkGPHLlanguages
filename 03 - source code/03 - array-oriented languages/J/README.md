@@ -1,3 +1,9 @@
+2026-12-29: "I have chosen J over APL, and.."  --> wait on the outcome with APL here 
+
+tbd's in this page
+
+<br/>
+
 # J
 
 [The J programming language](https://www.jsoftware.com) (+)
@@ -26,7 +32,7 @@ Table of contents:
 
 ## Motivation
 
-I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
+tbd: I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
 Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
