@@ -140,16 +140,16 @@ libqt6printsupport6 libqt6widgets6 libqt6gui6 libqt6core6t64 libqt6network6 \
 libqt6openglwidgets6 qt6-qpa-plugins libqt6webenginewidgets6 libqt6webenginecore6 \
 libqt6webchannel6 libqt6multimediawidgets6 libqt6core5compat6
 $ ~/j9.7/bin/jqt  # this test will fall back automatically to your system's Qt6 libraries if J's local Qt folder isn't populated 
-$ rm -rf /tmp/jtemp.*  # finally,  remove a potentially leftover temporary folder at: /tmp/jtemp.XXXXXX 
+$ rm -rf /tmp/jtemp.*  # finally, remove a potentially leftover temporary folder at: /tmp/jtemp.XXXXXX 
 ```
 
 Now run again: _$ jconsole_, and inside this J terminal run: _install 'qtide'_
 
 <br/>
 
-Inside the J terminal, running _install 'all'_ should now install the full set of addons that the script may not have reach yet.
+Inside the J terminal, running _install 'all'_ should now install the full set of addons that the _jinstall.sh_ script may not have reach yet.
 
-If you don't want to pull in the heavy Chromium-based _WebEngine_ dependency, you can switch to the **slim JQt binary**, which skips _WebEngine_, by running _install 'slim'_ inside the J terminal.
+Alternatively, if you don't want to pull in the heavy Chromium-based _WebEngine_ dependency, you can switch to the **slim JQt binary**, which skips _WebEngine_, by running _install 'slim'_ inside the J terminal.
 
 <br/>
 
