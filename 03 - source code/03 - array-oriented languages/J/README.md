@@ -57,7 +57,7 @@ These conjunctions are used a lot in the J microbenchmark scripts.
 
 ## Installation tips
 
-As of 2026-12-22, I started with following [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) (*) somehow.
+I started with following the instructions given at [System/Installation/J9.7/Unix](https://code.jsoftware.com/wiki/System/Installation/J9.7/Unix) (*) somehow.
 
 Since I'm still running the X11 Windowing System for the remote desktop system on my Ubuntu testing system, I **first** installed Xlib's libXcursor functions: 
 
