@@ -6,13 +6,10 @@
 ⍝ LLM Meta Muse-Glimmer 1.5 30B ("glimmer-gsq-rco-iq3_s") with a 64K context
 ⍝
 ⍝ 2026-12-25
+⍝ 2026-12-29: at this top comment block, only show the better commands
 ⍝
-⍝ run in Ubuntu 24 LTS:  $ apl -s -f ./random_streams_for_perf_stats.apl
-⍝                        $ time apl -s -f ./random_streams_for_perf_stats.apl => real	0m0.725s **with no** compiler optimization flags on
-⍝                                                                                => 47272952 bytes for /usr/local/bin/apl
-⍝                        $ time apl -s -f ./random_streams_for_perf_stats.apl => real	0m0.720s **with** compiler optimization flags on
-⍝                                                                                =>  5029232 bytes for /usr/local/bin/apl
 ⍝
+⍝ run in Ubuntu 24 LTS:  $ apl -s --noSV -f ./random_streams_for_perf_stats.apl
 ⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.186s <<<<<< with no compiler optimization flags on
 ⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.174s <<<<<< with compiler optimization flags on
 ⍝                        $ --noSV: very important setting here to not start the APserver (usually at /usr/local/bin/APserver),
