@@ -115,6 +115,8 @@ The reason is simply this:
 of Java program [RandomBitstringAndFlexiblePasswordGenerator.java](tbd) by OpenCode, OpenRouter and Meta's Muse Ember's 1.1 (when free), will then
 probably also be transpiled in a low-level, user defined function, this time for GNU APL. Such a solution will work, but will also generate unnecessary code, because GNU APL has an inbuilt solution for it:
 
+For this reason, and for a change, I started with very **[original Python version](tbd)** of the (complete) microbenchmark program, and used my now state-of-the-art local AI coding system, that is tbd.
+
 <tbd>
 
 <br/>
