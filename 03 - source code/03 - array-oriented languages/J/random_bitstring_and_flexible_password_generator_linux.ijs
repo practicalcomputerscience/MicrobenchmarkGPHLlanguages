@@ -5,6 +5,7 @@ NB. This program version is only to be interpreted in a Linux system!
 NB.
 NB. 2026-12-23/24
 NB. 2026-12-25: fixing the random seeding; the AI solution was only working accidentally in Linux too!!
+NB. 2026-12-30: fixing wrong password lengths < 8 characters to be accepted as valid user input at a following 'y'!!
 NB.
 NB.
 NB. run in Ubuntu 24 LTS: $ jconsole ./random_bitstring_and_flexible_password_generator_linux.ijs
@@ -138,9 +139,10 @@ main =: 3 : 0   NB. <-- Starts reading the multi-line body of 'main'
 
   NB. make a password of N_CHAR printable chars: user input requested here
   NB. Java: int N_CHAR = 12; while (!answer) { ... }
-  N_CHAR =. 12
+  NB. N_CHAR =. 12  NB. 2026-12-30: redundant now
   answer =. 0
   while. -. answer do.
+    N_CHAR =. 12  NB. 2026-12-30: always start with this default number
     stdout LF , 'Password of ' , (": N_CHAR) , ' printable chars OK? ''y'' or another integer number >= 8: '
     answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks, a standard lib verb
     if. read_line_eof *. 0 = #answer_str do. exit 1 end.
