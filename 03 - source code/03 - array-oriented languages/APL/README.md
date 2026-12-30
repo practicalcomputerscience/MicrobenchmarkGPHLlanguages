@@ -103,7 +103,7 @@ tbd
 
 ## How to run APL script random_streams_for_perf_stats.apl "properly"
 
-First, I think it's fair to demand to run the GNU APL scripts for the microbenchmark programs in a "script mode", and not like this, that is in a "non-script mode":
+First, I think it's fair to demand to run the microbenchmark programs ("speed part" and the complete program) in their GNU APL implementation in a "script mode", and not like this, that is in a "non-script mode":
 
 ```
 $ apl -f ./random_streams_for_perf_stats.apl
@@ -148,18 +148,17 @@ tbd: the _--noSV_ switch together with the "script mode" switch _-s_ (or _--scri
 
 <br/>
 
-## On AI transpilations of the complete microbenchmark program in J
+## Another low-level user defined function _read_line_
 
-According to my experience, it's not a good idea to ask a local AI coding system, or one of the "Big AI" LLM's (with the coding agent of your choice),
-to transpile the complete microbenchmark in J, <tbd>, into a (GNU) APL version.
+Same like the J implementation ([Low-level user defined function read_line](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program.
 
-The reason is simply this:
+Reason here: running a GNU APL script in "script mode" implies an activated _--noCIN_ switch:
 
-- J's low-level, user defined function [read_line], started as a transpilation of _the equivalent of Java's Scanner.nextLine()_ 
-of Java program [RandomBitstringAndFlexiblePasswordGenerator.java](tbd) by OpenCode, OpenRouter and Meta's Muse Ember's 1.1 (when free), will then
-probably also be transpiled in a low-level, user defined function, this time for GNU APL. Such a solution will work, but will also generate unnecessary code, because GNU APL has an inbuilt solution for it:
+> Do not echo stdin to stdout. Almost a must for scripting (unless you intend to troubleshoot a script).
 
-For this reason, and for a change, I started with very **[original Python version](tbd)** of the (complete) microbenchmark program, and used my now state-of-the-art local AI coding system, that is tbd.
+from [GNU APL Reference Manual](https://www.gnu.org/software/apl/apl.html), December 4, 2026
+
+Google AI: _GNU APL's built-in line editor (⍞) clears the current line upon pressing Enter when --noCIN is active._
 
 <tbd>
 
