@@ -388,6 +388,39 @@ Here's the partly commented development code, which hopefully got me the final s
 
 <br/>
 
+2026-12-30: when I asked for transpilations of the complete microbenchmark program from J into APL, doing it locally and also with the help of "Big AI", I found another bug in the J implementations:
+
+- when the user (wrongly) entered '4' (characters) as his target password length, this number, or any other positive integer number lower than 8, was taken over as the new proposal when asked again:
+
+```
+...
+Password of 12 printable chars OK? 'y' or another integer number >= 8: 4 
+enter an integer number >= 8 or 'y'
+
+Password of 4 printable chars OK? 'y' or another integer number >= 8: y
+
+Do you want me to use special characters like .;,+*... ? 'y' or 'n': n
+
+Your password of 4 characters is: Vrd4
+$
+```
+
+I fixed this bug now manually to this:
+
+```
+  ...
+  NB. N_CHAR =. 12  NB. 2026-12-30: redundant now
+  answer =. 0
+  while. -. answer do.
+    N_CHAR =. 12  NB. 2026-12-30: always start with this default number
+    stdout LF , 'Password of ' , (": N_CHAR) , ' printable chars OK? ''y'' or another integer number >= 8: '
+    ...
+```
+
+I will add faulty user input of only 4 characters for a password as a new test case in all existing language implementations!
+
+<br/>
+
 ## J also in Windows
 
 I also installed J version 9.7 on my Windows 11 PC (for my Windows user only) to see how that goes: [System/Installation/J9.7/AIO](https://code.jsoftware.com/wiki/System/Installation/J9.7/AIO), with AIO = All-in-One
