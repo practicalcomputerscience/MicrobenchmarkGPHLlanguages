@@ -150,7 +150,7 @@ tbd: the _--noSV_ switch together with the "script mode" switch _-s_ (or _--scri
 
 ## Another low-level user defined function _read_line_
 
-Same like the J implementation ([Low-level user defined function read_line](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program.
+Same like the J implementation ([Low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program.
 
 Reason here: running a GNU APL script in "script mode" implies an activated _--noCIN_ switch:
 
