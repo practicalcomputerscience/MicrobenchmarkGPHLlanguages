@@ -103,6 +103,20 @@ tbd
 
 tbd
 
+
+## On AI transpilations of the complete microbenchmark program in J
+
+According to my experience, it's not a good idea to ask a local AI coding system, or one of the "Big AI" LLM's (with the coding agent of your choice),
+to transpile the complete microbenchmark in J, <tbd>, into a (GNU) APL version.
+
+The reason is simply this:
+
+- J's low-level, user defined function [read_line], started as a transpilation of _the equivalent of Java's Scanner.nextLine()_ 
+of Java program [RandomBitstringAndFlexiblePasswordGenerator.java](tbd) by OpenCode, OpenRouter and Meta's Muse Ember's 1.1 (when free), will then
+probably also be transpiled in a low-level, user defined function, this time for GNU APL. Such a solution will work, but will also generate unnecessary code, because GNU APL has an inbuilt solution for it:
+
+<tbd>
+
 <br/>
 
 ##_end
