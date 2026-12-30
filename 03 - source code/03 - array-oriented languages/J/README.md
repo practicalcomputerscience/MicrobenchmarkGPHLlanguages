@@ -22,6 +22,7 @@ Table of contents:
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
+- [Low-level user defined function _read_line_](#tbd)
 - [Again AI slop](#again-ai-slop)
 - [J also in Windows](#j-also-in-windows)
 - [The whole beauty of the complete microbenchmark program in J for Linux and Windows](#the-whole-beauty-of-the-complete-microbenchmark-program-in-j-for-linux-and-windows)
@@ -293,7 +294,9 @@ It's nice to see that also J can make use of the PCRE2 (Perl Compatible Regular 
 
 <br/>
 
-After the Pony implementation with user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement, we see another low-level implementation of reading user input at the terminal into a string:
+## Low-level user defined function _read_line_
+
+After the Pony implementation at user defined function [read_line_as_string()](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/26fa09a1fce265c5d28c27709e22895cac52d277/03%20-%20source%20code/01%20-%20imperative%20languages/Pony/random_bitstring_and_flexible_password_generator.pony#L395) by Meta's Muse Ember's 1.1 and Google AI's refinement, we see another low-level implementation of reading user input at the terminal into a string:
 
 ```
 flush_stdout_spec =: (unxlib 'c') , ' fflush > i x'
@@ -525,7 +528,7 @@ Remember that in case of a J script problem during its execution, just enter _**
 
 <br/>
 
-## The whole beauty of the complete microbenchmark program in J for Linux and Windows
+### The whole beauty of the complete microbenchmark program in J for Linux and Windows
 
 ![plot](./random_bitstring_and_flexible_password_generator_beautification%2C%20gruvbox-light%20c.png)
 
