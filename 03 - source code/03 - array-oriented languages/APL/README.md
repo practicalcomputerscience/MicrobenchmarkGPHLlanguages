@@ -99,10 +99,54 @@ $
 
 tbd
 
+<br/>
+
 ## How to run APL script random_streams_for_perf_stats.apl "properly"
 
-tbd
+First, I think it's fair to demand to run the GNU APL scripts for the microbenchmark programs in a "script mode", and not like this, that is in a "non-script mode":
 
+```
+$ apl -f ./random_streams_for_perf_stats.apl
+
+                    ______ _   __ __  __    ___     ____   __ 
+                   / ____// | / // / / /   /   |   / __ \ / / 
+                  / / __ /  |/ // / / /   / /| |  / /_/ // /  
+                 / /_/ // /|  // /_/ /   / ___ | / ____// /___
+                 \____//_/ |_/ \____/   /_/  |_|/_/    /_____/
+
+              Welcome to GNU APL version 2.0 / SVN: no-svnversion
+
+                 Copyright © 2008-2026  Dr. Jürgen Sauermann
+                       Banner by FIGlet: www.figlet.org
+
+                This program comes with ABSOLUTELY NO WARRANTY;
+                          for details run: apl --gpl.
+
+     This program is free software, and you are welcome to redistribute it
+         according to the GNU Public License (GPL) version 3 or later.
+
+      ⍝ random_streams_for_perf_stats.apl
+      ⍝
+      ⍝ I shortened this here a lot!
+      
+      ∇ r ← main dummy
+      
+      ⊣main ''
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte      )OFF
+
+Goodbye.
+Session duration: 0.715698 seconds 
+$
+```
+
+<br/>
+
+tbd: the _--noSV_ switch together with the "script mode" switch _-s_ (or _--script_): _$ apl -s --noSV -f ./random_streams_for_perf_stats.apl_
+
+<br/>
 
 ## On AI transpilations of the complete microbenchmark program in J
 
