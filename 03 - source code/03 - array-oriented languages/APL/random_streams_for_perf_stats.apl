@@ -16,7 +16,7 @@
 ⍝                                  that's the Shared Variable Processor daemon, which may easily take 500 milliseconds to start,
 ⍝                                  if not already running! (Google AI idea)
 ⍝                                  APL Shared Variables: ⎕SVO, ⎕SVC, ⎕SVQ
-⍝                          -s/--script is for scripting, which suppresses all non-application output on the console
+⍝                          -s/--script is for scripting, which suppresses all non-application output on the console, but also stdin to stdout!
 ⍝                          -f to be followed by an APL script file
 ⍝
 ⍝
