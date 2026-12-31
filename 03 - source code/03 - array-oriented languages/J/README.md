@@ -30,9 +30,9 @@ Table of contents:
 
 At first, I have chosen J over [APL](https://aplwiki.com/) ("(A Programming Language)"), and other "truly" array-oriented languages, because of its usage of ASCII characters, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
-Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
+Although, using only ASCII characters for the source code is not a free lunch, since APL's symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
-Both languages, APL and J, have been invented by Kennet E. Iverson ([APL Wiki](https://www.aplwiki.com/wiki/Main_Page)), plus Roger Hui for J.
+Both languages, APL and J, have been invented by Kennet E. Iverson ([APL Wiki](https://www.aplwiki.com/wiki/Main_Page)), plus Roger Hui for J, with J, published in 1990 ([J (programming language)](https://en.wikipedia.org/wiki/J_(programming_language))), to turn then commercial APL into a version to use freely for teaching and education.
 
 <br/>
 
