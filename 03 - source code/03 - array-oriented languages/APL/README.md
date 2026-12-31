@@ -152,7 +152,9 @@ $
 
 ### Shared Variables in APL
 
-But the real kicker for execution speed, and as suggested by Google AI, was to use the _--noSV_ switch. This alone brought down execution time by at least 500 milliseconds on my testing system! This switch prevents the automatic start of the Shared Variable ("SV") Processor daemon (which I don't need in my programs), that is the _APserver_ which is usually located in directory _/usr/local/bin_:
+But the real kicker for execution speed, and as suggested by Google AI, was to use the _--noSV_ switch. This alone brought down execution time by at least 500 milliseconds on my testing system!
+
+This switch prevents the automatic start of the Shared Variable ("SV") Processor daemon (which I don't need in my programs), that is the _APserver_ which is usually located in directory _/usr/local/bin_:
 
 > Shared Variables are a feature of the programming language APL which allows APL programs running on one processor to share information with another processor.[1]
 
@@ -182,9 +184,7 @@ $
 
 ## Another low-level user defined function _read_line_
 
-Same like in the J implementation ([Low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program.
-
-Reason here: running a GNU APL script in "script mode" implies an activated _--noCIN_ switch:
+Same like in the J implementation ([Low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program, though for a different reason, and that is because of running a GNU APL script in "script mode" implies an activated _--noCIN_ switch:
 
 > Do not echo stdin to stdout. Almost a must for scripting (unless you intend to troubleshoot a script).
 
