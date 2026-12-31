@@ -6,7 +6,7 @@ https://aplwiki.com/wiki/APL
 
 https://aplwiki.com/wiki/GNU_APL
 
-[A Programming Language](https://aplwiki.com/wiki/A_Programming_Language)
+Book [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language) by inventor Kenneth E. Iverson from 1962. 
 
 [ISO/IEC 13751:2001](https://www.iso.org/standard/22817.html): _...Programming language Extended APL_
 
