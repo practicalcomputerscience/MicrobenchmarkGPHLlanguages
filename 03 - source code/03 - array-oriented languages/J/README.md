@@ -28,11 +28,11 @@ Table of contents:
 
 ## Motivation
 
-At first, I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
+At first, I have chosen J over [APL](https://aplwiki.com/) ("(A Programming Language)"), and other "truly" array-oriented languages, because of its usage of ASCII characters, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
 Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
-To me, J seems to be a more modern version of the original APL (A Programming Language): [APL Wiki](https://www.aplwiki.com/wiki/Main_Page), both invented by Kennet E. Iverson, plus Roger Hui for J.
+Both languages, APL and J, have been invented by Kennet E. Iverson ([APL Wiki](https://www.aplwiki.com/wiki/Main_Page)), plus Roger Hui for J.
 
 <br/>
 
@@ -53,7 +53,7 @@ GNU APL:
     ⍞←⎕UCS 10  ⍝ me: extra newline needed here
     p ← (⎕UCS 10), 'Do you want me to use special characters like .;,+*... ? ''y'' or ''n'': '
     ⊣p ⎕FIO[23] 1
-    answer_str ← dltb read_line ''
+    answer_str ← dltb read_line ''  ⍝ read_line is a user defined function
     →(read_line_eof ∧ 0 = ⍴answer_str)/EofExit
     is_y ← (1 = ⍴answer_str) ∧ ∧/ 'y' = answer_str  ⍝ better solution to catch only [ENTER] from Muse Ember 1.1 solution
     →(is_y)/SpecialIsY
@@ -71,7 +71,7 @@ WITH_SPECIAL_CHARS =. 1
   answer =. 0
   while. -. answer do.
     stdout LF , 'Do you want me to use special characters like .;,+*... ? ''y'' or ''n'': '
-    answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks, a standard lib verb
+    answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks; read_line is a user defined function
     if. read_line_eof *. 0 = #answer_str do. exit 1 end.
     is_y =. (1 = #answer_str) *. */ 'y' = answer_str
     if. is_y do.
@@ -83,9 +83,7 @@ WITH_SPECIAL_CHARS =. 1
   end.
 ```
 
-Albeit I only learned about both properties _after_ I implemented the GNU APL programs.
-
-In other words: while both languages, J and (GNU) APL, are clearly two array-oriented languages, they differ in a couple of important ways:
+Albeit I only learned about both properties _after_ I implemented the GNU APL programs:
 
 > Though J shares many concepts with APL, in many respects it is radically different, and almost all APL constructions that are in J differ in some way.
 >
