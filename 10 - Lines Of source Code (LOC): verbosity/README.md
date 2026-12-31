@@ -125,7 +125,7 @@ For [Racket Scheme](https://github.com/practicalcomputerscience/MicrobenchmarkGP
 
 ## LOC ranking list
 
-programming language | LOC | comments | date
+programming language | LOC | comments | documentation date
 --- | --- | --- | ---
 COBOL (GnuCOBOL)  | 357 | compiled, very mature language: lots of definitions needed and overhead in place, though the later could be brought down with the help of a compilation switch (no warnings about lack of scope terminators _END-XXX_, which make up 81 lines; so, without out them the LOC would be just 276); lack of control characters in strings (using _DISPLAY " "_ instead of _\n_ for example, which make up another 6 lines) | 2026-03-29
 Inko              | 230 | compiled, very young language: lots of user-defined functions needed; also a construct is used to avoid repeated, individual access to array elements with _x.get(i).or_panic_ and _x.get(i - 1).or_panic_ | 2026-08-17
