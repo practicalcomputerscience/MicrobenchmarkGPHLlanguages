@@ -206,7 +206,7 @@ Google AI says also this: _GNU APL's built-in line editor (⍞) clears the curre
 
 ## System functions in GNU APL
 
-Both microbenchmark programs use a couple of GNU APL specific system functions (+), as they are:
+The APL implementation of the microbenchmark program uses a couple of GNU APL specific system functions (+), like:
 
 for File Input Output ("FIO"), see at [2.37 ⎕FIO - File I/O Functions](https://www.gnu.org/software/apl/apl.html#g_t_2395FIO-_002d-File-I_002fO-Functions):
 
