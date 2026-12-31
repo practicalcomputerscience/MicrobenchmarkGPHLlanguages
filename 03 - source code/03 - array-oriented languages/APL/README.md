@@ -208,7 +208,7 @@ Google AI says also this: _GNU APL's built-in line editor (⍞) clears the curre
 
 Both microbenchmark programs use a couple of GNU APL specific system functions (+), as they are:
 
-for File Input Output ("FIO"), see from [2.37 ⎕FIO - File I/O Functions](https://www.gnu.org/software/apl/apl.html#g_t_2395FIO-_002d-File-I_002fO-Functions):
+for File Input Output ("FIO"), see at [2.37 ⎕FIO - File I/O Functions](https://www.gnu.org/software/apl/apl.html#g_t_2395FIO-_002d-File-I_002fO-Functions):
 
 - _⎕FIO[1]_: error number of last call (if available)
 - _⎕FIO[2]_: string of last error
