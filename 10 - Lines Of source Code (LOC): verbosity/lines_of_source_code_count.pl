@@ -7,7 +7,7 @@
 # 2026-07-01/05/08/12/16/19/20/24/28
 # 2026-12-03
 # 2026-12-09: Koka added; star_bwdslash_detected corrected into star_fwdslash_detected
-# 2026-12-13/16/24
+# 2026-12-13/16/24/31
 #
 #
 #
@@ -41,7 +41,7 @@ my $line_cmt_Smalltalk_style = 0;   # "...": only these kind of comments are all
                                      # and no mixing within the same line with source code!!
 my $line_cmt_Forth_style = 0;    # \
 my $line_cmt_J_style = 0;        # NB.
-
+my $line_cmt_APL_style = 0;        # ⍝
 
 my $fwdslash_star_detected = 0;              # 0 is false --> use strict prevents using true or false
 my $star_fwdslash_detected = 0;              # 0 is false
@@ -70,7 +70,7 @@ my $language_ext = $file;
 
 
 # language group without block comments:
-my @lang_grp1  = ("rs", "pl", "mojo", "roc", "adb", "zig", "inko", "cr", "gleam", "f90", "e", "coffee", "cob", "bal", "tcl", "factor", "fs", "awk", "ijs");
+my @lang_grp1  = ("rs", "pl", "mojo", "roc", "adb", "zig", "inko", "cr", "gleam", "f90", "e", "coffee", "cob", "bal", "tcl", "factor", "fs", "awk", "ijs", "apl");
 my @lang_grp16 = ("hy");  # similar to Python, @lang_grp3: "document strings"
 
 
@@ -157,7 +157,13 @@ if ( grep(/^$language_ext$/, @lang_grp1)) {
                   if ($_ =~ /^\s*NB\./) {
                     $line_cmt_J_style += 1;
                   } else {
-                    $source_code_line_count += 1;
+
+                    # case: ⍝ with optionally leading white spaces: APL
+                    if ($_ =~ /^\s*⍝/) {
+                      $line_cmt_APL_style += 1;
+                    } else {
+                      $source_code_line_count += 1;
+                    }
                   }
                 }
               }
@@ -833,6 +839,7 @@ print "\nnumber of lines with ___>* = ", $line_cmt_COBOL_style;
 print "\nnumber of lines with ___\" = ", $line_cmt_Smalltalk_style;
 print "\nnumber of lines with ___\\ = ", $line_cmt_Forth_style;
 print "\nnumber of lines with ___NB\. = ", $line_cmt_J_style;
+print "\nnumber of lines with ___⍝ = ", $line_cmt_APL_style;
 print "\nnumber of lines in block comment: \/\* ... \*\/ = ", $line_of_block_comment2;
 print "\nnumber of lines in block comment: \"\"\" ... \"\"\" = ", $line_of_block_comment3;
 print "\nnumber of lines in block comment: \(\* ... \*\) = ", $line_of_block_comment4;
