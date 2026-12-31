@@ -19,6 +19,7 @@ Table of contents:
 - [Transpilations from J](#transpilations-from-j)
 - [Installation tips](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#installation-tips)
 - [How to run GNU APL script random_streams_for_perf_stats.apl "properly"](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#how-to-run-gnu-apl-script-random_streams_for_perf_statsapl-properly)
+- [Shared Variables in APL](#shared-variables-in-apl)
 - [Another low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#another-low-level-user-defined-function-read_line)
 
 <br/>
