@@ -11,7 +11,7 @@ GNU APL:
 - [GNU APL Reference Manual](https://www.gnu.org/software/apl/apl.html) (**)
 - GNU APL Reference Card, version 1.8 (2020) as a [PDF document](https://raw.githubusercontent.com/jpellegrini/gnu-apl-refcard/master/aplcard.pdf) (+)
 
-Book [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language) by inventor Kenneth E. Iverson from 1962. 
+Book [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language) by Kenneth E. Iverson, and published in 1962, describes a mathematical notation for manipulating arrays. This notation later became the foundation of a programming language named after this book, and which was usuable in 1966: [The first APL terminal session](https://dl.acm.org/doi/10.1145/138094.140933)
 
 [ISO/IEC 13751:2001](https://www.iso.org/standard/22817.html): _...Programming language Extended APL_
 
