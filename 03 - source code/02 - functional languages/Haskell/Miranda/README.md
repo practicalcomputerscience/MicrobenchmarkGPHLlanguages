@@ -88,7 +88,7 @@ My impressions after building Miranda script _random_streams_for_perf_stats.m_ (
 
 - counterintuitively, I think it's easier in Miranda to make "dirty" (functional) code, or at least "clumsier" functional code, than in Haskell, specifically when using "Big AI" as a coding companion
 - this comment is also quite illustrative: "||Any comments welcome -- my Miranda is not as hot as it could be ..." in example script _box.m_. It may be another indicator that finding the "best" or "most efficient" or fastest solution in Miranda isn't so easy
-- I learnt the most from functions in the example scripts (_~.m_) located in directory _./miranda/miralib/ex_ from tarball file _mira-2066-src.tgz_, specifically in bigger scripts like _box.m_ (there are not too many of them unfortuantely)
+- I learned the most from functions in the example scripts (_~.m_) located in directory _./miranda/miralib/ex_ from tarball file _mira-2066-src.tgz_, specifically in bigger scripts like _box.m_ (there are not too many of them unfortuantely)
 
 <br/>
 
