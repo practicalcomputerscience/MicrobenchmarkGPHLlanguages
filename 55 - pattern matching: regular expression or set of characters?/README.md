@@ -97,9 +97,10 @@ If not, these objects may lead to memory leaks after program exits: [Memory leak
 
 ## The Pattern matching list
 
-programming language | regular expressions with variable _pattern_ used? | set/hash of characters/single character strings with variable _char_set_ used? | space character not included = OK | comments | POSIX or "near-POSIX" character classes used? | refactoring date
+programming language | regular expressions with variable _pattern_ used? | set/hash of characters/single character strings with variable _char_set_ used? | space character not included = OK | comments | POSIX or "near-POSIX" character classes used? | refactoring or documentation date
 --- | --- | --- | --- | --- | --- | ---
 Ada (GNAT) | yes |  | OK | non-POSIX patterns: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-06-08
+APL (GNU) | yes | | OK | non-POSIX patterns: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-12-31
 AssemblyScript |  | yes | OK | _char_set_ is a set of allowed characters in both cases, compiled from codepoints | | 2026-05-24
 Awk (GNU) | yes |  | OK | non-POSIX patterns: _"[!-~]"_, _"[A-Za-z0-9]"_ | | 2026-07-24
 Ballerina | yes |  | OK | non-POSIX patterns: \`[!-~]+\`, \`[A-Za-z0-9]+\` | | 2026-06-12
