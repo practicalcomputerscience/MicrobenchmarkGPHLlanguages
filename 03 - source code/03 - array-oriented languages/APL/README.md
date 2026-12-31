@@ -1,7 +1,3 @@
-2026-12-25: work in progress
-
-<br/>
-
 # APL - "A Programming Language"
 
 https://aplwiki.com/
@@ -154,8 +150,6 @@ Session duration: 0.715698 seconds
 $
 ```
 
-<br/>
-
 ### Shared Variables in APL
 
 But the real kicker for execution speed, and as suggested by Google AI, was to use the _--noSV_ switch. This alone brought down execution time by at least 500 milliseconds on my testing system! This switch prevents the automatic start of the Shared Variable ("SV") Processor daemon (which I don't need in my programs), that is the _APserver_ which is usually located in directory _/usr/local/bin_:
@@ -167,6 +161,22 @@ from [Shared Variables](https://en.wikipedia.org/wiki/Shared_Variables).
 For GNU APL Shared Variables you may also have a look into [The GNU APL Communication Cookbook](https://github.com/barak/gnu-apl/blob/debian/HOWTOs/APL-Communication-Cookbook.asciidoc#the-gnu-apl-communication-cookbook):
 
 > GNU APL provides a number of communication mechanisms that allow it to control other programs or to be controlled by other programs. With these communication mechanisms one can construct larger systems in which GNU APL is only one component.
+
+<br/>
+
+Both GNU APL interpreter switches taken together, that is _-s_ and _--noSV_, makes a time measured program run to look like this in the terminal:
+
+```
+$ time apl -s --noSV -f ./random_streams_for_perf_stats.apl
+
+generating a random bit stream...
+Bit stream has been written to disk under name:  random_bitstring.bin
+Byte stream has been written to disk under name: random_bitstring.byte
+
+real	0m0.178s
+...
+$
+```
 
 <br/>
 
