@@ -27,7 +27,7 @@
 ⍝     Version / SVN:  2.0 / SVN: no-svnversion  ⍝ this APL version hasn't been done with GNU Savannah using Subversion
 ⍝     Build Date:     2026-12-25 13:16:55 CET
 ⍝     Build OS:       Linux 7.0.0-48-generic x86_64
-⍝     config.status:  default ./configure options   ⍝ 'default' may be misleading!
+⍝     config.status:  default ./configure options
 ⍝     Archive SVN:   no-svn
 ⍝ $
 ⍝
