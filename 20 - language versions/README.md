@@ -12,6 +12,7 @@ This has already happened massively when I corrected a **logical error** in most
 programming language | versions | Bash command to retrieve versions
 --- | --- | ---
 Ada (GNAT) | alr 2.1.0; gprbuild 25.0.1; gnat_native 15.2.1 | $ alr --version; $ alr toolchain
+APL (GNU) | Project: GNU APL; Version: 2.0; SVN: no-svnversion (APL version hasn't been done with GNU Savannah) | apl --version
 AssemblyScript | Version 0.28.17 | $ asc --version
 Awk (GNU) | GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0); Copyright (C) 1989, 1991-2022 Free Software Foundation; ... | $ awk -V
 Ballerina | Ballerina 2201.13.3 (Swan Lake Update 13), Language specification 2024R1, Update Tool 1.5.1; openjdk 21.0.10 2026-01-20, ... | $ bal version; java --version  # Ballerina wants JRE version 21 as of 2026-05!
