@@ -67,7 +67,7 @@ GNU APL:
 J:
 
 ```
-WITH_SPECIAL_CHARS =. 1
+  WITH_SPECIAL_CHARS =. 1
   answer =. 0
   while. -. answer do.
     stdout LF , 'Do you want me to use special characters like .;,+*... ? ''y'' or ''n'': '
