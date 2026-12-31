@@ -8,6 +8,8 @@ https://aplwiki.com/wiki/GNU_APL
 
 [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language)
 
+[ISO/IEC 13751:2001](https://www.iso.org/standard/22817.html): _...Programming language Extended APL_
+
 ---
 
 Table of contents:
