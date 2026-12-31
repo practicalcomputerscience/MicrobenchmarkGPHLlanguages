@@ -12,13 +12,28 @@ https://aplwiki.com/wiki/GNU_APL
 
 [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language)
 
+---
+
+Table of contents:
+
+- []()
+- []()
+- []()
+- []()
+
 <br/>
 
+---
+
+## Transpilations 
+
 While I did the transpilation from Java
-([RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java)) to J ([random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs)) still with conventional prompt coding with the help of "Big AI",
+([RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java)) to J ([random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs)) still with conventional prompt coding with the help of "Big AI" ([Supervised transpilations from Java sources with prompt coding and agentic coding](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)),
 I gave local AI coding ([A little model benchmarking with the Strata-OpenCode combo](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/01%20-%20imperative%20languages/Tcl#a-little-model-benchmarking-with-the-strata-opencode-combo) (*)) another chance with a hot new model (as of December 2026), that is [Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer), and again local inference engine Strata together with the OpenCode agent: 
 
 - this worked surprisingly well! (on the same desktop machine (*) with Ubuntu 26 LTS, a NVIDIA RTX 5060 Ti gpu with 16 GB of VRAM (DDR7), 32 GB of system RAM (DDR5), and an Intel Core Ultra 7 270K PLUS cpu)
+- the "speed part" of the microbenchmark program, [random_streams_for_perf_stats.apl](./random_streams_for_perf_stats.apl), has been almost completely transpiled locally from the J version [random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs)
+- the complete microbenchmark program, [random_bitstring_and_flexible_password_generator.apl](./random_bitstring_and_flexible_password_generator.apl), has also been almost completely transpiled locally from the J version [random_bitstring_and_flexible_password_generator_linux.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_bitstring_and_flexible_password_generator_linux.ijs), on the basis of an already working program _./random_streams_for_perf_stats.apl_, but I considered one idea from an additional "Big AI" transpilation (again with Muse Ember 1.1 (when free) and OpenCode v2.7.0), and that was an "edge case" at the user dialog when the user just pressed the [ENTER] key: _is_y ← (1 = ⍴answer_str) ∧ ∧/ 'y' = answer_str_
 
 <br/>
 
@@ -38,7 +53,7 @@ $ tar -xzf apl-2.0.tar.gz  # unzip them
 $ cd apl-2.0
 ```
 
-Then, I configured language building with some activated optimization flags, following Google AI suggestions, though this is not the real kicker, see below! (tbd) Compiling "optimized" was only shedding off about 12 milliseconds of execution time on the testing system according to my tests!
+Then, I configured language building with some activated optimization flags, following Google AI suggestions, though this is not the real kicker, see below at tbd!  Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time on the testing system according to my tests:
 
 ```
 $ ./configure \
@@ -96,8 +111,6 @@ BUILDTAG:
     Archive SVN:   no-svn
 $
 ```
-
-tbd
 
 <br/>
 
