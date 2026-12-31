@@ -172,7 +172,7 @@ For GNU APL Shared Variables you may also have a look into [The GNU APL Communic
 
 ## Another low-level user defined function _read_line_
 
-Same like the J implementation ([Low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program.
+Same like in the J implementation ([Low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#low-level-user-defined-function-read_line)), also GNU APL needs a low-level solution for reading user input at the terminal into a string for the microbenchmark program.
 
 Reason here: running a GNU APL script in "script mode" implies an activated _--noCIN_ switch:
 
@@ -180,7 +180,7 @@ Reason here: running a GNU APL script in "script mode" implies an activated _--n
 
 from [GNU APL Reference Manual](https://www.gnu.org/software/apl/apl.html), December 4, 2026
 
-Google AI: _GNU APL's built-in line editor (⍞) clears the current line upon pressing Enter when --noCIN is active._
+Google AI says also this: _GNU APL's built-in line editor (⍞) clears the current line upon pressing Enter when --noCIN is active._
 
 <br/>
 
