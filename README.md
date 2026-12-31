@@ -349,7 +349,7 @@ Of course, there are always some "hybrid cases", when for example a language off
 but without padding on its left hand side. What to do then? Replacing the whole functionality with a user defined function, or only the padding, or using
 the potentially inbuilt function for padding? I cannot remember anymore if I have tested all combinations for best execution speed in these cases.
 
-However, when a language, and its core libraries, that are non-third party libraries, which I learnt to avoid, do not offer a (basic) function to convert
+However, when a language, and its core libraries, that are non-third party libraries, which I learned to avoid, do not offer a (basic) function to convert
 an integer number into its representation as a binary and/or hexadecimal string, I systematically implemented user defined functions
 _integer_to_bin_string()_ and/or _integer_to_hex_string()_ as "integrated solutions".
 
