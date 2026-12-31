@@ -32,7 +32,7 @@
 ⍝ $
 ⍝
 ⍝
-⍝ me + Google AI: some newline cosmetics at 2 times of 'could not write to file: '
+⍝ me + Google AI: newline cosmetics two times at 'could not write to file: '
 
 
 ⍝ -----------------------------------------------------------------------------
