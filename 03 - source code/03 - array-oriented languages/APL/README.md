@@ -24,7 +24,7 @@ Table of contents:
 - [How to run GNU APL script random_streams_for_perf_stats.apl "properly"](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#how-to-run-gnu-apl-script-random_streams_for_perf_statsapl-properly)
 - [Shared Variables in APL](#shared-variables-in-apl)
 - [Another low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#another-low-level-user-defined-function-read_line)
-- [System functions in GNU APL](system-functions-in-gnu-apl)
+- [System functions in GNU APL](#system-functions-in-gnu-apl)
 
 <br/>
 
@@ -223,11 +223,9 @@ Generally, glyph _⎕_ denotes a standard output or evaluated input.
 
 I'm also using:
 
-- _⎕UCS_ to denote unicode characters, so _⎕UCS 10_ is the linefeed character for example
+- _⎕RE[X]_ to denote [regular expressions](https://www.gnu.org/software/apl/apl.html#g_t_2395RE-_002d-Regular-Expressions) in their long form with axis _X_, which is a string
 - _⎕RL_ to denote the state of the random number generator
-- 
-
-
+- _⎕UCS_ to denote unicode characters, so _⎕UCS 10_ is the linefeed character for example
 
 <br/>
 
