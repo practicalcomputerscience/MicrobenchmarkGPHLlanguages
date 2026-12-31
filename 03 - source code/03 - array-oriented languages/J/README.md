@@ -1,9 +1,3 @@
-2026-12-29: "I have chosen J over APL, and.."  --> wait on the outcome with APL here 
-
-tbd's in this page
-
-<br/>
-
 # J
 
 [The J programming language](https://www.jsoftware.com) (+)
@@ -19,6 +13,7 @@ https://github.com/jsoftware/jsource
 Table of contents:
 
 - [Motivation](#motivation)
+- [J versus APL](#j-versus-apl)
 - [Installation tips](#installation-tips)
 - [JQt Labs](#jqt-labs)
 - [Supervised transpilations from Java sources with prompt coding and agentic coding](#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)
@@ -33,11 +28,70 @@ Table of contents:
 
 ## Motivation
 
-tbd: I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, free (personal) availability, being actively maintained, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
+At first, I have chosen J over [APL](https://aplwiki.com/), and other "truly" array-oriented languages, because of its usage of ASCII characters, and not because of J's distinctive features (like **tacit** (point-free) programming, where functions are composed without explicitly naming their arguments): [APL versus A versus J versus K?](https://stackoverflow.com/questions/3887521/apl-versus-a-versus-j-versus-k), 2011 - 2020.
 
 Although, using only ASCII characters for the source code is not a free lunch, since APL's unique symbols ("glyphs") are more visually distinct than J's strings with ASCII characters.
 
 To me, J seems to be a more modern version of the original APL (A Programming Language): [APL Wiki](https://www.aplwiki.com/wiki/Main_Page), both invented by Kennet E. Iverson, plus Roger Hui for J.
+
+<br/>
+
+### J versus APL
+
+I also prefer J's succinctness (117 versus 145 lines of code for the complete microbenchmark program, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)),
+and the fact that J is (again) using control words like _if._, _do._, _else._, _end._ etc., and not APL2's _→(cond)/Label_ style for structured control.
+
+Compare the second user dialog of the complete microbenchmark program for example:
+
+GNU APL:
+
+```
+ SpecialPrompt:
+  WITH_SPECIAL_CHARS ← 1
+  answer ← 0
+ SpecialPromptLoop: →(answer ≠ 0)/SelectPattern
+    ⍞←⎕UCS 10  ⍝ me: extra newline needed here
+    p ← (⎕UCS 10), 'Do you want me to use special characters like .;,+*... ? ''y'' or ''n'': '
+    ⊣p ⎕FIO[23] 1
+    answer_str ← dltb read_line ''
+    →(read_line_eof ∧ 0 = ⍴answer_str)/EofExit
+    is_y ← (1 = ⍴answer_str) ∧ ∧/ 'y' = answer_str  ⍝ better solution to catch only [ENTER] from Muse Ember 1.1 solution
+    →(is_y)/SpecialIsY
+    WITH_SPECIAL_CHARS ← 0
+    answer ← 1
+    →SelectPattern
+ SpecialIsY: answer ← 1
+    →SelectPattern
+```
+
+J:
+
+```
+WITH_SPECIAL_CHARS =. 1
+  answer =. 0
+  while. -. answer do.
+    stdout LF , 'Do you want me to use special characters like .;,+*... ? ''y'' or ''n'': '
+    answer_str =. dltb (read_line '')  NB. Google AI: dltb = delete leading and trailing blanks, a standard lib verb
+    if. read_line_eof *. 0 = #answer_str do. exit 1 end.
+    is_y =. (1 = #answer_str) *. */ 'y' = answer_str
+    if. is_y do.
+      answer =. 1
+    else.
+      WITH_SPECIAL_CHARS =. 0
+      answer =. 1
+    end.
+  end.
+```
+
+Albeit I only learned about both properties _after_ I implemented the GNU APL programs.
+
+In other words: while both languages, J and (GNU) APL, are clearly two array-oriented languages, they differ in a couple of important ways:
+
+> Though J shares many concepts with APL, in many respects it is radically different, and almost all APL constructions that are in J differ in some way.
+>
+> These differences can be a stumbling block to the newcomer who thinks that J is simply an ASCII version of APL..
+
+from [J for the APL Programmer](https://www.jsoftware.com/papers/j4apl.htm).
 
 <br/>
 
