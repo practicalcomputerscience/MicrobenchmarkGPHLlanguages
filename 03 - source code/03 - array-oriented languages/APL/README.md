@@ -37,7 +37,7 @@ While I did the transpilation from [Java](https://github.com/practicalcomputersc
 
 ## Installation tips
 
-I built the GNU APL interpreter from sources, and first, installed potentially missing prerequisites:
+I built the GNU APL interpreter from sources, but first installed some potentially missing prerequisites:
 
 ```
 $ sudo apt install build-essential wget \
