@@ -143,6 +143,7 @@ Fortran (GNU)     | 160 | compiled, very mature language: some user-defined func
 Haskell           | 158 | compiled, very mature language: numerous user-defined functions needed | 2026-11-29
 C                 | 152 | compiled, very mature language | 2026-10-08
 Curry (KiCS2)     | 152 | compiled, very mature language | 2026-10-21
+APL (GNU)         | 145 | interpreted, very mature language: some user-defined functions needed | 2026-12-31
 C3                | 144 | compiled, very young language: DStrings (dynamic strings) are (still) missing some functions that are available for Strings (fixed length) => some shuffling between DStrings and Strings | 2026-01-26
 Factor            | 143 | interpreted, mature language: numerous user-defined functions needed | 2026-07-05
 Gleam             | 143 | interpreted, very young language, together with Erlang and JavaScript ecosystem: lots of user-defined functions needed | 2026-09-15
@@ -161,7 +162,7 @@ Smalltalk (GNU)   | 122 | interpreted, very mature language, though at least GNU
 Go                | 121 | compiled, mature language | 2026-05-28
 Goose             | 121 | compiled, very young language only from 2026 | 2026-12-13
 OCaml             | 120 | compiled, mature language; some user-defined functions needed | 2026-12-14
-J                 | 117 | interpreted, very mature language: some user-defined functions needed; only the Linux version here | 2026-12-24
+J                 | 117 | interpreted, very mature language: some user-defined functions needed; only the Linux version here!! | 2026-12-24
 Koka              | 117 | compiled, young functional programming language: numerous user-defined functions needed | 2026-12-14
 Modula-3 (CM3)    | 117 | compiled, very mature language | 2026-07-19
 (Object) Free Pascal | 116 | compiled, very mature language | 2026-07-23
@@ -207,6 +208,7 @@ The results of this list have been manually counted:
 programming language | number of user-defined functions
 --- | ---
 Ada (GNAT)         | 2
+APL                | 4
 AssemblyScript     | 5
 Awk (GNU)          | 3
 Ballerina          | 2
