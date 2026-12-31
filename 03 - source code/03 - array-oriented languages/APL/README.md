@@ -16,16 +16,16 @@ https://aplwiki.com/wiki/GNU_APL
 
 Table of contents:
 
-- []()
-- []()
-- []()
-- []()
+- [Transpilations from J](#transpilations-from-j)
+- [Installation tips](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#installation-tips)
+- [How to run GNU APL script random_streams_for_perf_stats.apl "properly"](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#how-to-run-gnu-apl-script-random_streams_for_perf_statsapl-properly)
+- [Another low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#another-low-level-user-defined-function-read_line)
 
 <br/>
 
 ---
 
-## Transpilations 
+## Transpilations from J
 
 While I did the transpilation from Java
 ([RandomStreamsForPerfStats.java](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/01%20-%20imperative%20languages/Java/RandomStreamsForPerfStats.java)) to J ([random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs)) still with conventional prompt coding with the help of "Big AI" ([Supervised transpilations from Java sources with prompt coding and agentic coding](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J#supervised-transpilations-from-java-sources-with-prompt-coding-and-agentic-coding)),
@@ -53,7 +53,7 @@ $ tar -xzf apl-2.0.tar.gz  # unzip them
 $ cd apl-2.0
 ```
 
-Then, I configured language building with some activated optimization flags, following Google AI suggestions, though this is not the real kicker, see below at tbd!  Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time on the testing system according to my tests:
+Then, I configured the language building with some activated configuration flags, following Google AI suggestions, though this is not the real kicker, see below at [Shared Variables in APL](shared-variables-in-apl) for that. Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time on the testing system according to my tests:
 
 ```
 $ ./configure \
@@ -114,7 +114,7 @@ $
 
 <br/>
 
-## How to run APL script random_streams_for_perf_stats.apl "properly"
+## How to run GNU APL script random_streams_for_perf_stats.apl "properly"
 
 First, I think it's fair to demand to run the microbenchmark programs ("speed part" and the complete program) in their GNU APL implementation in "script mode", and not like this in "non-script mode":
 
@@ -157,7 +157,17 @@ $
 
 <br/>
 
-tbd: the _--noSV_ switch together with the "script mode" switch _-s_ (or _--script_): _$ apl -s --noSV -f ./random_streams_for_perf_stats.apl_
+### Shared Variables in APL
+
+But the real kicker for execution speed, and as suggested by Google AI, was to use the _--noSV_ switch. This alone brought down execution time by at least 500 milliseconds on my testing system! This switch prevents the automatic start of the Shared Variable ("SV") Processor daemon (which I don't need in my programs), that is the _APserver_ which is usually located in directory _/usr/local/bin_:
+
+> Shared Variables are a feature of the programming language APL which allows APL programs running on one processor to share information with another processor.[1]
+
+from [Shared Variables](https://en.wikipedia.org/wiki/Shared_Variables).
+
+For GNU APL Shared Variables you may also have a look into [The GNU APL Communication Cookbook](https://github.com/barak/gnu-apl/blob/debian/HOWTOs/APL-Communication-Cookbook.asciidoc#the-gnu-apl-communication-cookbook):
+
+> GNU APL provides a number of communication mechanisms that allow it to control other programs or to be controlled by other programs. With these communication mechanisms one can construct larger systems in which GNU APL is only one component.
 
 <br/>
 
@@ -172,8 +182,6 @@ Reason here: running a GNU APL script in "script mode" implies an activated _--n
 from [GNU APL Reference Manual](https://www.gnu.org/software/apl/apl.html), December 4, 2026
 
 Google AI: _GNU APL's built-in line editor (⍞) clears the current line upon pressing Enter when --noCIN is active._
-
-<tbd>
 
 <br/>
 
