@@ -6,7 +6,7 @@
 ⍝ LLM Meta Muse-Glimmer 1.5 30B ("glimmer-gsq-rco-iq3_s") with a 64K context
 ⍝
 ⍝ 2026-12-25
-⍝ 2026-12-29: at this top comment block, only show the better commands
+⍝ 2026-12-29: only show the better run commands in this top comment block
 ⍝
 ⍝
 ⍝ run in Ubuntu 24 LTS:  $ apl -s --noSV -f ./random_streams_for_perf_stats.apl
