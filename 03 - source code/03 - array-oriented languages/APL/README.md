@@ -62,7 +62,9 @@ $ sudo make install
 $
 ```
 
-Run _$ make distclean_ to clean an old build to start all over again with another _$ ./configure ..._ command.
+<br/>
+
+Run _$ make distclean_ to clean an old build to then start all over again with another _$ ./configure ..._ command.
 
 <br/>
 
