@@ -210,21 +210,21 @@ Both microbenchmark programs use a couple of GNU APL specific system functions (
 
 for File Input Output ("FIO"), see at [2.37 ⎕FIO - File I/O Functions](https://www.gnu.org/software/apl/apl.html#g_t_2395FIO-_002d-File-I_002fO-Functions):
 
-- _⎕FIO[1]_: error number of last call (if available)
-- _⎕FIO[2]_: string of last error
-- _⎕FIO[3] filename_: _fopen(filename)_
-- _⎕FIO[4] filehandle_: _fclose(filehandle)_, filehandle is an integer > 0
-- _⎕FIO[9] 0_: _fgetc() of 1 byte_ with filehandle 0
-- _⎕FIO[16] 1_: _fflush(1)_ 
-- _⎕FIO[23] filehandle_: _fwrite(filehandle)_ in utf8 encoding
-- _⎕FIO[60] Bi_: return a vector of _Bi_ random bytes
+- _⎕FIO[1]_ to get the error number of last call (if available)
+- _⎕FIO[2]_ to get the string of the last error
+- _⎕FIO[3] filename_ to _fopen()_ a file named _filename_
+- _⎕FIO[4] filehandle_ to _fclose()_ a file with _filehandle_, which is an integer > 0
+- _⎕FIO[9] 0_ to _fgetc() of 1 byte_, that is 1 unsigned character, with filehandle 0, from the standard input stream and to advance the position indicator for that stream
+- _⎕FIO[16] 1_ to _fflush()_, that is to clear, the output buffer with filehandle 1 and move the buffered data to the console
+- _⎕FIO[23] filehandle_ to _fwrite()_ in utf8 encoding to file with this _filehandle_
+- _⎕FIO[60] Bi_ to return a vector of _Bi_ random bytes
 
 Generally, glyph _⎕_ denotes a standard output or evaluated input.
 
 I'm also using:
 
-- _⎕RE[X]_ to denote [regular expressions](https://www.gnu.org/software/apl/apl.html#g_t_2395RE-_002d-Regular-Expressions) in their long form with axis _X_, which is a string
-- _⎕RL_ to denote the state of the random number generator
+- _⎕RE[X]_ to denote [regular expressions](https://www.gnu.org/software/apl/apl.html#g_t_2395RE-_002d-Regular-Expressions) in their long form with axis _X_, which is a string here
+- _⎕RL_ to denote the (initial) state of the random number generator
 - _⎕UCS_ to denote unicode characters, so _⎕UCS 10_ is the linefeed character for example
 
 <br/>
