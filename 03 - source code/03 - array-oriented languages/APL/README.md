@@ -4,9 +4,12 @@ https://aplwiki.com/
 
 https://aplwiki.com/wiki/APL
 
-https://aplwiki.com/wiki/GNU_APL
+GNU APL:
 
-GNU APL Reference Card, version 1.8 as a [PDF](https://raw.githubusercontent.com/jpellegrini/gnu-apl-refcard/master/aplcard.pdf) document.
+- https://aplwiki.com/wiki/GNU_APL
+- [GNU APL](https://www.gnu.org/software/apl/)
+- [GNU APL Reference Manual](https://www.gnu.org/software/apl/apl.html) (**)
+- GNU APL Reference Card, version 1.8 (2020) as a [PDF document](https://raw.githubusercontent.com/jpellegrini/gnu-apl-refcard/master/aplcard.pdf) (+)
 
 Book [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language) by inventor Kenneth E. Iverson from 1962. 
 
@@ -21,6 +24,7 @@ Table of contents:
 - [How to run GNU APL script random_streams_for_perf_stats.apl "properly"](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#how-to-run-gnu-apl-script-random_streams_for_perf_statsapl-properly)
 - [Shared Variables in APL](#shared-variables-in-apl)
 - [Another low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#another-low-level-user-defined-function-read_line)
+- [System functions in GNU APL](system-functions-in-gnu-apl)
 
 <br/>
 
@@ -194,9 +198,36 @@ Same like in the J implementation ([Low-level user defined function _read_line_]
 
 > Do not echo stdin to stdout. Almost a must for scripting (unless you intend to troubleshoot a script).
 
-from [GNU APL Reference Manual](https://www.gnu.org/software/apl/apl.html), December 4, 2026
+from (**), December 4, 2026
 
 Google AI says also this: _GNU APL's built-in line editor (⍞) clears the current line upon pressing Enter when --noCIN is active._
+
+<br/>
+
+## System functions in GNU APL
+
+Both microbenchmark programs use a couple of GNU APL specific system functions (+), as they are:
+
+for File Input Output ("FIO"), see from [2.37 ⎕FIO - File I/O Functions](https://www.gnu.org/software/apl/apl.html#g_t_2395FIO-_002d-File-I_002fO-Functions):
+
+- _⎕FIO[1]_: error number of last call (if available)
+- _⎕FIO[2]_: string of last error
+- _⎕FIO[3] filename_: _fopen(filename)_
+- _⎕FIO[4] filehandle_: _fclose(filehandle)_, filehandle is an integer > 0
+- _⎕FIO[9] 0_: _fgetc() of 1 byte_ with filehandle 0
+- _⎕FIO[16] 1_: _fflush(1)_ 
+- _⎕FIO[23] filehandle_: _fwrite(filehandle)_ in utf8 encoding
+- _⎕FIO[60] Bi_: return a vector of _Bi_ random bytes
+
+Generally, glyph _⎕_ denotes a standard output or evaluated input.
+
+I'm also using:
+
+- _⎕UCS_ to denote unicode characters, so _⎕UCS 10_ is the linefeed character for example
+- _⎕RL_ to denote the state of the random number generator
+- 
+
+
 
 <br/>
 
