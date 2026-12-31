@@ -116,7 +116,7 @@ $
 
 ## How to run GNU APL script random_streams_for_perf_stats.apl "properly"
 
-First, I think it's fair to demand to run the microbenchmark programs ("speed part" and the complete program) in their GNU APL implementation in "script mode", and not like this in "non-script mode":
+First, I think it's fair to demand to run the microbenchmark programs in their GNU APL implementation, that is the "speed part" and the complete microbenchmark program, in "script mode", and not like this in "non-script mode":
 
 ```
 $ apl -f ./random_streams_for_perf_stats.apl
