@@ -70,7 +70,7 @@ function write_to_file(fname, data,    cmd, is_writable) {
 
 #### Z shell
 
-Nevertheless, I was positvely surprised with the speedy execution of the "speed part" of the microbenchmark program with GNU Awk of only around 240 milliseconds!
+Nevertheless, I was positively surprised with the speedy execution of the "speed part" of the microbenchmark program with GNU Awk of only around 240 milliseconds!
 
 However, this is not the typical case with a "scripting language". Emboldened by so much success, I gave the [Z Shell (zsh)](https://zsh.sourceforge.io/) a [try](./random_streams_for_perf_stats.zsh), here in version 5.9:
 
