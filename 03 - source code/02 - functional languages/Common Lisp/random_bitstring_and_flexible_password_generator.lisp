@@ -4,6 +4,8 @@
 2025-12-21: see below
 2026-05-30: refactored from char_set to pattern, using Portable Perl-compatible regular expressions (CL-PPCRE)
 2026-06-18: define print_re and alnum_re, implement if-then-else as a one-liner with with_special_chars to set pattern
+2027-01-01: use a new and parsed variable n_char__, and not n_char_, to check for the 8 character min limit; only then return a checked n_char__ value!
+            If not, an invalid input of 4 for example is used when calling user defined function input_a_valid_number() again!
 
 
 first, **once** install the CL-PPCRE's for Common Lisp in your SBCL system (2026-05-30):
@@ -73,9 +75,9 @@ $
   (let ((answer_str (read-line *query-io*)))
        (if (string= answer_str "y")
          n_char_  ; return n_char immediately as a good answer
-         (handler-case (let  ((n_char_ (parse-integer answer_str)))  ; this whole let-expression is the happy path
-                         (if (>= n_char_ 8)
-                           n_char_  ; return a good number
+         (handler-case (let  ((n_char__ (parse-integer answer_str)))  ; this whole let-expression is the happy path
+                         (if (>= n_char__ 8)
+                           n_char__  ; return a good number
                            (progn
                              (format *query-io* "enter an integer number >= 8 or 'y'~%")
                              (force-output *query-io*)
