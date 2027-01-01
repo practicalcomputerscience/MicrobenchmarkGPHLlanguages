@@ -2,6 +2,8 @@
 #
 # 2026-07-23
 # 2026-08-15: user defined function integer_to_bin_string is already implicitly doing string padding with leading "0"'s
+# 2027-01-01: N_CHAR = 12 moved into the while loop!
+#
 #
 # run in Ubuntu 24 LTS: $ mawk -f random_bitstring_and_flexible_password_generator.awk
 #                       $ awk -f random_bitstring_and_flexible_password_generator.awk
@@ -70,9 +72,10 @@ BEGIN {
 
 
     # make a password of N_CHAR printable chars: user input requested here
-    N_CHAR = 12
+    # N_CHAR = 12  # 2027-01-01: moved below!
     answer = 0
     while (!answer) {
+        N_CHAR = 12  # 2027-01-01: moved here!
         printf "\nPassword of %d printable chars OK? 'y' or another integer number >= 8: ", N_CHAR
         fflush()
         if ((getline answer_str < "/dev/tty") <= 0) exit 1
