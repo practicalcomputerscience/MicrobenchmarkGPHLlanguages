@@ -63,7 +63,7 @@ $ tar -xzf apl-2.0.tar.gz  # unzip them
 $ cd apl-2.0
 ```
 
-Then, I configured the language building with some activated configuration flags, following Google AI suggestions, though this is not the real kicker, see below at [Shared Variables in APL](#shared-variables-in-apl) for that. Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time on the testing system according to my tests:
+Then, I configured the language building with some activated configuration flags, following Google AI suggestions, though this is not the real kicker, see below at [Shared Variables in APL](#shared-variables-in-apl) for that. Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time with a scalar LCG, and non(!) with a vectorized LCG, on my testing system according to my tests:
 
 ```
 $ ./configure \
@@ -152,7 +152,7 @@ $ apl -f ./random_streams_for_perf_stats.apl
 
       ⍝ random_streams_for_perf_stats.apl
       ⍝
-      ⍝ I shortened this here a lot!
+      ⍝ I shortened here a lot!
       
       ∇ r ← main dummy
       
@@ -163,13 +163,13 @@ Bit stream has been written to disk under name:  random_bitstring.bin
 Byte stream has been written to disk under name: random_bitstring.byte      )OFF
 
 Goodbye.
-Session duration: 0.715698 seconds 
+Session duration: 0.615861 seconds 
 $
 ```
 
 ### Shared Variables in APL
 
-But the real kicker for execution speed, and as suggested by Google AI, was to use the _--noSV_ switch. This alone brought down execution time by at least 500 milliseconds on my testing system!
+But the real kicker for execution speed, and as suggested by Google AI, was to use the _--noSV_ switch. This alone brought down execution time by at least 500 milliseconds on my testing system! (with a scalar and also vectorized LCG)
 
 This switch prevents the automatic start of the Shared Variable ("SV") Processor daemon (which I don't need in my programs), that is the _APserver_ which is usually located in directory _/usr/local/bin_:
 
@@ -183,7 +183,7 @@ For GNU APL Shared Variables you may also have a look into [The GNU APL Communic
 
 <br/>
 
-Both GNU APL interpreter switches taken together, that is _-s_ and _--noSV_, makes a time measured program run to look like this in the terminal: tbd: re-do
+Both GNU APL interpreter switches taken together, that is _-s_ and _--noSV_, makes a time measured program run to look like this in the terminal:
 
 ```
 $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl
@@ -192,7 +192,7 @@ generating a random bit stream...
 Bit stream has been written to disk under name:  random_bitstring.bin
 Byte stream has been written to disk under name: random_bitstring.byte
 
-real	0m0.178s
+real	0m0.069s
 ...
 $
 ```
@@ -248,7 +248,7 @@ Dyalog APL  | scalar	    |  76 | ± 2.8
 Dyalog APL  | vectorized	|  52 | ± 2.6
 GNU APL     | scalar	    | 116 | ± 2.1
 GNU APL     | vectorized	|  57 | ± 0.9
-J           | scalar        |  tbd   | tbd
+J           | scalar        |   | tbd
 
 <br/>
 
@@ -270,6 +270,8 @@ J: tbd --> see "fun fact" below
 #### Why vectorization?
 
 tbd
+
+<br/> On my usual testing system, vectorization brought down the mean execution time by about %.
 
 <br/>
 
