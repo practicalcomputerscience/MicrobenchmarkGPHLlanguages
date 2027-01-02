@@ -1,6 +1,6 @@
 2027-01-02: work in progress
 
-tbd's
+1 x tbd: SLOC GNU APL script
 
 # J
 
