@@ -63,7 +63,7 @@ $ tar -xzf apl-2.0.tar.gz  # unzip them
 $ cd apl-2.0
 ```
 
-Then, I configured the language building with some activated configuration flags, following Google AI suggestions, though this is not the real kicker, see below at [Shared Variables in APL](#shared-variables-in-apl) for that. Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time with a scalar LCG, and non(!) with a vectorized LCG, on my testing system according to my tests:
+Then, I configured the language building with some activated configuration flags, following Google AI suggestions, though this is not the real kicker, see below at [Shared Variables in APL](#shared-variables-in-apl) for that. Compiling with "optimization flags" was only shedding off about 12 milliseconds of execution time with a scalar LCG, and nothing(!) with a vectorized LCG on my testing system according to my tests:
 
 ```
 $ ./configure \
@@ -240,7 +240,7 @@ I'm also using:
 
 For curiosity I also tested [Dyalog APL](https://www.dyalog.com/) (which is free to use for private endeavors), though on a different Linux platform ([Vanilla OS 3](https://vanillaos.org) with an Intel Core Ultra 245K cpu).
 
-TL;DR: execution speed results:
+TL;DR: execution time results:
 
 language implementation | LCG type | mean real time [milliseconds]  | standard deviation [milliseconds]
 --- | --- | --- | ---
@@ -285,18 +285,18 @@ Which (theoretically) means that the content of J script [random_streams_for_per
 
 Fun fact: J script [random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs) runs a little bit faster on an (Intel) cpu which is 4 generations older:
 
-cpu type | mean real time [ms] | standard deviation [ms]
+cpu type | mean real time [milliseconds] | standard deviation [milliseconds]
 --- | --- | ---
 Intel Core i7-11700K  | 37 | 1
 Intel Core Ultra 245K | 42 | 1
 
 Both measurements have been done with the same _multitime_ executable with command: _$ multitime -n 100 sh -c 'jconsole ./random_streams_for_perf_stats.ijs >/dev/null 2>&1'_
 
-So far, this has not been my usual experience, which was the "natural" opposite: newer (Intel) cpu => faster program execution. However, Google AI had an idea here (my shortening):
+So far, this has not been my usual experience, which was the "natural" opposite: newer (Intel) cpu => faster program execution. However, Google AI had an idea here (my editing):
 
 > Causes are Linux kernel memory mapping and cold DRAM latency:
 >
-> 1. Page Fault & execve Latency (sys: 25 ms): Every single one of those 20 multitime runs creates a fresh Linux process, maps libj.so into virtual memory, allocates zero-filled pages, and parses J's profile.ijs startup scripts.
+> 1. page fault & execve system call latency (sys: 25 ms; execve is the kernel operation that replaces the current process’s program with a new executable): Every single one of those 20 multitime runs (with _$ multitime -n 20 jconsole ./random_streams_for_perf_stats.ijs_) creates a fresh Linux process, maps libj.so into virtual memory, allocates zero-filled pages, and parses J's profile.ijs startup scripts.
 >
 > 2. Monolithic Die vs. Chiplet Interconnect: On the i7-11700K, the CPU cores sit on a single monolithic piece of silicon directly connected to DDR4 RAM (~45–55 ns latency). On the Core Ultra 245K, memory requests have to cross from the Compute Tile to the SoC (System on a Chip) Tile over a die-to-die fabric (~75–85+ ns latency), making thousands of tiny cold page faults and dynamic linker lookups measurably slower.
 
@@ -304,7 +304,63 @@ So far, this has not been my usual experience, which was the "natural" opposite:
 
 #### Why vectorization?
 
-tbd
+When I first tried to run GNU APL script [random_streams_for_perf_stats.apl](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL/random_streams_for_perf_stats.apl) with a Dyalog installation, it didn't work ("of course!").
+
+By the way: beware that APL code is evaluated from right to left!
+
+So, I asked Google AI to modify it accordingly. Google AI saw the complete source code of this script, his own originally!, and discovered this **scalar algorithm** to generate pseudo-random integer numbers (here the original GNU APL version):
+
+```
+⍝ helper function step (Google AI):
+∇ r ← step x
+  r ← m | c + a × x
+∇
+...
+  ⍝ Linear Congruential Generator (LCG): x[i] = (a * x[i-1] + c) mod m
+  ⍝ Collect END values: x0 plus END-1 applications of step
+  x ← END ⍴ 0
+  x[1] ← x0
+  i ← 2
+Loop: x[i] ← step x[i-1] ◊ i ← i + 1 ◊ →(i ≤ END)/Loop
+```
+
+Though I didn't ask for it, Google AI also saw the good potential to speed up this "masterloop", that is without the continuous definitions of "little strings" _bitsXStr_ and _bitsHexStr_ (here with their Java names) inside it, by **vectorization**, with this final result, which works unmodified for **both** GNU APL and Dyalog APL:
+
+```
+  v ← , 1  ⍝ v is a one-dimensional vector of integer numbers, which starts as one-element vector [a^0 mod m] = [1]
+  step_pow ← a
+  Loop:
+    v ← v , m | v × step_pow
+    ⍝ the vector concatenation with the , operator doubles the number of computed powers on every iteration: 1, 2, 4, 8, ...
+    ⍝ this operation represents a binary splitting, or exponentiation by squaring, pattern
+    ⍝ generating 62,500 pseudo-random numbers only takes 16 loop iterations: 2^16 = 65,536 elements
+    ⍝ almost all the work inside this loop happens at the vectorized v × step_pow operation on contiguous memory,
+    ⍝ something APL's C++ runtime can process very efficiently
+    step_pow ← m | step_pow × step_pow
+    →((⍴v) < END)/Loop  ⍝ operator ⍴ returns the shape of vector v, so here it returns a one-element vector containing the number of elements in v
+  x ← m | x0 × END ↑ v
+  ⍝ term END ↑ v trims the over-generated power vector v, with lengths of 1, 2, 4, 8, ... elements,
+  ⍝ to resulting vector x with an exact target length of END elements
+  ⍝ term x0 × is doing the final scaling of vector [a^0, a^1, a^2, ..., a^(END - 1)] to vector [x0*a^0, x0*a^1, x0*a^2, ..., x0*a^(END - 1)]
+  ⍝ since this multiplication by x0 can generate values above constant m, another modulo operation m | ... is needed
+```
+
+<br/>
+
+Though, there's one general risk with this algorithm in any programming language implementation, and that is leaving the range of _precise_ (positive) integer numbers too easily!
+
+However, with the given LCG paramters of m = 65521 (= 2^16 - 15), a = 17364 and c = 0, all precisely calculated integer numbers stay safely under 9200000000000000000, that is the maximum precise integer number in GNU APL at least:
+
+> GNU APL integers have a guaranteed range from -9200000000000000000 to 9200000000000000000, ...
+
+from [3.1 System Limits](https://www.gnu.org/software/apl/apl.html#System-Limits).
+
+Theoretically, the worst-case maximum number is (m - 1) * (m - 1) = 4,292,870,400 (< 2^32 = 4,294,967,296), which is safely under 9,200,000,000,000,000,000
+(both loop terms, _v × step_pow_ and _step_pow × step_pow_, are subject to a modulo m = 65521 operation in each loop iteration).
+
+<br/>
+
+By the way: I'm only doing this kind of vectorization, that is an exponentiation by squaring, only in my APL implementations, so not even in my J implementation.
 
 <br/>
 
