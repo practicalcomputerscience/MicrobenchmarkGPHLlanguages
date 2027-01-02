@@ -255,8 +255,8 @@ These execution times have been tallied from running these commands:
 - _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog.apls >/dev/null 2>&1'_
 - _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog_vectorized.apls >/dev/null 2>&1'_
 - _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats.apl >/dev/null 2>&1'_
-_ _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats_vectorized.apl >/dev/null 2>&1'_
-_ _$ multitime -n 10 sh -c 'jconsole ./random_streams_for_perf_stats.ijs >/dev/null 2>&1'_
+- _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats_vectorized.apl >/dev/null 2>&1'_
+- _$ multitime -n 10 sh -c 'jconsole ./random_streams_for_perf_stats.ijs >/dev/null 2>&1'_
 
 So, vectorization of the LCG (Linear Congruential Generator) reduced execution times by about 32% in Dyalog APL and even by about 51% in GNU APL.
 With vectorization, Dyalog APL averaged about 9% faster than GNU APL; without it, Dyalog averaged about 34% faster (done with the help of Duck.ai).
