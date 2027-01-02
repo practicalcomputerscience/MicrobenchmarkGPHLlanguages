@@ -11,14 +11,14 @@
 ⍝
 ⍝
 ⍝ run in Ubuntu 24 LTS:  $ apl -s --noSV -f ./random_streams_for_perf_stats.apl
-⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => tbd xxxxxxxxxxxxxxxxxxxxxxxxxx <<<<<< with no compiler optimization flags on
-⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => tbd xxxxxxxxxxxxxxxxxxxxxxxxxx <<<<<< with compiler optimization flags on
+⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.090s <<<<<< with no compiler optimization flags on
+⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.093s <<<<<< with compiler optimization flags on
 ⍝                        $ --noSV: very important setting here to not start the APserver (usually at /usr/local/bin/APserver),
 ⍝                                  that's the Shared Variable Processor daemon, which may easily take 500 milliseconds to start,
 ⍝                                  if not already running! (Google AI idea)
 ⍝                                  APL Shared Variables: ⎕SVO, ⎕SVC, ⎕SVQ
 ⍝                          -s/--script is for scripting, which suppresses all non-application output on the console, but also stdin to stdout!
-⍝                          -f to be followed by an APL script file
+⍝                          -f to be followed by an APL script file name
 ⍝
 ⍝
 ⍝ $ apl --version
