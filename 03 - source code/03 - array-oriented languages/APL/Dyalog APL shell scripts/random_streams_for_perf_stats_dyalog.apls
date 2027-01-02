@@ -1,0 +1,86 @@
+⍝ random_streams_for_perf_stats_dyalog.apls
+⍝
+⍝ Dyalog version of GNU APL script random_streams_for_perf_stats.apl
+⍝
+⍝ 2027-01-02
+⍝
+⍝ run in Linux:  $ dyalogscript ./random_streams_for_perf_stats_dyalog.apls
+⍝
+⍝
+⍝ $ dyalog --version
+⍝ 21.0.55109
+⍝ $ 
+
+
+⍝ -----------------------------------------------------------------------------
+⍝
+⍝ user defined functions
+
+∇ r ← x write_to_file y
+  ⍝ x = content, y = filename
+  r ← (x 'ASCII' ⍬) (⎕NPUT⍠'NEOL' ¯1) (y 1)
+∇
+
+
+∇ r ← step x
+  r ← m | c + a × x
+∇
+
+⍝ end user defined functions
+⍝
+⍝ -----------------------------------------------------------------------------
+
+
+∇ r ← main dummy
+  END ← 62500  ⍝ 62500 for exactly 1M binary digits
+
+  m ← 65521  ⍝ = 2^16 - 15
+  a ← 17364
+  c ← 0
+
+  fileBitsX   ← 'random_bitstring.bin'
+  fileBitsHex ← 'random_bitstring.byte'
+
+  ⍝ Set random seed from OS entropy (Dyalog equivalent of reading /dev/urandom)
+  ⎕RL ← ⍬
+
+  ⍝ x0 = random integer in [1, m - 1]
+  x0 ← 1 + ? m - 1
+
+  ⍞ ← ⎕UCS 10
+  ⍞ ← 'generating a random bit stream...', ⎕UCS 10
+
+  ⍝ Linear Congruential Generator (LCG)
+  x ← END ⍴ 0
+  x[1] ← x0
+  i ← 2
+Loop: x[i] ← step x[i-1] ⋄ i ← i + 1 ⋄ →(i ≤ END)/Loop
+
+  ⍝ Convert each integer to a 16-bit binary string ('0'/'1' ASCII characters)
+  ⍝ Note: Dyalog uses (16⍴2)⊤x instead of GNU APL's 2⊤[16]x
+  bitsXStrTotal ← ,⍉ '01'[1 + (16 ⍴ 2) ⊤ x]
+
+  ⍝ Convert each integer to a 4-character lowercase hex string
+  bitsHexStrTotal ← ,⍉ '0123456789abcdef'[1 + (4 ⍴ 16) ⊤ x]
+
+  ⍝ Write bit stream to disk
+  :Trap 0
+    ok ← bitsXStrTotal write_to_file fileBitsX
+    ⍞ ← 'Bit stream has been written to disk under name:  ', fileBitsX, ⎕UCS 10
+  :Else
+    ⍞ ← 'could not write to file: ', ⎕DMX.Message, ⎕UCS 10  ⍝ file name is already part of the error message!
+  :EndTrap
+
+  ⍝ Write byte stream to disk
+  :Trap 0
+    ok ← bitsHexStrTotal write_to_file fileBitsHex
+    ⍞ ← 'Byte stream has been written to disk under name: ', fileBitsHex, ⎕UCS 10
+  :Else
+    ⍞ ← 'could not write to file: ', ⎕DMX.Message, ⎕UCS 10  ⍝ file name is already part of the error message!
+  :EndTrap
+
+  r ← 1
+∇
+⊣main ''
+
+⍝ end of random_streams_for_perf_stats_dyalog.apls
