@@ -236,7 +236,7 @@ I'm also using:
 
 ### Experiments with Dyalog APL
 
-For curiosity I also tested [Dyalog APL](https://www.dyalog.com/) (which is free to use for private endeavors), though on a different Linux platform ([Vanilla OS 3](https://vanillaos.org) with an Intel Core Ultra 245K cpu)).
+For curiosity I also tested [Dyalog APL](https://www.dyalog.com/) (which is free to use for private endeavors), though on a different Linux platform ([Vanilla OS 3](https://vanillaos.org) with an Intel Core Ultra 245K cpu).
 
 TL;DR: here are the outcomes in terms of execution speed:
 
