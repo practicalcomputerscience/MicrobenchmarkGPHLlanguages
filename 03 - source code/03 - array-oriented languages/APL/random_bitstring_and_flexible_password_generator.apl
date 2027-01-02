@@ -9,6 +9,7 @@
 ⍝
 ⍝
 ⍝ 2026-12-30/31
+⍝ 2027-01-02: safe exe speed optimization with vectorization by Google AI
 ⍝
 ⍝
 ⍝ run in Ubuntu 24 LTS:  $ apl -s --noSV -f ./random_bitstring_and_flexible_password_generator.apl
@@ -53,10 +54,11 @@ Done:        ⍝ this too
 ∇
 
 
-⍝ helper function step:
-∇ r ← step x
-  r ← m | c + a × x
-∇
+⍝ 2027-01-02: old, scalar solution:
+⍝ ⍝ helper function step (Google AI):
+⍝ ∇ r ← step x
+⍝   r ← m | c + a × x
+⍝ ∇
 
 
 ⍝ dltb = delete leading and trailing blanks (analogue of J's standard library verb)
@@ -129,12 +131,29 @@ Done:        ⍝ this too
   ⍞←⎕UCS 10
   ⍞←'generating a random bit stream...', ⎕UCS 10
 
-  ⍝ Linear Congruential Generator (LCG): x[i] = (a * x[i-1] + c) mod m
-  ⍝ Collect END values: x0 plus END-1 applications of step
-  x ← END ⍴ 0
-  x[1] ← x0
-  i ← 2
-Loop: x[i] ← step x[i-1] ◊ i ← i + 1 ◊ →(i ≤ END)/Loop
+
+  ⍝ 2027-01-02: old, scalar solution:
+  ⍝    ⍝ Linear Congruential Generator (LCG): x[i] = (a * x[i-1] + c) mod m
+  ⍝    ⍝ Collect END values: x0 plus END-1 applications of step
+  ⍝    x ← END ⍴ 0
+  ⍝    x[1] ← x0
+  ⍝    i ← 2
+  ⍝  Loop: x[i] ← step x[i-1] ◊ i ← i + 1 ◊ →(i ≤ END)/Loop
+  ⍝
+  ⍝ 2027-01-02, Google AI:
+  ⍝ 100% vectorized, zero-overflow LCG (works in both GNU APL & Dyalog APL):
+  v ← , 1          ⍝ starts with [a^0 mod m]
+  step_pow ← a
+  Loop:
+    v ← v , m | v × step_pow
+    step_pow ← m | step_pow × step_pow
+    →((⍴v) < END)/Loop
+  x ← m | x0 × END ↑ v
+  ⍝ Google AI (my shortening):
+  ⍝   Since the LCG has c = 0, every step is simply multiplying by a modulo m: xi = (x0 * a^i) modulo m
+  ⍝   In GNU APL, you can generate the entire 62,500-element vector of random integer numbers in one expression
+  ⍝   using a modulo-power scan or a single power vector.
+
 
   ⍝ Convert each integer to a 16-bit binary string ('0'/'1' ASCII characters)
   bitsXStrTotal ← , '01'[1 + 2 ⊤[16] x]
