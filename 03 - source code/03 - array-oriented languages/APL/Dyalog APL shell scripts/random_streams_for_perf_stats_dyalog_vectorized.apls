@@ -59,7 +59,7 @@
   ⍝  Loop: x[i] ← step x[i-1] ⋄ i ← i + 1 ⋄ →(i ≤ END)/Loop
   ⍝
   ⍝ 2027-01-01, Google AI:
-  ⍝ 100% vectorized, zero-overflow LCG in ~16 array ops (works in both GNU APL & Dyalog):
+  ⍝ 100% vectorized, zero-overflow LCG (works in both GNU APL & Dyalog):
   v ← , 1          ⍝ starts with [a^0 mod m]
   step_pow ← a
   Loop:
