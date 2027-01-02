@@ -82,7 +82,9 @@ Done:        ⍝ this too
   ⎕RL ← seed  ⍝ set random seed (analogue of J's 9!:1 seed)
 
   ⍝ x0 = random integer in [1, m - 1]
-  x0 ← 1 + ? m - 1
+  ⍝ x0 ← 1 + ? m - 1
+  ⍝ 2027-01-02: Google AI thinks that this is safer for 1 ≤ x0 ≤ m - 1:
+  x0 ← 1 + ? m - ⎕IO  ⍝ now, ⎕IO can be 0 or 1
 
   ⍞←⎕UCS 10
   ⍞←'generating a random bit stream...', ⎕UCS 10
