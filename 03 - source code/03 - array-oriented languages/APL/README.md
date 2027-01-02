@@ -240,19 +240,19 @@ I'm also using:
 
 For curiosity I also tested [Dyalog APL](https://www.dyalog.com/) (which is free to use for private endeavors), though on a different Linux platform ([Vanilla OS 3](https://vanillaos.org) with an Intel Core Ultra 245K cpu).
 
-TL;DR: results in terms of execution speed:
+TL;DR: execution speed results:
 
-language implementation | LCG type | mean real time [ms]  | standard deviation [ms]
+language implementation | LCG type | mean real time [milliseconds]  | standard deviation [milliseconds]
 --- | --- | --- | ---
-Dyalog APL  | scalar	    |  76 | ± 2.8
-Dyalog APL  | vectorized	|  52 | ± 2.6
-GNU APL     | scalar	    | 116 | ± 2.1
-GNU APL     | vectorized	|  57 | ± 0.9
-J           | scalar        |   | tbd
+Dyalog APL  | scalar	    |  72 |  8
+Dyalog APL  | vectorized	|  47 |  1 
+GNU APL     | scalar	    | 111 | 13
+GNU APL     | vectorized	|  49 |  1
+J           | scalar        |  41 |  1
 
 <br/>
 
-These execution times have been tallied from running these commands:
+Above execution times have been tallied from running these commands:
 
 - _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog.apls >/dev/null 2>&1'_
 - _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog_vectorized.apls >/dev/null 2>&1'_
@@ -260,26 +260,51 @@ These execution times have been tallied from running these commands:
 - _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats_vectorized.apl >/dev/null 2>&1'_
 - _$ multitime -n 10 sh -c 'jconsole ./random_streams_for_perf_stats.ijs >/dev/null 2>&1'_
 
-So, vectorization of the LCG (Linear Congruential Generator) reduced execution times by about 32% in Dyalog APL and even by about 51% in GNU APL.
-With vectorization, Dyalog APL averaged about 9% faster than GNU APL; without it, Dyalog averaged about 34% faster (done with the help of Duck.ai).
+So, vectorization of the LCG (Linear Congruential Generator) reduces the mean execution time by about 35% in Dyalog APL and even 56% in GNU APL!
 
-J: tbd --> see "fun fact" below
+With vectorization, GNU APL is about as fast as Dyalog APL (in this microbenchmark program!); without it, Dyalog averages about 35% faster.
+
+#### Why no potential vectorization of the J implementation?
+
+I didn't explore possibilities to vectorize also my J implementation. Spinning up the _jconsole_ alone (on the same system as used above) takes about 32 milliseconds each time a J script is being executed. This can be simply tested by just running a sole _exit 0_ command (a Google AI idea):
+
+```
+$ multitime -n 20 jconsole -js "exit 0"
+===> multitime results
+1: jconsole -js "exit 0"
+            Mean        Std.Dev.    Min         Median      Max
+real        0.032       0.001       0.030       0.032       0.034       
+user        0.013       0.005       0.005       0.013       0.021       
+sys         0.018       0.005       0.011       0.018       0.028       
+$
+```
+
+Which (theoretically) means that the content of J script [random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs) only takes about 9 milliseconds to execute (41 milliseconds - 32 milliseconds). This is not an execution time I try to optimize for an interpreted language.
+
+<br/>
+
+Fun fact: J script [random_streams_for_perf_stats.ijs](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/blob/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/J/random_streams_for_perf_stats.ijs) runs a little bit faster on an (Intel) cpu which is 4 generations older:
+
+cpu type | mean real time [ms] | standard deviation [ms]
+--- | --- | ---
+Intel Core i7-11700K  | 37 | 1
+Intel Core Ultra 245K | 42 | 1
+
+Both measurements have been done with the same _multitime_ executable with command: _$ multitime -n 100 sh -c 'jconsole ./random_streams_for_perf_stats.ijs >/dev/null 2>&1'_
+
+So far, this has not been my usual experience, which was the "natural" opposite: newer (Intel) cpu => faster program execution. However, Google AI had an idea here (my shortening):
+
+> Causes are Linux kernel memory mapping and cold DRAM latency:
+>
+> 1. Page Fault & execve Latency (sys: 25 ms): Every single one of those 20 multitime runs creates a fresh Linux process, maps libj.so into virtual memory, allocates zero-filled pages, and parses J's profile.ijs startup scripts.
+>
+> 2. Monolithic Die vs. Chiplet Interconnect: On the i7-11700K, the CPU cores sit on a single monolithic piece of silicon directly connected to DDR4 RAM (~45–55 ns latency). On the Core Ultra 245K, memory requests have to cross from the Compute Tile to the SoC (System on a Chip) Tile over a die-to-die fabric (~75–85+ ns latency), making thousands of tiny cold page faults and dynamic linker lookups measurably slower.
 
 <br/>
 
 #### Why vectorization?
 
 tbd
-
-<br/> On my usual testing system, vectorization brought down the mean execution time by about %.
-
-<br/>
-
-#### Why no potential vectorization of the J version?
-
-tbd
-
-tbd2: fun fact: .. is running slower on an Intel Core Ultra 245K cpu system than in the usual testing system with an Intel Core i7-11700K cpu: tbd
 
 <br/>
 
