@@ -99,14 +99,24 @@ Done:        ⍝ this too
   ⍝  Loop: x[i] ← step x[i-1] ◊ i ← i + 1 ◊ →(i ≤ END)/Loop
   ⍝
   ⍝ 2027-01-02, Google AI:
-  ⍝ 100% vectorized, zero-overflow LCG (works in both GNU APL & Dyalog APL):
-  v ← , 1          ⍝ starts with [a^0 mod m]
+  ⍝ 100% vectorized, zero-overflow LCG (works in both GNU APL & Dyalog APL) with my Google AI based explanations:
+  v ← , 1  ⍝ v is a one-dimensional vector of integer numbers, which starts as one-element vector [a^0 mod m] = [1]
   step_pow ← a
   Loop:
     v ← v , m | v × step_pow
+    ⍝ the vector concatenation with the , operator doubles the number of computed powers on every iteration: 1, 2, 4, 8, ...
+    ⍝ this operation represents a binary splitting, or exponentiation by squaring, pattern
+    ⍝ generating 62,500 pseudo-random numbers only takes 16 loop iterations: 2^16 = 65,536 elements
+    ⍝ almost all the work inside this loop happens at the vectorized v × step_pow operation on contiguous memory,
+    ⍝ something APL's C++ runtime can process very efficiently
     step_pow ← m | step_pow × step_pow
-    →((⍴v) < END)/Loop
+    →((⍴v) < END)/Loop  ⍝ operator ⍴ returns the shape of vector v, so here it returns a one-element vector containing the number of elements in v
   x ← m | x0 × END ↑ v
+  ⍝ term END ↑ v trims the over-generated power vector v, with lengths of 1, 2, 4, 8, ... elements,
+  ⍝ to resulting vector x with an exact target length of END elements
+  ⍝ term x0 × is doing the final scaling of vector [a^0, a^1, a^2, ..., a^(END - 1)] to vector [x0*a^0, x0*a^1, x0*a^2, ..., x0*a^(END - 1)]
+  ⍝ since this multiplication by x0 can generate values above constant m, another modulo operation m | ... is needed
+  ⍝
   ⍝ Google AI (my shortening):
   ⍝   Since the LCG has c = 0, every step is simply multiplying by a modulo m: xi = (x0 * a^i) modulo m
   ⍝   In GNU APL, you can generate the entire 62,500-element vector of random integer numbers in one expression
