@@ -1,5 +1,7 @@
 2027-01-02: work in progress
 
+tbd's
+
 # APL - "A Programming Language"
 
 https://aplwiki.com/
@@ -181,7 +183,7 @@ For GNU APL Shared Variables you may also have a look into [The GNU APL Communic
 
 <br/>
 
-Both GNU APL interpreter switches taken together, that is _-s_ and _--noSV_, makes a time measured program run to look like this in the terminal:
+Both GNU APL interpreter switches taken together, that is _-s_ and _--noSV_, makes a time measured program run to look like this in the terminal: tbd: re-do
 
 ```
 $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl
