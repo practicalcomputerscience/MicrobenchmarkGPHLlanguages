@@ -190,7 +190,7 @@ _ijs_ stands for _Interpreted J Script_. Other extensions are:
 It looks like that running the _jsoftware.com/download/j9.7/jinstall.sh_ script may rather easily hang up. This helped me out:
 
 - press Ctrl+C in the terminal to stop the hung script
-- then do these manual and individual installations, which are using the Linux distribution's native _**Qt6**_ libraries instead of downloading Jsoftware's bundled ones
+- then do these manual and individual installations, which are using the Linux distribution's native _**Qt6**_ libraries instead of downloading Jsoftware's bundled ones:
 
 ```
 $ sudo apt update
