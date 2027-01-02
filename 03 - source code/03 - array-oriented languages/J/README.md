@@ -401,7 +401,7 @@ This is now my working quality solution for Linux and for Windows. Nothing else 
 
 <br/>
 
-Here's the partly commented development code, which hopefully got me the final solution as shown in the line of source code above:
+Here's the partly commented development code, which hopefully got me the final solution as shown just above in the local _seed_ assignment:
 
 ```
   NB. Seed RNG from /dev/urandom (8 bytes), falling back to session timer with 6!:1 on non-Unix systems:
@@ -472,7 +472,7 @@ I fixed this bug now manually to this:
     ...
 ```
 
-I will add faulty user input of only 4 characters for a password as a new test case in all existing language implementations!
+I will now add invalid user input of only 4 characters for a password as a new test case in all existing language implementations!
 
 <br/>
 
