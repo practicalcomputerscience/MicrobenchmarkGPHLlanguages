@@ -1,3 +1,5 @@
+2027-01-02: work in progress
+
 # APL - "A Programming Language"
 
 https://aplwiki.com/
@@ -15,6 +17,8 @@ Book [A Programming Language](https://aplwiki.com/wiki/A_Programming_Language) b
 
 [ISO/IEC 13751:2001](https://www.iso.org/standard/22817.html): _...Programming language Extended APL_
 
+LCG = Linear Congruential Generator
+
 ---
 
 Table of contents:
@@ -25,6 +29,7 @@ Table of contents:
 - [Shared Variables in APL](#shared-variables-in-apl)
 - [Another low-level user defined function _read_line_](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/03%20-%20source%20code/03%20-%20array-oriented%20languages/APL#another-low-level-user-defined-function-read_line)
 - [System functions in GNU APL](#system-functions-in-gnu-apl)
+- [Experiments with Dyalog APL](#experiments-with-dyalog-apl)
 
 <br/>
 
@@ -226,6 +231,47 @@ I'm also using:
 - _⎕RE[X]_ to denote [regular expressions](https://www.gnu.org/software/apl/apl.html#g_t_2395RE-_002d-Regular-Expressions) in their long form with axis _X_, which is a string here
 - _⎕RL_ to denote the (initial) state of the random number generator
 - _⎕UCS_ to denote unicode characters, so _⎕UCS 10_ is the linefeed character for example
+
+<br/>
+
+### Experiments with Dyalog APL
+
+For curiosity I also tested [Dyalog APL](https://www.dyalog.com/) (which is free to use for private endeavors), though on a different Linux platform ([Vanilla OS 3](https://vanillaos.org) with an Intel Core Ultra 245K cpu)).
+
+TL;DR: here are the outcomes in terms of execution speed:
+
+APL implementation | LCG type | mean real time [ms]  | standard deviation [ms]
+--- | --- | --- | ---
+Dyalog  | scalar	    |  76 | ± 2.8	
+Dyalog  | vectorized	|  52 | ± 2.6	
+GNU     | scalar	    | 116 | ± 2.1	
+GNU     | vectorized	|  57 | ± 0.9	
+
+<br/>
+
+These execution times have been tallied from running these commands for measuring of execution times:
+
+- _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog.apls >/dev/null 2>&1'_
+- _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog_vectorized.apls >/dev/null 2>&1'_
+- _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats.apl >/dev/null 2>&1'_
+_ _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats_vectorized.apl >/dev/null 2>&1'_
+
+So, vectorization of the LCG (Linear Congruential Generator) reduced execution times by about 32% in Dyalog APL and even by about 51% in GNU APL.
+With vectorization, Dyalog APL averaged about 9% faster than GNU APL; without it, Dyalog averaged about 34% faster (done with the help of Duck.ai).
+
+<br/>
+
+#### Why vectorization?
+
+tbd
+
+<br/>
+
+#### Why no potential vectorization of the J version?
+
+tbd
+
+tbd2: fun fact: .. is running slower on an Intel Core Ultra 245K cpu system than in the usual testing system with an Intel Core i7-11700K cpu: tbd
 
 <br/>
 
