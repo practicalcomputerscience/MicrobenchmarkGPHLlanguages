@@ -238,26 +238,30 @@ I'm also using:
 
 For curiosity I also tested [Dyalog APL](https://www.dyalog.com/) (which is free to use for private endeavors), though on a different Linux platform ([Vanilla OS 3](https://vanillaos.org) with an Intel Core Ultra 245K cpu).
 
-TL;DR: here are the outcomes in terms of execution speed:
+TL;DR: results in terms of execution speed:
 
-APL implementation | LCG type | mean real time [ms]  | standard deviation [ms]
+language implementation | LCG type | mean real time [ms]  | standard deviation [ms]
 --- | --- | --- | ---
-Dyalog  | scalar	    |  76 | ± 2.8	
-Dyalog  | vectorized	|  52 | ± 2.6	
-GNU     | scalar	    | 116 | ± 2.1	
-GNU     | vectorized	|  57 | ± 0.9	
+Dyalog APL  | scalar	    |  76 | ± 2.8
+Dyalog APL  | vectorized	|  52 | ± 2.6
+GNU APL     | scalar	    | 116 | ± 2.1
+GNU APL     | vectorized	|  57 | ± 0.9
+J           | scalar        |  tbd   | tbd
 
 <br/>
 
-These execution times have been tallied from running these commands for measuring of execution times:
+These execution times have been tallied from running these commands:
 
 - _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog.apls >/dev/null 2>&1'_
 - _$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog_vectorized.apls >/dev/null 2>&1'_
 - _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats.apl >/dev/null 2>&1'_
 _ _$ multitime -n 10 sh -c 'apl -s --noSV -f ./random_streams_for_perf_stats_vectorized.apl >/dev/null 2>&1'_
+_ _$ multitime -n 10 sh -c 'jconsole ./random_streams_for_perf_stats.ijs >/dev/null 2>&1'_
 
 So, vectorization of the LCG (Linear Congruential Generator) reduced execution times by about 32% in Dyalog APL and even by about 51% in GNU APL.
 With vectorization, Dyalog APL averaged about 9% faster than GNU APL; without it, Dyalog averaged about 34% faster (done with the help of Duck.ai).
+
+J: tbd --> see "fun fact" below
 
 <br/>
 
