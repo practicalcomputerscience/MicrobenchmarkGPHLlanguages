@@ -1,3 +1,5 @@
+2027-01-02: work in progress
+
 # J
 
 [The J programming language](https://www.jsoftware.com) (+)
@@ -38,7 +40,7 @@ Both languages, APL and J, have been invented by Kennet E. Iverson ([APL Wiki](h
 
 ### J versus APL
 
-I also prefer J's succinctness (117 versus 145 lines of code for the complete microbenchmark program, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)),
+tbd: I also prefer J's succinctness (117 versus 145 lines of code for the complete microbenchmark program, see at [Lines Of source Code (LOC): verbosity](https://github.com/practicalcomputerscience/MicrobenchmarkGPHLlanguages/tree/main/10%20-%20Lines%20Of%20source%20Code%20(LOC)%3A%20verbosity#lines-of-source-code-loc-verbosity)),
 and the fact that J is (again) using control words like _if._, _do._, _else._, _end._ etc., and not APL2's _→(cond)/Label_ style for structured control.
 
 Compare the second user dialog of the complete microbenchmark program for example:
