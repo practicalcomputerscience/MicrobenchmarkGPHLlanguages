@@ -1,5 +1,7 @@
 2027-01-02: work in progress
 
+tbd's
+
 # J
 
 [The J programming language](https://www.jsoftware.com) (+)
