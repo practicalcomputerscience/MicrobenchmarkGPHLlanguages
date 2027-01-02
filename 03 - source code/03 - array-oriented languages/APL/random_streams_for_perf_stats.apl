@@ -11,8 +11,7 @@
 ⍝
 ⍝
 ⍝ run in Ubuntu 24 LTS:  $ apl -s --noSV -f ./random_streams_for_perf_stats.apl
-⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.090s <<<<<< with no compiler optimization flags on
-⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.093s <<<<<< with compiler optimization flags on
+⍝                        $ time apl -s --noSV -f ./random_streams_for_perf_stats.apl => real	0m0.068s
 ⍝                        $ --noSV: very important setting here to not start the APserver (usually at /usr/local/bin/APserver),
 ⍝                                  that's the Shared Variable Processor daemon, which may easily take 500 milliseconds to start,
 ⍝                                  if not already running! (Google AI idea)
