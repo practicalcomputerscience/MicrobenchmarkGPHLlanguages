@@ -442,7 +442,7 @@ Here's the original source of this LCG: https://www.jstor.org/stable/2585108 : _
 
 <br/>
 
-The choice of 2^16 - 15 = 65521 was easy for me because it's the highest 16-bit modulus where the whole, recursive calculation can fit into 32 bits. This makes this pseudo-random number generator easy to port from one platform to the other.
+The choice of 2^16 - 15 = 65521 was easy for me because it's the highest 16-bit modulus where the whole, recursive calculation can safely fit into 32 bits as _precise_ integer numbers. This makes this pseudo-random number generator easy to port from one platform to the other.
 
 <br/>
 
