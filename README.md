@@ -754,7 +754,18 @@ So, in the end I mostly used the _perf-stat_ program for Linux:
 
 ..because this is the method which should also precisely measure the execution times of the faster programs. "Mostly" because _perf-stat_ wasn't working with all my programs. Then I still used the _exe_times_statistics_for_one_test_case_in_cwd2_ Bash script.
 
-Later, I discovered the [multitime](https://tratt.net/laurie/src/multitime/) command as an alternative to my Bash scripts.
+Later, I discovered the [multitime](https://tratt.net/laurie/src/multitime/) command as an alternative to my Bash scripts. You may execution time measure a program or script without its terminal output but its statistics like this for example:
+
+```
+$ multitime -n 10 sh -c 'dyalogscript ./random_streams_for_perf_stats_dyalog.apls >/dev/null 2>&1'
+===> multitime results
+1: sh -c "dyalogscript ./random_streams_for_perf_stats_dyalog.apls >/dev/null 2>&1"
+            Mean                Std.Dev.    Min         Median      Max
+real        0.076+/-0.0028      0.003       0.070       0.076       0.080       
+user        0.064+/-0.0063      0.006       0.051       0.065       0.072       
+sys         0.012+/-0.0062      0.006       0.000       0.012       0.024       
+$
+```
 
 <br/>
 
